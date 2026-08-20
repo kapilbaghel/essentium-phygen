@@ -1,52 +1,34 @@
 "use client";
 
-import ProductCard from "@/components/shop/ProductCard";
+import skinHairCareProducts from "@/components/shop/data/skinHairCareProducts";
 
 export default function ProductGrid() {
   return (
     <section className="bg-white px-6 py-12 md:px-10 lg:px-16">
-
       <div className="mx-auto max-w-[1300px]">
 
-        {/* SORT */}
+        <h2 className="mb-8 text-2xl font-bold">
+          Skin & Hair Care Products
+        </h2>
 
-        <div className="mb-8 flex justify-end">
-
-          <button
-            type="button"
-            className="flex min-w-[140px] items-center justify-between border border-[#B8B8B8] bg-white px-3 py-2 text-sm text-[#333333]"
-          >
-            <span>Sort by</span>
-
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
+        <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+          {skinHairCareProducts.map((product) => (
+            <div
+              key={product.id}
+              className="border p-4"
             >
-              <path
-                d="m6 9 6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+              <p className="font-semibold">
+                {product.name}
+              </p>
 
-          </button>
-
-        </div>
-
-
-        {/* PRODUCT GRID */}
-
-        <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7">
-
-          <ProductCard />
-
+              <p className="mt-2">
+                ₹{product.salePrice}
+              </p>
+            </div>
+          ))}
         </div>
 
       </div>
-
     </section>
   );
 }
