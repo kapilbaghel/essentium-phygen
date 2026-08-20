@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --essentium-green: #075b3a;
+  --essentium-green-light: #edf8e9;
+  --essentium-background: #fafcf9;
+  --essentium-text: #17251d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--essentium-background);
+  color: var(--essentium-text);
+}
