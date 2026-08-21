@@ -18,7 +18,7 @@ export default function SkinHairCare() {
             fill
             priority
             sizes="58vw"
-            className="object-cover object-right"
+          className="object-cover object-[right_top]"
           />
 
           {/* Blue Blend */}

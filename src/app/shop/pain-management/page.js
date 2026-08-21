@@ -1,14 +1,13 @@
-import ShopHero from "@/components/shop/ShopHero";
+import PainManagement from "@/components/shop/categories/PainManagement";
 import ProductGrid from "@/components/shop/ProductGrid";
+import painManagementProducts from "@/components/shop/data/painManagementProducts";
 
 export default function PainManagementPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main>
+      <PainManagement />
 
-      <ShopHero />
-
-      <ProductGrid />
-
+      <ProductGrid products={painManagementProducts} />
     </main>
   );
 }
