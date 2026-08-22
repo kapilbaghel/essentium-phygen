@@ -1,3 +1,4 @@
+import allProducts from "@/components/shop/data/allProducts";
 export const bestSellerProducts = [
   // =====================================================
   // PRODUCT 1
@@ -6,6 +7,7 @@ export const bestSellerProducts = [
   {
     id: 1,
     name: "Viopatch Knee Pain Relief Patch 10ct",
+
 
     images: [
       // DEFAULT IMAGE - SECOND IMAGE
@@ -167,3 +169,51 @@ export const bestSellerProducts = [
     badge: "SALE",
   },
 ];
+
+const productNameMap = {
+  "Rhuval Oil - Joint Pair": "Rhuval Oil - Joint Pain Relief Oil",
+};
+
+const enrichedBestSellerProducts = bestSellerProducts.map(
+  (bestSellerProduct) => {
+    const actualName =
+      productNameMap[bestSellerProduct.name] ||
+      bestSellerProduct.name;
+
+    const actualProduct = allProducts.find(
+      (product) => product.name === actualName
+    );
+
+    return {
+      ...bestSellerProduct,
+
+      // Actual product detail slug
+      slug: actualProduct?.slug || "",
+
+      // Product category
+      category: actualProduct?.category || "",
+
+      // Product image
+      image:
+        bestSellerProduct.images?.[0] ||
+        actualProduct?.image ||
+        "",
+
+      // Original price
+      originalPrice:
+        actualProduct?.originalPrice ??
+        Number(
+          bestSellerProduct.oldPrice.replace(/[^\d.]/g, "")
+        ),
+
+      // Sale price
+      salePrice:
+        actualProduct?.salePrice ??
+        Number(
+          bestSellerProduct.price.replace(/[^\d.]/g, "")
+        ),
+    };
+  }
+);
+
+export { enrichedBestSellerProducts };

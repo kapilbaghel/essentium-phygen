@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import ProductGallery from "@/components/shop/ProductGallery";
 import { notFound } from "next/navigation";
 import QuantitySelector from "@/components/shop/QuantitySelector";
 import AddToCartButton from "@/components/shop/AddToCartButton";
@@ -91,49 +92,12 @@ const category = categoryInfo[product.category];
           ================================= */}
 
           <div>
-
-            <div className="flex aspect-square items-center justify-center bg-[#F4F7F6]">
-
-              <img
-                src={product.image}
-                alt={product.name}
-                className="h-full w-full object-contain"
-              />
-
-            </div>
-
-
-            {/* THUMBNAILS */}
-
-            <div className="mt-5 flex gap-3 overflow-x-auto">
-
-              <button
-                type="button"
-                className="h-20 w-20 shrink-0 border border-[#397568] bg-white p-1"
-              >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full w-full object-contain"
-                />
-              </button>
-
-              {product.hoverImage && (
-                <button
-                  type="button"
-                  className="h-20 w-20 shrink-0 border border-[#ddd] bg-white p-1"
-                >
-                  <img
-                    src={product.hoverImage}
-                    alt=""
-                    className="h-full w-full object-contain"
-                  />
-                </button>
-              )}
-
-            </div>
-
-          </div>
+  <ProductGallery
+    images={product.images}
+    video={product.video}
+    productName={product.name}
+  />
+</div>
 
 
           {/* ================================

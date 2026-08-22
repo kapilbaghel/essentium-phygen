@@ -2,14 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import SvgLogo from "./svg-logo";
 
 export default function Navbar() {
+    const pathname = usePathname();
   const [shopOpen, setShopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const isActive = (href) => {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname.startsWith(href);
+};
 
   return (
 <motion.header
@@ -170,7 +179,6 @@ export default function Navbar() {
       gap-2
       overflow-hidden
       rounded-[14px]
-      bg-[#edf8e9]
       px-5
       py-3
       text-[15px]
@@ -181,24 +189,23 @@ export default function Navbar() {
 
     {/* Animated Background */}
 
-    <motion.span
-      className="
-        absolute
-        inset-0
-        origin-left
-        bg-[#dcefdF]
-      "
-      initial={{
-        scaleX: 0,
-      }}
-      whileHover={{
-        scaleX: 1,
-      }}
-      transition={{
-        duration: 0.3,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    />
+{isActive("/") && (
+  <motion.span
+    layoutId="active-navbar-pill"
+    className="
+      absolute
+      inset-0
+      z-0
+      rounded-[14px]
+      bg-[#edf8e9]
+    "
+    transition={{
+      type: "spring",
+      stiffness: 380,
+      damping: 30,
+    }}
+  />
+)}
 
     {/* Leaf Icon */}
 

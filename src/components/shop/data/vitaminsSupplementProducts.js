@@ -71,7 +71,7 @@ const vitaminsSupplementProducts = [
 
   {
     id: 3,
-    slug:"Vittum-Multivitamin-&-Multimineral-Tablets",
+    slug:"Vittum-Multivitamin-Multimineral-Tablets",
       category: "vitamins-supplements",
     name: "Vittum Multivitamin & Multimineral Tablets",
     image:
@@ -203,7 +203,7 @@ const vitaminsSupplementProducts = [
 
     {
     id: 7,
-    slug:"Zerova-Garcinia-&-Green-Tea-Capsules",
+    slug:"Zerova-Garcinia-Green-Tea-Capsules",
       category: "vitamins-supplements",
     name: "Zerova Garcinia & Green Tea Capsules",
     image:

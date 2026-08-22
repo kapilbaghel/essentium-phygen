@@ -1,4 +1,4 @@
-import { bestSellerProducts } from "./data/products";
+import { enrichedBestSellerProducts } from "./data/products";
 import ProductCarousel from "./ProductCarousel";
 
 export default function BestSeller() {
@@ -48,7 +48,7 @@ export default function BestSeller() {
             PRODUCT CAROUSEL
         ====================================================== */}
 
-        <ProductCarousel products={bestSellerProducts} />
+     <ProductCarousel products={enrichedBestSellerProducts} />
 
 
         {/* =====================================================

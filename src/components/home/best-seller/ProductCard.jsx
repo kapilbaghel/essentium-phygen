@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
+import Link from "next/link";
 export default function ProductCard({ product }) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -32,28 +32,32 @@ export default function ProductCard({ product }) {
 
         {/* IMAGE 1 */}
 
-        <img
-          src={firstImage}
-          alt={product.name}
-          className={`absolute inset-0 h-full w-full object-contain p-5 transition-all duration-500 ${
-            isHovered
-              ? "scale-105 opacity-0"
-              : "scale-100 opacity-100"
-          }`}
-        />
+   <Link
+  href={`/shop/products/${product.slug}`}
+  className="absolute inset-0 z-10 block"
+>
+  {/* IMAGE 1 */}
+  <img
+    src={firstImage}
+    alt={product.name}
+    className={`absolute inset-0 h-full w-full object-contain p-5 transition-all duration-500 ${
+      isHovered
+        ? "scale-105 opacity-0"
+        : "scale-100 opacity-100"
+    }`}
+  />
 
-
-        {/* IMAGE 2 */}
-
-        <img
-          src={secondImage}
-          alt={`${product.name} alternate view`}
-          className={`absolute inset-0 h-full w-full object-contain p-5 transition-all duration-500 ${
-            isHovered
-              ? "scale-105 opacity-100"
-              : "scale-100 opacity-0"
-          }`}
-        />
+  {/* IMAGE 2 */}
+  <img
+    src={secondImage}
+    alt={`${product.name} alternate view`}
+    className={`absolute inset-0 h-full w-full object-contain p-5 transition-all duration-500 ${
+      isHovered
+        ? "scale-105 opacity-100"
+        : "scale-100 opacity-0"
+    }`}
+  />
+</Link>
 
 
         {/* =================================================

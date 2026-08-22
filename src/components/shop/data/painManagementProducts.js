@@ -8,6 +8,25 @@ const painManagementProducts = [
   image: "https://static.wixstatic.com/media/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg",
   hoverImage: "https://static.wixstatic.com/media/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg",
 
+  images:[
+    "https://static.wixstatic.com/media/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_3a733d29e6494de69712b46dd0951a9c~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_3a733d29e6494de69712b46dd0951a9c~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_8cf7dc35d59a42f38908d368c3afe30d~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_8cf7dc35d59a42f38908d368c3afe30d~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_7d5461a4545a4a309b849ca835322746~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_7d5461a4545a4a309b849ca835322746~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_bf360dd954364f88b1888e06fa194e9d~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_bf360dd954364f88b1888e06fa194e9d~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_336ea08493f64e8aa4e5eb75ecaf35ee~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_336ea08493f64e8aa4e5eb75ecaf35ee~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_faf97b523f4649b587df66f32f2ef709~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_faf97b523f4649b587df66f32f2ef709~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_aad1e9a84a3c4372ac82315bc0215a0a~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_aad1e9a84a3c4372ac82315bc0215a0a~mv2.jpg",
+    "https://static.wixstatic.com/media/5b5a16_60ec500c0dc1497087f0ad74493d8fef~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_60ec500c0dc1497087f0ad74493d8fef~mv2.jpg"
+  ],
+
+  video:{
+
+      src:"https://video.wixstatic.com/video/5b5a16_3a2d2ccd98ad4b09ba18f20a6889147c/720p/mp4/file.mp4",
+      thumbnail:"https://static.wixstatic.com/media/5b5a16_aad1e9a84a3c4372ac82315bc0215a0a~mv2.jpg/v1/fit/w_537,h_537,q_90,enc_avif,quality_auto/5b5a16_aad1e9a84a3c4372ac82315bc0215a0a~mv2.jpg"
+  },
+
   originalPrice: 600,
   salePrice: 450,
   badge:"New",
@@ -38,6 +57,9 @@ const painManagementProducts = [
     name: "Rhuval Active Joint Support Capsules",
     image: "https://static.wixstatic.com/media/2a37a4_05e0328f21954dca85df0211895e947f~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_05e0328f21954dca85df0211895e947f~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/2a37a4_18b7decaa07c40b8902ee8c501c5cd43~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_18b7decaa07c40b8902ee8c501c5cd43~mv2.jpg",
+
+     images:[],
+
     originalPrice: 937,
     salePrice: 699,
     discount: "25% OFF",
@@ -69,6 +91,9 @@ const painManagementProducts = [
     name: "Rhuval Pro Glucosamine+ Tablets",
     image: "https://static.wixstatic.com/media/2a37a4_3668ddfb32b344d8babdb360374c32af~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_3668ddfb32b344d8babdb360374c32af~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/2a37a4_4b23e83ea935425eb7be2fd823fc35c9~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_4b23e83ea935425eb7be2fd823fc35c9~mv2.jpg",
+
+     images:[],
+
     originalPrice: 1399,
     salePrice: 799,
     discount: "43% OFF",
@@ -100,6 +125,9 @@ const painManagementProducts = [
     name: "Rhuval Oil - Joint Pain Relief Oil",
     image: "https://static.wixstatic.com/media/2a37a4_85ebf32e71d84ceab77ee8bd334ef933~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_85ebf32e71d84ceab77ee8bd334ef933~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/5b5a16_ab9ec4d9634a469db18d3cb66b49e7a2~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_ab9ec4d9634a469db18d3cb66b49e7a2~mv2.jpg",
+
+     images:[],
+
     originalPrice: 399,
     salePrice: 315,
     discount: "21% OFF",
@@ -131,6 +159,9 @@ const painManagementProducts = [
     name: "Viopatch Pain Relief Patch",
     image: "https://static.wixstatic.com/media/2a37a4_c86a1fcfb6624f73868c93b866301fcc~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_c86a1fcfb6624f73868c93b866301fcc~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/2a37a4_bb2242dc4baa461f8fe3c0d9ab3b731a~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_bb2242dc4baa461f8fe3c0d9ab3b731a~mv2.jpg",
+
+     images:[],
+
     originalPrice: 1000,
     salePrice: 800,
     discount: "20% OFF",
@@ -162,6 +193,9 @@ const painManagementProducts = [
     name: "Viopatch Large Pain Relief Patch",
     image: "https://static.wixstatic.com/media/2a37a4_c86a1fcfb6624f73868c93b866301fcc~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_c86a1fcfb6624f73868c93b866301fcc~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/2a37a4_bb2242dc4baa461f8fe3c0d9ab3b731a~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2a37a4_bb2242dc4baa461f8fe3c0d9ab3b731a~mv2.jpg",
+
+     images:[],
+
     originalPrice: 469,
     salePrice: 399,
     discount: "15% OFF",
@@ -193,6 +227,9 @@ const painManagementProducts = [
     name: "Viopatch Back Pain XL",
     image: "https://static.wixstatic.com/media/5b5a16_0ffdd336d29f42e894e37bb4d336883f~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_0ffdd336d29f42e894e37bb4d336883f~mv2.jpg",
     hoverImage: "https://static.wixstatic.com/media/5b5a16_d9936c0e0a794ce48c65d2325dcdcbfd~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_d9936c0e0a794ce48c65d2325dcdcbfd~mv2.jpg",
+
+     images:[],
+
     originalPrice: 469,
     salePrice: 399,
     discount: "15% OFF",
