@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import SvgLogo from "./svg-logo";
 
 export default function Navbar() {
@@ -11,7 +12,21 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <header className="w-full bg-[#fafcf9]">
+<motion.header
+  initial={{
+    opacity: 0,
+    y: -20,
+  }}
+  animate={{
+    opacity: 1,
+    y: 0,
+  }}
+  transition={{
+    duration: 0.6,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="w-full bg-[#fafcf9]"
+>
 
       {/* =====================================================
           ANNOUNCEMENT BAR
@@ -98,15 +113,30 @@ export default function Navbar() {
               LOGO
           ================================================== */}
 
-          <Link
-            href="/"
-            aria-label="Essentium Phygen Home"
-            className="flex shrink-0 items-center"
-          >
-            <SvgLogo
-              style={{ height: 500, width: 400 }}
-            />
-          </Link>
+        <motion.div
+  whileHover={{
+    scale: 1.03,
+    y: -1,
+  }}
+  whileTap={{
+    scale: 0.98,
+  }}
+  transition={{
+    duration: 0.25,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="shrink-0"
+>
+  <Link
+    href="/"
+    aria-label="Essentium Phygen Home"
+    className="flex items-center"
+  >
+    <SvgLogo
+      style={{ height: 500, width: 400 }}
+    />
+  </Link>
+</motion.div>
 
 
           {/* =================================================
@@ -115,56 +145,94 @@ export default function Navbar() {
 
           <div className="hidden items-center lg:flex">
 
-            {/* HOME */}
+           {/* HOME */}
 
-            <Link
-              href="/"
-              className="
-                relative
-                flex
-                items-center
-                gap-2
-                rounded-[14px]
-                bg-[#edf8e9]
-                px-5
-                py-3
-                text-[15px]
-                font-semibold
-                text-[#075b3a]
-                transition-all
-                duration-300
-                hover:bg-[#e4f4df]
-              "
-            >
+<motion.div
+  whileHover={{
+    y: -2,
+  }}
+  whileTap={{
+    scale: 0.98,
+  }}
+  transition={{
+    duration: 0.2,
+    ease: "easeOut",
+  }}
+  className="relative"
+>
+  <Link
+    href="/"
+    className="
+      group
+      relative
+      flex
+      items-center
+      gap-2
+      overflow-hidden
+      rounded-[14px]
+      bg-[#edf8e9]
+      px-5
+      py-3
+      text-[15px]
+      font-semibold
+      text-[#075b3a]
+    "
+  >
 
-              {/* Leaf icon */}
+    {/* Animated Background */}
 
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+    <motion.span
+      className="
+        absolute
+        inset-0
+        origin-left
+        bg-[#dcefdF]
+      "
+      initial={{
+        scaleX: 0,
+      }}
+      whileHover={{
+        scaleX: 1,
+      }}
+      transition={{
+        duration: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    />
 
-                <path
-                  d="M5 19c2-5 6-8 11-10"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
+    {/* Leaf Icon */}
 
-              <span>Home</span>
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="relative z-10 shrink-0"
+    >
+      <path
+        d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
 
-            </Link>
+      <path
+        d="M5 19c2-5 6-8 11-10"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
 
+    {/* Text */}
+
+    <span className="relative z-10">
+      Home
+    </span>
+
+  </Link>
+</motion.div>
 
             {/* =================================================
                 SHOP
@@ -912,24 +980,54 @@ export default function Navbar() {
 
               {/* HOME */}
 
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className="
-                  flex
-                  items-center
-                  gap-2
-                  rounded-xl
-                  bg-[#edf8e9]
-                  px-4
-                  py-3.5
-                  font-semibold
-                  text-[#075b3a]
-                "
-              >
-                Home
-              </Link>
+              <motion.div
+  whileHover={{ x: 4 }}
+  whileTap={{ scale: 0.98 }}
+  transition={{
+    duration: 0.2,
+    ease: "easeOut",
+  }}
+>
+  <Link
+    href="/"
+    onClick={() => setMobileOpen(false)}
+    className="
+      group
+      relative
+      flex
+      items-center
+      gap-2
+      overflow-hidden
+      rounded-xl
+      bg-[#edf8e9]
+      px-4
+      py-3.5
+      font-semibold
+      text-[#075b3a]
+    "
+  >
+    {/* Animated background */}
+    <motion.span
+      className="
+        absolute
+        inset-0
+        origin-left
+        bg-[#dcefdF]
+      "
+      initial={{ scaleX: 0 }}
+      whileHover={{ scaleX: 1 }}
+      transition={{
+        duration: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    />
 
+    {/* Text */}
+    <span className="relative z-10">
+      Home
+    </span>
+  </Link>
+</motion.div>
 
               {/* SHOP */}
 
@@ -1147,6 +1245,6 @@ export default function Navbar() {
         )}
 
       </div>
-    </header>
+   </motion.header>
   );
 }

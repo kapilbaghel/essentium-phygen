@@ -5,12 +5,12 @@ const painManagementProducts = [
   category: "pain-management",
   name: "Viopatch Knee Pain Relief Patch 10ct",
 
-  image: "...",
-  hoverImage: "...",
+  image: "https://static.wixstatic.com/media/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_c245949b8dad49828361bfe6b8eca52e~mv2.jpg",
+  hoverImage: "https://static.wixstatic.com/media/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg/v1/fill/w_438,h_438,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5b5a16_fab27062b19444d795a277f4706d8fc2~mv2.jpg",
 
   originalPrice: 600,
   salePrice: 450,
-
+  badge:"New",
   description: "Targeted relief and comfort for everyday joint and muscle discomfort.",
 
   ingredients: "Gaultheria, Menthol, Camphor, Eucalyptus Oil and Clove Oil.",

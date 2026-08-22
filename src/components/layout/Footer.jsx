@@ -2,32 +2,43 @@
 
 import Link from "next/link";
 import SvgLogo from "./svg-logo2";
+import { motion } from "motion/react";
 
 export default function Footer() {
   return (
     <footer className="px-3 pb-3 pt-3 sm:px-5 lg:px-6 lg:pt-8">
-      <div
-        className="
-          relative
-          mx-auto
-          max-w-[1440px]
-          overflow-hidden
-          rounded-[24px]
-          border
-          border-[#e6eee7]
-          bg-[#f8fcf8]
-          shadow-[0_8px_35px_rgba(18,65,43,0.08)]
-          transition-shadow
-          duration-500
-          hover:shadow-[0_12px_45px_rgba(18,65,43,0.12)]
-          animate-in
-          fade-in
-          slide-in-from-bottom-4
-          duration-700
-          ease-out
-        "
-      >
-
+   <motion.div
+  initial={{
+    opacity: 0,
+    y: 50,
+  }}
+  whileInView={{
+    opacity: 1,
+    y: 0,
+  }}
+  viewport={{
+    once: true,
+    amount: 0.12,
+  }}
+  transition={{
+    duration: 0.8,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="
+    relative
+    mx-auto
+    max-w-[1440px]
+    overflow-hidden
+    rounded-[24px]
+    border
+    border-[#e6eee7]
+    bg-[#f8fcf8]
+    shadow-[0_8px_35px_rgba(18,65,43,0.08)]
+    transition-shadow
+    duration-500
+    hover:shadow-[0_12px_45px_rgba(18,65,43,0.12)]
+  "
+>
         {/* =====================================================
             DECORATIVE LEAF - LEFT
         ====================================================== */}
@@ -143,7 +154,7 @@ export default function Footer() {
                 BRAND COLUMN
             ================================================= */}
 
-            <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 [animation-delay:80ms] [animation-fill-mode:backwards]">
+            <div>
 
               {/* Logo */}
 
@@ -219,7 +230,7 @@ export default function Footer() {
                 SHOP
             ================================================= */}
 
-            <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 [animation-delay:160ms] [animation-fill-mode:backwards]">
+            <div>
               <FooterColumn title="SHOP">
 
                 <FooterLink href="/shop/pain-management">
@@ -254,7 +265,7 @@ export default function Footer() {
                 QUICK LINKS
             ================================================= */}
 
-            <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 [animation-delay:240ms] [animation-fill-mode:backwards]">
+            <div>
               <FooterColumn title="QUICK LINKS">
 
                 <FooterLink href="/about-us">
@@ -297,7 +308,7 @@ export default function Footer() {
                 NEWSLETTER
             ================================================= */}
 
-            <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 [animation-delay:320ms] [animation-fill-mode:backwards]">
+            <div>
 
               <FooterHeading>
                 STAY UPDATED
@@ -541,12 +552,10 @@ export default function Footer() {
             />
 
           </div>
-
         </div>
 
-      </div>
+      </motion.div>
 
-      
     </footer>
   );
 }
