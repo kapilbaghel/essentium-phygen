@@ -7,324 +7,286 @@ import { motion, AnimatePresence } from "motion/react";
 import SvgLogo from "./svg-logo";
 
 export default function Navbar() {
-    const pathname = usePathname();
+  const pathname = usePathname();
+
   const [shopOpen, setShopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const isActive = (href) => {
-  if (href === "/") {
-    return pathname === "/";
-  }
 
-  return pathname.startsWith(href);
-};
+  const isActive = (href) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname.startsWith(href);
+  };
 
   return (
-<motion.header
-  initial={{
-    opacity: 0,
-    y: -20,
-  }}
-  animate={{
-    opacity: 1,
-    y: 0,
-  }}
-  transition={{
-    duration: 0.6,
-    ease: [0.22, 1, 0.36, 1],
-  }}
-  className="w-full bg-[#fafcf9]"
->
-
+    <motion.header
+      initial={{
+        opacity: 0,
+        y: -20,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="w-full bg-white"
+    >
       {/* =====================================================
-          ANNOUNCEMENT BAR
+          NAVBAR
       ====================================================== */}
 
-      <div className="bg-[#075b3a] text-white">
-        <div className="mx-auto flex min-h-[40px] max-w-[1440px] items-center justify-center px-4">
-
-          <div className="flex items-center gap-2 text-center text-[12px] font-medium sm:text-[13px]">
-
-            {/* Leaf */}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="shrink-0 text-[#a8d96d]"
-            >
-              <path
-                d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              <path
-                d="M5 19c2-5 6-8 11-10"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            <span>
-              Welcome to Essentium Phygen! Enjoy discounts up to 20%.
-              <span className="hidden sm:inline">
-                {" "}
-                Free shipping on orders above{" "}
-              </span>
-
-              <span className="sm:hidden">
-                {" "}
-                Free shipping above{" "}
-              </span>
-
-              <strong className="font-semibold">₹499</strong>.
-            </span>
-
-          </div>
-
-        </div>
-      </div>
-
-
-      {/* =====================================================
-          NAVBAR AREA
-      ====================================================== */}
-
-      <div className="px-3 py-3 sm:px-5 lg:px-6">
-
-        <nav
-          className="
-            relative
-            mx-auto
-            flex
-            max-w-[1440px]
-            items-center
-            justify-between
-            rounded-[24px]
-            border
-            border-[#edf1ed]
-            bg-white
-            px-4
-            py-3
-            shadow-[0_8px_30px_rgba(18,65,43,0.07)]
-            sm:px-6
-            lg:px-8
-            xl:px-10
-          "
-        >
-
-          {/* =================================================
-              LOGO
-          ================================================== */}
+      <nav
+        className="
+          relative
+          flex
+          w-full
+          items-center
+          justify-between
+          bg-white
+          px-6
+          py-5
+          sm:px-8
+          lg:px-12
+          xl:px-16
+        "
+      >
+        {/* =================================================
+            LOGO
+        ================================================== */}
 
         <motion.div
-  whileHover={{
-    scale: 1.03,
-    y: -1,
-  }}
-  whileTap={{
-    scale: 0.98,
-  }}
-  transition={{
-    duration: 0.25,
-    ease: [0.22, 1, 0.36, 1],
-  }}
-  className="shrink-0"
->
-  <Link
-    href="/"
-    aria-label="Essentium Phygen Home"
-    className="flex items-center"
-  >
-    <SvgLogo
-      style={{ height: 500, width: 400 }}
-    />
-  </Link>
-</motion.div>
+          whileHover={{
+            scale: 1.02,
+          }}
+          whileTap={{
+            scale: 0.98,
+          }}
+          transition={{
+            duration: 0.25,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="shrink-0"
+        >
+          <Link
+            href="/"
+            aria-label="Essentium Phygen Home"
+            className="flex items-center"
+          >
+            <SvgLogo
+              style={{
+                height: 52,
+                width: "auto",
+              }}
+            />
+          </Link>
+        </motion.div>
 
+        {/* =================================================
+            DESKTOP NAVIGATION
+        ================================================== */}
 
-          {/* =================================================
-              DESKTOP NAVIGATION
-          ================================================== */}
+        <div className="hidden items-center gap-9 lg:flex xl:gap-11">
+          {/* ================= HOME ================= */}
 
-          <div className="hidden items-center lg:flex">
+          <motion.div
+            whileHover={{ y: -1 }}
+            transition={{
+              duration: 0.2,
+              ease: "easeOut",
+            }}
+          >
+            <Link
+              href="/"
+              className={`
+                group
+                relative
+                flex
+                items-center
+                gap-2
+                py-2
+                text-[15px]
+                font-medium
+                transition-colors
+                duration-300
+                ${
+                  isActive("/")
+                    ? "text-[#075b3a]"
+                    : "text-[#111827] hover:text-[#075b3a]"
+                }
+              `}
+            >
+              {/* Leaf Icon */}
 
-           {/* HOME */}
-
-<motion.div
-  whileHover={{
-    y: -2,
-  }}
-  whileTap={{
-    scale: 0.98,
-  }}
-  transition={{
-    duration: 0.2,
-    ease: "easeOut",
-  }}
-  className="relative"
->
-  <Link
-    href="/"
-    className="
-      group
-      relative
-      flex
-      items-center
-      gap-2
-      overflow-hidden
-      rounded-[14px]
-      px-5
-      py-3
-      text-[15px]
-      font-semibold
-      text-[#075b3a]
-    "
-  >
-
-    {/* Animated Background */}
-
-{isActive("/") && (
-  <motion.span
-    layoutId="active-navbar-pill"
-    className="
-      absolute
-      inset-0
-      z-0
-      rounded-[14px]
-      bg-[#edf8e9]
-    "
-    transition={{
-      type: "spring",
-      stiffness: 380,
-      damping: 30,
-    }}
-  />
-)}
-
-    {/* Leaf Icon */}
-
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="relative z-10 shrink-0"
-    >
-      <path
-        d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      <path
-        d="M5 19c2-5 6-8 11-10"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-
-    {/* Text */}
-
-    <span className="relative z-10">
-      Home
-    </span>
-
-  </Link>
-</motion.div>
-
-            {/* =================================================
-                SHOP
-            ================================================== */}
-
-            <div className="relative ml-2">
-
-              <button
-                type="button"
-                onClick={() => setShopOpen(!shopOpen)}
-                className="
-                  flex
-                  items-center
-                  gap-1.5
-                  rounded-xl
-                  px-5
-                  py-3
-                  text-[15px]
-                  font-medium
-                  text-[#17251d]
-                  transition
-                  duration-200
-                  hover:bg-[#f1f7f0]
-                  hover:text-[#075b3a]
-                "
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="shrink-0"
               >
+                <path
+                  d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
 
-                <span>Shop</span>
+                <path
+                  d="M5 19c2-5 6-8 11-10"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
 
-                {/* Chevron */}
+              <span>Home</span>
 
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className={`
-                    transition-transform
-                    duration-200
-                    ${shopOpen ? "rotate-180" : ""}
-                  `}
-                >
-                  <path
-                    d="m6 9 6 6 6-6"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+              {/* Underline */}
 
-              </button>
+              <span
+                className={`
+                  absolute
+                  -bottom-[2px]
+                  left-0
+                  h-[2px]
+                  w-full
+                  origin-left
+                  bg-[#075b3a]
+                  transition-transform
+                  duration-300
+                  ${
+                    isActive("/")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }
+                `}
+              />
+            </Link>
+          </motion.div>
 
+          {/* ================= SHOP ================= */}
 
-              {/* SHOP DROPDOWN */}
+          <div className="relative">
+            <motion.button
+              type="button"
+              onClick={() => setShopOpen(!shopOpen)}
+              whileHover={{ y: -1 }}
+              transition={{
+                duration: 0.2,
+                ease: "easeOut",
+              }}
+              className="
+                group
+                relative
+                flex
+                items-center
+                gap-1.5
+                py-2
+                text-[15px]
+                font-medium
+                text-[#111827]
+                transition-colors
+                duration-300
+                hover:text-[#075b3a]
+              "
+            >
+              <span>Shop</span>
 
+              {/* Chevron */}
+
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                className={`
+                  transition-transform
+                  duration-300
+                  ${shopOpen ? "rotate-180" : ""}
+                `}
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              {/* Underline */}
+
+              <span
+                className="
+                  absolute
+                  -bottom-[2px]
+                  left-0
+                  h-[2px]
+                  w-full
+                  origin-left
+                  scale-x-0
+                  bg-[#075b3a]
+                  transition-transform
+                  duration-300
+                  group-hover:scale-x-100
+                "
+              />
+            </motion.button>
+
+            {/* ================= SHOP DROPDOWN ================= */}
+
+            <AnimatePresence>
               {shopOpen && (
-                <div
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    y: 8,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: 8,
+                  }}
+                  transition={{
+                    duration: 0.2,
+                  }}
                   className="
                     absolute
-                    left-0
-                    top-[54px]
+                    left-1/2
+                    top-[45px]
                     z-[100]
                     w-[240px]
-                    rounded-2xl
+                    -translate-x-1/2
                     border
                     border-[#e8eee8]
                     bg-white
                     p-2
-                    shadow-[0_15px_40px_rgba(18,65,43,0.12)]
+                    shadow-[0_15px_40px_rgba(18,65,43,0.10)]
                   "
                 >
-
                   <Link
                     href="/shop"
                     onClick={() => setShopOpen(false)}
                     className="
                       block
-                      rounded-xl
                       px-4
                       py-3
                       text-sm
                       text-[#26352d]
                       transition
-                      hover:bg-[#edf8e9]
+                      duration-200
+                      hover:bg-[#f3f8f2]
                       hover:text-[#075b3a]
                     "
                   >
@@ -336,13 +298,13 @@ export default function Navbar() {
                     onClick={() => setShopOpen(false)}
                     className="
                       block
-                      rounded-xl
                       px-4
                       py-3
                       text-sm
                       text-[#26352d]
                       transition
-                      hover:bg-[#edf8e9]
+                      duration-200
+                      hover:bg-[#f3f8f2]
                       hover:text-[#075b3a]
                     "
                   >
@@ -354,13 +316,13 @@ export default function Navbar() {
                     onClick={() => setShopOpen(false)}
                     className="
                       block
-                      rounded-xl
                       px-4
                       py-3
                       text-sm
                       text-[#26352d]
                       transition
-                      hover:bg-[#edf8e9]
+                      duration-200
+                      hover:bg-[#f3f8f2]
                       hover:text-[#075b3a]
                     "
                   >
@@ -372,13 +334,13 @@ export default function Navbar() {
                     onClick={() => setShopOpen(false)}
                     className="
                       block
-                      rounded-xl
                       px-4
                       py-3
                       text-sm
                       text-[#26352d]
                       transition
-                      hover:bg-[#edf8e9]
+                      duration-200
+                      hover:bg-[#f3f8f2]
                       hover:text-[#075b3a]
                     "
                   >
@@ -386,657 +348,505 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/shop/sleep-stress-management"
+                    href="/shop/wellness"
                     onClick={() => setShopOpen(false)}
                     className="
                       block
-                      rounded-xl
                       px-4
                       py-3
                       text-sm
                       text-[#26352d]
                       transition
-                      hover:bg-[#edf8e9]
+                      duration-200
+                      hover:bg-[#f3f8f2]
                       hover:text-[#075b3a]
                     "
                   >
-                    Sleep & Stress Management
+                    Wellness
                   </Link>
-
-                </div>
+                </motion.div>
               )}
-
-            </div>
-
-
-            {/* ABOUT US */}
-
-            <Link
-              href="/about-us"
-              className="
-                rounded-xl
-                px-5
-                py-3
-                text-[15px]
-                font-medium
-                text-[#17251d]
-                transition
-                duration-200
-                hover:bg-[#f1f7f0]
-                hover:text-[#075b3a]
-              "
-            >
-              About Us
-            </Link>
-
-
-            {/* BLOG */}
-
-            <Link
-              href="/blog"
-              className="
-                rounded-xl
-                px-5
-                py-3
-                text-[15px]
-                font-medium
-                text-[#17251d]
-                transition
-                duration-200
-                hover:bg-[#f1f7f0]
-                hover:text-[#075b3a]
-              "
-            >
-              Blog
-            </Link>
-
-
-            {/* CONTACT */}
-
-            <Link
-              href="/contact-us"
-              className="
-                rounded-xl
-                px-5
-                py-3
-                text-[15px]
-                font-medium
-                text-[#17251d]
-                transition
-                duration-200
-                hover:bg-[#f1f7f0]
-                hover:text-[#075b3a]
-              "
-            >
-              Contact Us
-            </Link>
-
+            </AnimatePresence>
           </div>
 
+          {/* ================= ABOUT US ================= */}
 
-          {/* =================================================
-              DESKTOP RIGHT
-          ================================================== */}
+          <NavLink
+            href="/about-us"
+            active={isActive("/about-us")}
+          >
+            About Us
+          </NavLink>
 
-          <div className="hidden items-center gap-2 xl:gap-3 lg:flex">
+          {/* ================= BLOG ================= */}
 
-            {/* SEARCH */}
+          <NavLink
+            href="/blog"
+            active={isActive("/blog")}
+          >
+            Blog
+          </NavLink>
 
+          {/* ================= CONTACT ================= */}
+
+          <NavLink
+            href="/contact-us"
+            active={isActive("/contact-us")}
+          >
+            Contact Us
+          </NavLink>
+        </div>
+
+        {/* =================================================
+            DESKTOP RIGHT SIDE
+        ================================================== */}
+
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+          {/* ================= SEARCH ================= */}
+
+          <div
+            className="
+              flex
+              h-[44px]
+              w-[205px]
+              items-center
+              rounded-full
+              border
+              border-[#e2e8e3]
+              bg-white
+              px-5
+              transition-all
+              duration-300
+              focus-within:border-[#075b3a]
+              xl:w-[250px]
+            "
+          >
+            <input
+              type="text"
+              placeholder="Search products..."
+              aria-label="Search products"
+              className="
+                min-w-0
+                flex-1
+                bg-transparent
+                text-[13px]
+                text-[#17251d]
+                outline-none
+                placeholder:text-[#8a968e]
+              "
+            />
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="shrink-0 text-[#17251d]"
+            >
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+
+              <path
+                d="m20 20-4-4"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          {/* ================= ACCOUNT ================= */}
+
+          <IconButton href="/account" label="My Account">
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle
+                cx="12"
+                cy="8"
+                r="3.5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+
+              <path
+                d="M5 20c.8-4 3.2-6 7-6s6.2 2 7 6"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              />
+            </svg>
+          </IconButton>
+
+          {/* ================= WISHLIST ================= */}
+
+          <IconButton href="/wishlist" label="Wishlist">
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8C3.2 5.7 5.3 4 8 4c1.7 0 3.2.8 4 2.2C12.8 4.8 14.3 4 16 4c2.7 0 4.8 1.7 4.8 4.8Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </IconButton>
+
+          {/* ================= CART ================= */}
+
+          <Link
+            href="/cart"
+            aria-label="Shopping Cart"
+            className="
+              group
+              relative
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-[#075b3a]
+              transition
+              duration-300
+              hover:scale-105
+            "
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M4 5h2l1.5 10h10L20 8H7"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              <circle
+                cx="9"
+                cy="19"
+                r="1"
+                fill="currentColor"
+              />
+
+              <circle
+                cx="17"
+                cy="19"
+                r="1"
+                fill="currentColor"
+              />
+            </svg>
+
+            <span
+              className="
+                absolute
+                -right-1
+                -top-1
+                flex
+                h-[18px]
+                min-w-[18px]
+                items-center
+                justify-center
+                rounded-full
+                bg-[#08713f]
+                px-1
+                text-[9px]
+                font-bold
+                text-white
+              "
+            >
+              0
+            </span>
+          </Link>
+        </div>
+
+        {/* =================================================
+            MOBILE RIGHT
+        ================================================== */}
+
+        <div className="flex items-center gap-1 lg:hidden">
+          {/* Search */}
+
+          <button
+            type="button"
+            onClick={() => setSearchOpen(!searchOpen)}
+            aria-label="Search"
+            className="
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-[#17251d]
+              transition
+              hover:text-[#075b3a]
+            "
+          >
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+
+              <path
+                d="m20 20-4-4"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+
+          {/* Cart */}
+
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            className="
+              relative
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-[#075b3a]
+            "
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M4 5h2l1.5 10h10L20 8H7"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              <circle
+                cx="9"
+                cy="19"
+                r="1"
+                fill="currentColor"
+              />
+
+              <circle
+                cx="17"
+                cy="19"
+                r="1"
+                fill="currentColor"
+              />
+            </svg>
+
+            <span
+              className="
+                absolute
+                right-0
+                top-0
+                flex
+                h-[17px]
+                min-w-[17px]
+                items-center
+                justify-center
+                rounded-full
+                bg-[#08713f]
+                px-1
+                text-[9px]
+                font-bold
+                text-white
+              "
+            >
+              0
+            </span>
+          </Link>
+
+          {/* Mobile Menu */}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle Menu"
+            className="
+              ml-1
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              text-[#17251d]
+              transition
+              hover:text-[#075b3a]
+            "
+          >
+            {mobileOpen ? (
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M6 6l12 12M18 6 6 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            ) : (
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* =====================================================
+          MOBILE SEARCH
+      ====================================================== */}
+
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: -10,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            exit={{
+              opacity: 0,
+              y: -10,
+            }}
+            className="border-t border-[#edf1ed] bg-white p-4 lg:hidden"
+          >
             <div
               className="
                 flex
                 h-[46px]
-                w-[210px]
                 items-center
                 rounded-full
                 border
                 border-[#e1e8e2]
-                bg-white
-                px-5
-                transition-all
-                duration-200
-                focus-within:border-[#79a98a]
-                focus-within:ring-4
-                focus-within:ring-[#075b3a]/5
-                xl:w-[250px]
+                px-4
+                focus-within:border-[#075b3a]
               "
             >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="mr-3 text-[#6f7d74]"
+              >
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+
+                <path
+                  d="m20 20-4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
 
               <input
+                autoFocus
                 type="text"
                 placeholder="Search products..."
-                aria-label="Search products"
                 className="
-                  min-w-0
-                  flex-1
+                  w-full
                   bg-transparent
-                  text-[14px]
-                  text-[#1d2c23]
+                  text-sm
+                  text-[#17251d]
                   outline-none
-                  placeholder:text-[#8a968e]
+                  placeholder:text-[#929c96]
                 "
               />
-
-              <svg
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="shrink-0 text-[#17251d]"
-              >
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="7"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                />
-
-                <path
-                  d="m20 20-4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
+      {/* =====================================================
+          MOBILE MENU
+      ====================================================== */}
 
-            {/* ACCOUNT */}
-
-            <Link
-              href="/account"
-              aria-label="My Account"
-              className="
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                text-[#17251d]
-                transition
-                duration-200
-                hover:bg-[#edf8e9]
-                hover:text-[#075b3a]
-              "
-            >
-
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <circle
-                  cx="12"
-                  cy="8"
-                  r="3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                />
-
-                <path
-                  d="M5 20c.8-4 3.2-6 7-6s6.2 2 7 6"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-            </Link>
-
-
-            {/* WISHLIST */}
-
-            <Link
-              href="/wishlist"
-              aria-label="Wishlist"
-              className="
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                text-[#17251d]
-                transition
-                duration-200
-                hover:bg-[#edf8e9]
-                hover:text-[#075b3a]
-              "
-            >
-
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8C3.2 5.7 5.3 4 8 4c1.7 0 3.2.8 4 2.2C12.8 4.8 14.3 4 16 4c2.7 0 4.8 1.7 4.8 4.8Z"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-            </Link>
-
-
-            {/* CART */}
-
-            <Link
-              href="/cart"
-              aria-label="Shopping Cart"
-              className="
-                relative
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                text-[#075b3a]
-                transition
-                duration-200
-                hover:bg-[#edf8e9]
-              "
-            >
-
-              <svg
-                width="23"
-                height="23"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M4 5h2l1.5 10h10L20 8H7"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-
-                <circle
-                  cx="9"
-                  cy="19"
-                  r="1"
-                  fill="currentColor"
-                />
-
-                <circle
-                  cx="17"
-                  cy="19"
-                  r="1"
-                  fill="currentColor"
-                />
-              </svg>
-
-              <span
-                className="
-                  absolute
-                  -right-1
-                  -top-1
-                  flex
-                  h-[19px]
-                  min-w-[19px]
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-[#08713f]
-                  px-1
-                  text-[10px]
-                  font-bold
-                  leading-none
-                  text-white
-                "
-              >
-                0
-              </span>
-
-            </Link>
-
-          </div>
-
-
-          {/* =================================================
-              MOBILE RIGHT
-          ================================================== */}
-
-          <div className="flex items-center gap-1 lg:hidden">
-
-            {/* MOBILE SEARCH */}
-
-            <button
-              type="button"
-              onClick={() => setSearchOpen(!searchOpen)}
-              aria-label="Search"
-              className="
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                text-[#17251d]
-                transition
-                hover:bg-[#edf8e9]
-              "
-            >
-
-              <svg
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="7"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                />
-
-                <path
-                  d="m20 20-4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-            </button>
-
-
-            {/* MOBILE CART */}
-
-            <Link
-              href="/cart"
-              aria-label="Cart"
-              className="
-                relative
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                text-[#075b3a]
-              "
-            >
-
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M4 5h2l1.5 10h10L20 8H7"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-
-                <circle
-                  cx="9"
-                  cy="19"
-                  r="1"
-                  fill="currentColor"
-                />
-
-                <circle
-                  cx="17"
-                  cy="19"
-                  r="1"
-                  fill="currentColor"
-                />
-              </svg>
-
-              <span
-                className="
-                  absolute
-                  right-0
-                  top-0
-                  flex
-                  h-[17px]
-                  min-w-[17px]
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-[#08713f]
-                  px-1
-                  text-[9px]
-                  font-bold
-                  leading-none
-                  text-white
-                "
-              >
-                0
-              </span>
-
-            </Link>
-
-
-            {/* MOBILE MENU */}
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle Menu"
-              className="
-                ml-1
-                flex
-                h-10
-                w-10
-                items-center
-                justify-center
-                rounded-full
-                bg-[#edf8e9]
-                text-[#075b3a]
-                transition
-                hover:bg-[#e1f3dc]
-              "
-            >
-
-              {mobileOpen ? (
-
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M6 6l12 12M18 6 6 18"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-              ) : (
-
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M4 7h16M4 12h16M4 17h16"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-              )}
-
-            </button>
-
-          </div>
-
-
-          {/* =================================================
-              MOBILE SEARCH
-          ================================================== */}
-
-          {searchOpen && (
-            <div
-              className="
-                absolute
-                left-3
-                right-3
-                top-[72px]
-                z-[90]
-                rounded-2xl
-                border
-                border-[#e4ebe4]
-                bg-white
-                p-3
-                shadow-[0_15px_35px_rgba(18,65,43,0.12)]
-                lg:hidden
-              "
-            >
-
-              <div
-                className="
-                  flex
-                  h-[46px]
-                  items-center
-                  rounded-xl
-                  border
-                  border-[#dfe8df]
-                  px-4
-                  focus-within:border-[#79a98a]
-                "
-              >
-
-                <svg
-                  width="19"
-                  height="19"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="mr-3 shrink-0 text-[#6f7d74]"
-                >
-                  <circle
-                    cx="11"
-                    cy="11"
-                    r="7"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  />
-
-                  <path
-                    d="m20 20-4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                <input
-                  autoFocus
-                  type="text"
-                  placeholder="Search products..."
-                  aria-label="Search products"
-                  className="
-                    w-full
-                    bg-transparent
-                    text-sm
-                    text-[#17251d]
-                    outline-none
-                    placeholder:text-[#929c96]
-                  "
-                />
-
-              </div>
-
-            </div>
-          )}
-
-        </nav>
-
-
-        {/* =====================================================
-            MOBILE NAVIGATION
-        ====================================================== */}
-
+      <AnimatePresence>
         {mobileOpen && (
-          <div
+          <motion.div
+            initial={{
+              opacity: 0,
+              height: 0,
+            }}
+            animate={{
+              opacity: 1,
+              height: "auto",
+            }}
+            exit={{
+              opacity: 0,
+              height: 0,
+            }}
             className="
-              mx-auto
-              mt-2
-              max-w-[1440px]
-              overflow-hidden
-              rounded-[22px]
-              border
-              border-[#e8eee8]
+              border-t
+              border-[#edf1ed]
               bg-white
-              shadow-[0_12px_35px_rgba(18,65,43,0.08)]
               lg:hidden
             "
           >
+            <div className="space-y-1 px-6 py-4">
+              <MobileLink
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                active={isActive("/")}
+              >
+                Home
+              </MobileLink>
 
-            <div className="p-3">
-
-              {/* HOME */}
-
-              <motion.div
-  whileHover={{ x: 4 }}
-  whileTap={{ scale: 0.98 }}
-  transition={{
-    duration: 0.2,
-    ease: "easeOut",
-  }}
->
-  <Link
-    href="/"
-    onClick={() => setMobileOpen(false)}
-    className="
-      group
-      relative
-      flex
-      items-center
-      gap-2
-      overflow-hidden
-      rounded-xl
-      bg-[#edf8e9]
-      px-4
-      py-3.5
-      font-semibold
-      text-[#075b3a]
-    "
-  >
-    {/* Animated background */}
-    <motion.span
-      className="
-        absolute
-        inset-0
-        origin-left
-        bg-[#dcefdF]
-      "
-      initial={{ scaleX: 0 }}
-      whileHover={{ scaleX: 1 }}
-      transition={{
-        duration: 0.3,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    />
-
-    {/* Text */}
-    <span className="relative z-10">
-      Home
-    </span>
-  </Link>
-</motion.div>
-
-              {/* SHOP */}
+              {/* Mobile Shop */}
 
               <button
                 type="button"
@@ -1046,17 +856,14 @@ export default function Navbar() {
                   w-full
                   items-center
                   justify-between
-                  rounded-xl
-                  px-4
-                  py-3.5
+                  py-3
                   text-left
                   font-medium
                   text-[#17251d]
                   transition
-                  hover:bg-[#f3f8f2]
+                  hover:text-[#075b3a]
                 "
               >
-
                 <span>Shop</span>
 
                 <svg
@@ -1066,7 +873,7 @@ export default function Navbar() {
                   fill="none"
                   className={`
                     transition-transform
-                    duration-200
+                    duration-300
                     ${mobileShopOpen ? "rotate-180" : ""}
                   `}
                 >
@@ -1078,180 +885,239 @@ export default function Navbar() {
                     strokeLinejoin="round"
                   />
                 </svg>
-
               </button>
 
-
-              {/* SHOP ITEMS */}
-
-              {mobileShopOpen && (
-                <div
-                  className="
-                    mb-2
-                    ml-3
-                    border-l
-                    border-[#dce8dc]
-                    pl-3
-                  "
-                >
-
-                  <Link
-                    href="/shop"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-[#506057] hover:bg-[#edf8e9]"
+              <AnimatePresence>
+                {mobileShopOpen && (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      height: 0,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      height: "auto",
+                    }}
+                    exit={{
+                      opacity: 0,
+                      height: 0,
+                    }}
+                    className="ml-4 border-l border-[#dce8dc] pl-4"
                   >
-                    All Products
-                  </Link>
+                    <Link
+                      href="/shop"
+                      onClick={() => setMobileOpen(false)}
+                      className="
+                        block
+                        py-2.5
+                        text-sm
+                        text-[#506057]
+                        hover:text-[#075b3a]
+                      "
+                    >
+                      All Products
+                    </Link>
 
-                  <Link
-                    href="/shop/pain-management"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-[#506057] hover:bg-[#edf8e9]"
-                  >
-                    Pain Management
-                  </Link>
+                    <Link
+                      href="/shop/pain-management"
+                      onClick={() => setMobileOpen(false)}
+                      className="
+                        block
+                        py-2.5
+                        text-sm
+                        text-[#506057]
+                        hover:text-[#075b3a]
+                      "
+                    >
+                      Pain Management
+                    </Link>
 
-                  <Link
-                    href="/shop/skin-hair-care"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-[#506057] hover:bg-[#edf8e9]"
-                  >
-                    Skin & Hair Care
-                  </Link>
+                    <Link
+                      href="/shop/skin-hair-care"
+                      onClick={() => setMobileOpen(false)}
+                      className="
+                        block
+                        py-2.5
+                        text-sm
+                        text-[#506057]
+                        hover:text-[#075b3a]
+                      "
+                    >
+                      Skin & Hair Care
+                    </Link>
 
-                  <Link
-                    href="/shop/vitamins-supplements"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-[#506057] hover:bg-[#edf8e9]"
-                  >
-                    Vitamins & Supplements
-                  </Link>
+                    <Link
+                      href="/shop/vitamins-supplements"
+                      onClick={() => setMobileOpen(false)}
+                      className="
+                        block
+                        py-2.5
+                        text-sm
+                        text-[#506057]
+                        hover:text-[#075b3a]
+                      "
+                    >
+                      Vitamins & Supplements
+                    </Link>
 
-                  <Link
-                    href="/shop/wellness"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-[#506057] hover:bg-[#edf8e9]"
-                  >
-                    Wellness
-                  </Link>
+                    <Link
+                      href="/shop/wellness"
+                      onClick={() => setMobileOpen(false)}
+                      className="
+                        block
+                        py-2.5
+                        text-sm
+                        text-[#506057]
+                        hover:text-[#075b3a]
+                      "
+                    >
+                      Wellness
+                    </Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                </div>
-              )}
-
-
-              {/* ABOUT */}
-
-              <Link
+              <MobileLink
                 href="/about-us"
                 onClick={() => setMobileOpen(false)}
-                className="
-                  block
-                  rounded-xl
-                  px-4
-                  py-3.5
-                  font-medium
-                  text-[#17251d]
-                  transition
-                  hover:bg-[#f3f8f2]
-                "
+                active={isActive("/about-us")}
               >
                 About Us
-              </Link>
+              </MobileLink>
 
-
-              {/* BLOG */}
-
-              <Link
+              <MobileLink
                 href="/blog"
                 onClick={() => setMobileOpen(false)}
-                className="
-                  block
-                  rounded-xl
-                  px-4
-                  py-3.5
-                  font-medium
-                  text-[#17251d]
-                  transition
-                  hover:bg-[#f3f8f2]
-                "
+                active={isActive("/blog")}
               >
                 Blog
-              </Link>
+              </MobileLink>
 
-
-              {/* CONTACT */}
-
-              <Link
+              <MobileLink
                 href="/contact-us"
                 onClick={() => setMobileOpen(false)}
-                className="
-                  block
-                  rounded-xl
-                  px-4
-                  py-3.5
-                  font-medium
-                  text-[#17251d]
-                  transition
-                  hover:bg-[#f3f8f2]
-                "
+                active={isActive("/contact-us")}
               >
                 Contact Us
-              </Link>
-
-
-              <div className="my-2 h-px bg-[#edf1ed]" />
-
-
-              {/* ACCOUNT / WISHLIST */}
-
-              <div className="grid grid-cols-2 gap-2">
-
-                <Link
-                  href="/account"
-                  onClick={() => setMobileOpen(false)}
-                  className="
-                    flex
-                    items-center
-                    justify-center
-                    rounded-xl
-                    bg-[#f3f8f2]
-                    px-4
-                    py-3
-                    text-sm
-                    font-medium
-                    text-[#075b3a]
-                  "
-                >
-                  Account
-                </Link>
-
-                <Link
-                  href="/wishlist"
-                  onClick={() => setMobileOpen(false)}
-                  className="
-                    flex
-                    items-center
-                    justify-center
-                    rounded-xl
-                    bg-[#f3f8f2]
-                    px-4
-                    py-3
-                    text-sm
-                    font-medium
-                    text-[#075b3a]
-                  "
-                >
-                  Wishlist
-                </Link>
-
-              </div>
-
+              </MobileLink>
             </div>
-
-          </div>
+          </motion.div>
         )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}
 
-      </div>
-   </motion.header>
+/* =========================================================
+   REUSABLE DESKTOP NAV LINK
+========================================================= */
+
+function NavLink({ href, active, children }) {
+  return (
+    <motion.div
+      whileHover={{ y: -1 }}
+      transition={{
+        duration: 0.2,
+        ease: "easeOut",
+      }}
+    >
+      <Link
+        href={href}
+        className={`
+          group
+          relative
+          block
+          py-2
+          text-[15px]
+          font-medium
+          transition-colors
+          duration-300
+          ${
+            active
+              ? "text-[#075b3a]"
+              : "text-[#111827] hover:text-[#075b3a]"
+          }
+        `}
+      >
+        {children}
+
+        <span
+          className={`
+            absolute
+            -bottom-[2px]
+            left-0
+            h-[2px]
+            w-full
+            origin-left
+            bg-[#075b3a]
+            transition-transform
+            duration-300
+            ${
+              active
+                ? "scale-x-100"
+                : "scale-x-0 group-hover:scale-x-100"
+            }
+          `}
+        />
+      </Link>
+    </motion.div>
+  );
+}
+
+/* =========================================================
+   ICON BUTTON
+========================================================= */
+
+function IconButton({ href, label, children }) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      className="
+        group
+        flex
+        h-10
+        w-10
+        items-center
+        justify-center
+        text-[#17251d]
+        transition
+        duration-300
+        hover:scale-105
+        hover:text-[#075b3a]
+      "
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* =========================================================
+   MOBILE LINK
+========================================================= */
+
+function MobileLink({ href, active, onClick, children }) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`
+        block
+        border-b
+        border-[#f0f3f0]
+        py-3
+        text-[15px]
+        font-medium
+        transition-colors
+        duration-300
+        ${
+          active
+            ? "text-[#075b3a]"
+            : "text-[#17251d] hover:text-[#075b3a]"
+        }
+      `}
+    >
+      {children}
+    </Link>
   );
 }
