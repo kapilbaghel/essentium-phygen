@@ -265,14 +265,19 @@ function PromiseIcon({ type }) {
 
 export default function About() {
   return (
-    <main className="overflow-hidden bg-[#FAFCF9] text-[#173A2A]">
+    <main
+  className="overflow-hidden text-[#173A2A] bg-cover bg-center bg-repeat"
+  style={{
+    backgroundImage: "url('/images/website-background.png')",
+  }}
+>
 
 
       {/* =====================================================
           HERO / INTRO
       ===================================================== */}
 
-      <section className="relative overflow-hidden bg-[#F3F8F1]">
+     <section className="relative overflow-hidden bg-transparent">
 
 
         {/* Background Glow */}
@@ -583,7 +588,7 @@ export default function About() {
           BRAND PROMISE
       ===================================================== */}
 
-      <section className="bg-[#F2F7EF] px-5 py-14 md:px-8 lg:px-10 lg:py-20">
+     <section className="bg-transparent px-5 py-14 md:px-8 lg:px-10 lg:py-20">
 
         <div className="mx-auto grid max-w-[1250px] overflow-hidden rounded-[32px] bg-white shadow-[0_15px_45px_rgba(25,72,43,0.06)] lg:grid-cols-2">
 
@@ -807,7 +812,7 @@ export default function About() {
           FINAL BRAND STATEMENT
       ===================================================== */}
 
-      <section className="relative bg-[#EAF4E6] px-5 py-14 text-center md:px-8">
+   <section className="relative bg-transparent px-5 py-14 text-center md:px-8">
 
         <div className="mx-auto max-w-3xl">
 

@@ -22,18 +22,33 @@ export default function BlogCard({ blog }) {
       className="
         group
         overflow-hidden
-        border
-        border-[#e1ebe4]
-        bg-white
-        transition-shadow
+        rounded-[14px]
+        border-[1.5px]
+        border-[#E6A52F]
+        bg-[#FFF4CC]
+        shadow-[0_7px_20px_rgba(196,140,35,0.16)]
+        transition-all
         duration-500
-        hover:shadow-[0_18px_45px_rgba(7,91,58,0.10)]
+        hover:-translate-y-1
+        hover:border-[#D99420]
+        hover:shadow-[0_16px_38px_rgba(196,140,35,0.25)]
       "
     >
-      {/* =========================
-          IMAGE
-      ========================== */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden">
+
+      {/* =========================================
+          BLOG IMAGE
+      ========================================== */}
+
+      <div
+        className="
+          relative
+          aspect-[4/3]
+          w-full
+          overflow-hidden
+          bg-[#FFF1C2]
+        "
+      >
+
         <motion.div
           className="relative h-full w-full"
           whileHover={{
@@ -44,33 +59,67 @@ export default function BlogCard({ blog }) {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
+
           <Image
             src={blog.image}
             alt={blog.title}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="
+              (max-width: 768px) 100vw,
+              (max-width: 1200px) 50vw,
+              33vw
+            "
             className="object-cover"
           />
+
         </motion.div>
+
       </div>
 
-      {/* =========================
-          CONTENT
-      ========================== */}
-      <div className="px-4 py-5">
 
-        {/* =========================
+      {/* =========================================
+          CONTENT
+      ========================================== */}
+
+      <div
+        className="
+          bg-gradient-to-br
+          from-[#FFF7D9]
+          via-[#FFF2C8]
+          to-[#FFE9B5]
+          px-4
+          py-5
+        "
+      >
+
+        {/* =========================================
             DATE / READ TIME
-        ========================== */}
-        <div className="mb-4 flex items-center justify-between text-[10px] text-gray-500">
-          
+        ========================================== */}
+
+        <div
+          className="
+            mb-4
+            flex
+            items-center
+            justify-between
+            text-[10px]
+            text-black
+          "
+        >
+
           <div className="flex items-center gap-1">
+
             <span>{blog.date}</span>
+
             <span>•</span>
+
             <span>{blog.readTime}</span>
+
           </div>
 
-          {/* MORE BUTTON */}
+
+          {/* MORE */}
+
           <motion.button
             type="button"
             whileHover={{
@@ -81,53 +130,68 @@ export default function BlogCard({ blog }) {
               duration: 0.25,
             }}
             aria-label="More options"
+            className="text-black"
           >
+
             <MoreVertical
               size={15}
-              strokeWidth={1.5}
+              strokeWidth={1.8}
             />
+
           </motion.button>
 
         </div>
 
-        {/* =========================
+
+        {/* =========================================
             TITLE
-        ========================== */}
+        ========================================== */}
+
         <h2
           className="
             min-h-[70px]
             font-serif
             text-[18px]
+            font-semibold
             leading-[1.25]
-            text-[var(--essentium-text)]
+            text-black
             transition-colors
             duration-300
-            group-hover:text-[var(--essentium-green)]
+            group-hover:text-[#A86600]
           "
         >
           {blog.title}
         </h2>
 
-        {/* =========================
+
+        {/* =========================================
             DESCRIPTION
-        ========================== */}
+        ========================================== */}
+
         <p
           className="
             mt-3
             min-h-[72px]
             text-[12px]
-            leading-[1.55]
-            text-gray-600
+            leading-[1.6]
+            text-black
           "
         >
           {blog.excerpt}
         </p>
 
-        {/* =========================
+
+        {/* =========================================
             DIVIDER
-        ========================== */}
+        ========================================== */}
+
         <motion.div
-          className="my-5 h-px w-full bg-[#e5ebe6]"
+          className="
+            my-5
+            h-px
+            w-full
+            bg-[#D99A2B]/45
+          "
           initial={{
             scaleX: 0.7,
             opacity: 0.5,
@@ -148,53 +212,61 @@ export default function BlogCard({ blog }) {
           }}
         />
 
-        {/* =========================
+
+        {/* =========================================
             BOTTOM
-        ========================== */}
+        ========================================== */}
+
         <div className="flex items-center justify-between">
 
-          {/* =========================
-              VIEWS / COMMENTS
-          ========================== */}
+          {/* VIEWS / COMMENTS */}
+
           <div
             className="
               flex
               items-center
-              gap-3
+              gap-4
               text-[10px]
-              text-gray-500
+              text-black
             "
           >
 
             {/* VIEWS */}
-            <div className="flex items-center gap-1">
+
+            <div className="flex items-center gap-1.5">
+
               <Eye
-                size={13}
-                strokeWidth={1.5}
+                size={14}
+                strokeWidth={1.8}
               />
 
               <span>
                 {blog.views}
               </span>
+
             </div>
 
+
             {/* COMMENTS */}
-            <div className="flex items-center gap-1">
+
+            <div className="flex items-center gap-1.5">
+
               <MessageCircle
-                size={13}
-                strokeWidth={1.5}
+                size={14}
+                strokeWidth={1.8}
               />
 
               <span>
                 {blog.comments}
               </span>
+
             </div>
 
           </div>
 
-          {/* =========================
-              HEART
-          ========================== */}
+
+          {/* HEART */}
+
           <motion.button
             type="button"
             whileHover={{
@@ -208,17 +280,26 @@ export default function BlogCard({ blog }) {
               stiffness: 400,
               damping: 15,
             }}
-            className="text-[var(--essentium-green)]"
+            className="
+              text-black
+              transition-colors
+              duration-300
+              hover:text-[#A86600]
+            "
             aria-label="Like this blog"
           >
+
             <Heart
-              size={15}
-              strokeWidth={1.5}
+              size={17}
+              strokeWidth={1.8}
             />
+
           </motion.button>
 
         </div>
+
       </div>
+
     </motion.article>
   );
 }
