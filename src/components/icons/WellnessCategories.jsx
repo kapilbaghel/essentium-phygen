@@ -43,7 +43,7 @@ const categories = [
 
 export default function WellnessCategories() {
   return (
-   <section className="w-full bg-white px-4 pt-5 pb-2 md:px-8 lg:px-14">
+  <section className="w-full bg-transparent px-4 pt-5 pb-2 md:px-8 lg:px-14">
       <div className="mx-auto max-w-[1250px]">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
 

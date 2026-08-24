@@ -13,14 +13,22 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={inter.className}>
-      <body className="m-0 min-h-screen bg-background font-sans antialiased">
-        <Navbar />
+      <body className="m-0 min-h-screen font-sans antialiased">
 
-        <main className="m-0 flex-1 p-0">
-          {children}
-        </main>
+        {/* GLOBAL BACKGROUND */}
+        <div className="site-background" />
 
-        <Footer />
+        {/* WEBSITE CONTENT */}
+        <div className="site-content">
+          <Navbar />
+
+          <main className="m-0 p-0">
+            {children}
+          </main>
+
+          <Footer />
+        </div>
+
       </body>
     </html>
   );

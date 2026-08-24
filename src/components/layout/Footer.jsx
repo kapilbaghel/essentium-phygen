@@ -6,7 +6,18 @@ import { motion } from "motion/react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#004d2b] text-white">
+ <footer
+  className="
+    mt-[5px]
+    mr-[5px]
+    mb-[10px]
+    ml-[5px]
+    rounded-[15px]
+    overflow-hidden
+    bg-[#004d2b]
+    text-white
+  "
+>
       <motion.footer
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -15,7 +26,7 @@ export default function Footer() {
           duration: 0.7,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="w-full bg-[#004d2b]"
+       className="w-full bg-[#004d2b]"
       >
         {/* =====================================================
             MAIN FOOTER

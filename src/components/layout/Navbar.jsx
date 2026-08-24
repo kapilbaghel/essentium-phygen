@@ -348,7 +348,7 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/shop/wellness"
+                    href="/shop/sleep-stress-management"
                     onClick={() => setShopOpen(false)}
                     className="
                       block
@@ -362,7 +362,7 @@ export default function Navbar() {
                       hover:text-[#075b3a]
                     "
                   >
-                    Wellness
+                    Sleep & Stress Management
                   </Link>
                 </motion.div>
               )}

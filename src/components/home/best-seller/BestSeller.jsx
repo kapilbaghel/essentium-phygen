@@ -3,77 +3,96 @@ import ProductCarousel from "./ProductCarousel";
 
 export default function BestSeller() {
   return (
-    <section className="w-full bg-white px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
+    <section
+      className="
+        relative
+        w-full
+        overflow-hidden
+      bg-transparent
+        px-4
+        py-10
+        sm:px-6
+        md:px-8
+        lg:px-12
+        xl:px-16
+      "
+    >
+      
 
-      <div className="mx-auto max-w-[1350px]">
+      <div className="relative mx-auto max-w-[1250px]">
 
-        {/* =====================================================
-            SECTION HEADING
-        ====================================================== */}
+        {/* =========================
+            HEADING
+        ========================== */}
 
-        <div className="mb-9 text-center md:mb-11">
-
-          {/* Small Label */}
+        <div className="mb-7 text-center">
 
           <div className="flex items-center justify-center gap-3">
 
-            <span className="h-[1px] w-10 bg-[#C9A24D]" />
+            <span className="h-px w-9 bg-[#C9A24D]" />
 
-            <span className="text-xs font-semibold uppercase tracking-[0.20em] text-[#1F863D]">
+            <span
+              className="
+                text-[9px]
+                font-semibold
+                uppercase
+                tracking-[0.25em]
+                text-[#08785F]
+              "
+            >
               Our Favorites
             </span>
 
-            <span className="h-[1px] w-10 bg-[#C9A24D]" />
+            <span className="h-px w-9 bg-[#C9A24D]" />
 
           </div>
 
-
-          {/* Main Heading */}
-
-          <h2 className="mt-3 text-3xl font-medium tracking-tight text-[#075B3A] md:text-4xl">
-            Best Seller
+          <h2
+            className="
+              mt-2
+              text-[30px]
+              font-semibold
+              leading-tight
+              text-[#075B3A]
+              md:text-[36px]
+            "
+          >
+            Best Sellers
           </h2>
 
-
-          {/* Description */}
-
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#657269]">
-            Discover our most loved wellness products, trusted by our customers.
+          <p
+            className="
+              mx-auto
+              mt-2
+              max-w-[430px]
+              text-[10px]
+              leading-[1.6]
+              text-[#52665A]
+              md:text-[11px]
+            "
+          >
+            Discover our most loved wellness products,
+            trusted by our customers.
           </p>
 
+          <div className="mt-2 flex justify-center gap-2">
+            <span className="h-px w-5 bg-[#C9A24D]" />
+            <span className="text-[8px] text-[#C9A24D]">✦</span>
+            <span className="h-px w-5 bg-[#C9A24D]" />
+          </div>
+
         </div>
 
 
-        {/* =====================================================
+        {/* =========================
             PRODUCT CAROUSEL
-        ====================================================== */}
+        ========================== */}
 
-     <ProductCarousel products={enrichedBestSellerProducts} />
-
-
-        {/* =====================================================
-            VIEW ALL PRODUCTS
-        ====================================================== */}
-
-        <div className="mt-9 flex justify-center">
-
-          <a
-            href="/shop"
-            className="group inline-flex items-center gap-2 border-b border-[#C9A24D] pb-1 text-sm font-medium text-[#075B3A] transition-colors duration-300 hover:text-[#1F863D]"
-          >
-
-            View All Products
-
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-
-          </a>
-
-        </div>
+        <ProductCarousel
+          products={enrichedBestSellerProducts}
+        />
 
       </div>
-
     </section>
   );
 }

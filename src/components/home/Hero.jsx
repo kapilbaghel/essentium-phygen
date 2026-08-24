@@ -34,18 +34,16 @@ export default function Hero() {
   };
 
   return (
-   <section className="relative m-0 mt-[2px] w-full overflow-hidden p-0">
+   <section className="relative m-0 w-full overflow-hidden p-0">
       {/* HERO */}
-      <div
+<div
   className="
     relative
     m-0
     w-full
     overflow-hidden
-    aspect-[1152/600]
-    min-h-[280px]
-    sm:min-h-[350px]
-    md:min-h-[450px]
+    h-[calc(100vh-88px)]
+    min-h-[500px]
   "
 >
         {/* SLIDES */}
@@ -75,7 +73,7 @@ export default function Hero() {
                   block
                   h-full
                   w-full
-                  object-contain
+                  object-co
                   object-center
                 "
               />
@@ -84,7 +82,7 @@ export default function Hero() {
         })}
 
         {/* LEFT ARROW */}
-        <button
+        {/* <button
           type="button"
           onClick={previousSlide}
           aria-label="Previous slide"
@@ -120,10 +118,10 @@ export default function Hero() {
           "
         >
           ←
-        </button>
+        </button> */}
 
         {/* RIGHT ARROW */}
-        <button
+        {/* <button
           type="button"
           onClick={nextSlide}
           aria-label="Next slide"
@@ -159,7 +157,7 @@ export default function Hero() {
           "
         >
           →
-        </button>
+        </button> */}
 
         {/* DOTS */}
         <div

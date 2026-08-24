@@ -56,7 +56,7 @@ const dosageForms = [
 
 export default function InnovativeDosage() {
   return (
-    <section className="w-full bg-[#FAFCF9] px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
+   <section className="w-full bg-transparent px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
 
       <div className="mx-auto max-w-[1200px]">
 
@@ -107,7 +107,7 @@ export default function InnovativeDosage() {
                 rounded-[18px]
                 border
                 border-[#E4EAE5]
-                bg-white
+                bg-transparent
                 shadow-[0_4px_20px_rgba(7,91,58,0.06)]
                 transition-all
                 duration-500

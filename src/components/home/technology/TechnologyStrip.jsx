@@ -23,7 +23,7 @@ const technologies = [
 
 export default function TechnologyStrip() {
   return (
-    <section className="w-full bg-[#F3F7F4] px-5 py-8 md:px-8 md:py-9 lg:px-14">
+   <section className="w-full bg-transparent px-5 py-8 md:px-8 md:py-9 lg:px-14">
 
       <div className="mx-auto max-w-[1350px]">
 

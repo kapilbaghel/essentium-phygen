@@ -9,7 +9,7 @@ import VideoSection from "@/components/home/videos/VideoSection";
 
 export default function Home() {
   return (
-    <div className="m-0 min-h-screen bg-[#FAFCF9] p-0">
+  <div className="m-0 min-h-screen bg-transparent p-0">
       {/* HERO */}
       <Hero />
 

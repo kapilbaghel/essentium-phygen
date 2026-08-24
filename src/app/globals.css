@@ -17,6 +17,36 @@ html {
 
 body {
   margin: 0;
-  background: var(--essentium-background);
+  min-height: 100vh;
   color: var(--essentium-text);
+  background: #f3f9ed;
+}
+
+/* =========================================
+   GLOBAL BOTANICAL BACKGROUND
+========================================= */
+
+.site-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url("/images/website-background.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================
+   WEBSITE CONTENT
+========================================= */
+
+.site-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
 }

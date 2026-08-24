@@ -38,7 +38,7 @@ const testimonials = [
 
 export default function CustomerTestimonials() {
   return (
-    <section className="w-full bg-white px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
+  <section className="w-full bg-transparent px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
 
       <div className="mx-auto max-w-[1200px]">
 

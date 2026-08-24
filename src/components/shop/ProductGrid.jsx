@@ -1,6 +1,7 @@
 "use client";
+
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Heart } from "lucide-react";
 import { useMemo, useState } from "react";
 
 export default function ProductGrid({ products = [] }) {
@@ -49,39 +50,99 @@ export default function ProductGrid({ products = [] }) {
   }, [products, sortValue]);
 
   return (
-    <section className="w-full bg-white">
+    <section
+      className="
+        w-full
+        min-h-screen
+        bg-cover
+        bg-center
+        bg-repeat
+      "
+      style={{
+        backgroundImage: "url('/images/website-background.png')",
+      }}
+    >
 
       {/* =====================================================
-          SORT DROPDOWN
+          TOP SORT AREA
       ====================================================== */}
 
-      <div className="mx-auto flex max-w-[1230px] justify-end px-5 pt-8 sm:px-8 lg:px-0">
+      <div
+        className="
+          mx-auto
+          flex
+          max-w-[1230px]
+          justify-end
+          px-5
+          pt-5
+          sm:px-8
+          lg:px-0
+        "
+      >
 
-        <div className="relative w-[200px]">
+        <div className="relative w-[150px] sm:w-[170px]">
 
           {/* SORT BUTTON */}
 
           <button
             type="button"
             onClick={() => setSortOpen((prev) => !prev)}
-            className="flex h-[40px] w-full items-center justify-between border border-[#777] bg-white px-3 text-[16px] text-[#222] transition-colors hover:border-[#333]"
+            className="
+              flex
+              h-[36px]
+              w-full
+              items-center
+              justify-between
+              rounded-[5px]
+              border-[1.5px]
+              border-[#173F8A]
+              bg-white/95
+              px-3
+              text-[13px]
+              font-medium
+              text-[#173F8A]
+              shadow-[0_2px_8px_rgba(23,63,138,0.08)]
+              transition-all
+              duration-200
+              hover:bg-[#F5FAFF]
+            "
           >
-            <span>{sortValue}</span>
+
+            <span>
+              {sortValue}
+            </span>
 
             <ChevronDown
-              size={19}
-              strokeWidth={1.5}
-              className={`transition-transform duration-200 ${
-                sortOpen ? "rotate-180" : ""
-              }`}
+              size={17}
+              strokeWidth={1.8}
+              className={`
+                transition-transform
+                duration-200
+                ${sortOpen ? "rotate-180" : ""}
+              `}
             />
+
           </button>
 
 
           {/* SORT OPTIONS */}
 
           {sortOpen && (
-            <div className="absolute right-0 top-[40px] z-50 w-full border border-[#999] bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]">
+            <div
+              className="
+                absolute
+                right-0
+                top-[41px]
+                z-[300]
+                w-full
+                overflow-hidden
+                rounded-[5px]
+                border
+                border-[#173F8A]
+                bg-white
+                shadow-[0_8px_20px_rgba(23,63,138,0.15)]
+              "
+            >
 
               {[
                 "Sort by",
@@ -91,14 +152,27 @@ export default function ProductGrid({ products = [] }) {
                 "Name A-Z",
                 "Name Z-A",
               ].map((option) => (
+
                 <button
                   key={option}
                   type="button"
                   onClick={() => handleSort(option)}
-                  className="block w-full px-6 py-3 text-left text-[15px] text-[#222] transition-colors hover:bg-[#f4f4f4]"
+                  className="
+                    block
+                    w-full
+                    px-4
+                    py-2.5
+                    text-left
+                    text-[12px]
+                    text-[#173F8A]
+                    transition-colors
+                    duration-200
+                    hover:bg-[#EAF7FA]
+                  "
                 >
                   {option}
                 </button>
+
               ))}
 
             </div>
@@ -113,115 +187,389 @@ export default function ProductGrid({ products = [] }) {
           PRODUCT GRID
       ====================================================== */}
 
-      <div className="mx-auto grid max-w-[1230px] grid-cols-1 gap-x-5 gap-y-10 px-5 pb-20 pt-7 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-0">
+      <div
+        className="
+          mx-auto
+          grid
+          max-w-[1230px]
+          grid-cols-1
+          gap-x-5
+          gap-y-5
+          px-5
+          pb-16
+          pt-5
+          sm:grid-cols-2
+          sm:px-8
+          lg:grid-cols-4
+          lg:px-0
+        "
+      >
 
-        {sortedProducts.map((product) => (
-          <Link
-            key={product.id}
-            href={`/shop/products/${product.slug}`}
-              className="group block min-w-0"
-          >
+        {sortedProducts.map((product) => {
 
-            {/* =================================================
-                PRODUCT IMAGE
-            ================================================= */}
+          /* =========================================
+             PRICES
+          ========================================== */
 
-            <div className="relative aspect-square overflow-hidden bg-[#EEF4F2]">
+          const salePrice = Number(
+            product.salePrice || product.price || 0
+          );
 
-              {/* SALE BADGE */}
+          const originalPrice = Number(
+            product.originalPrice ||
+              product.oldPrice ||
+              0
+          );
+
+
+          /* =========================================
+             DISCOUNT %
+          ========================================== */
+
+          const discountPercentage =
+            originalPrice > salePrice
+              ? Math.round(
+                  ((originalPrice - salePrice) /
+                    originalPrice) *
+                    100
+                )
+              : 0;
+
+
+          return (
+
+            <article
+              key={product.id}
+              className="
+                group
+                relative
+                w-full
+                overflow-hidden
+                rounded-[16px]
+                border-[1.5px]
+                border-[#173F8A]
+                bg-[#E6F7F9]
+                p-[7px]
+                shadow-[0_4px_14px_rgba(23,63,138,0.10)]
+                transition-all
+                duration-300
+                hover:-translate-y-1
+                hover:shadow-[0_10px_25px_rgba(23,63,138,0.18)]
+              "
+            >
+
+              {/* =================================================
+                  NEW / SALE BADGE
+              ================================================== */}
 
               {product.badge && (
-                <span className="absolute left-0 top-0 z-20 bg-[#397568] px-3 py-1 text-sm font-medium text-white">
+
+                <span
+                  className="
+                    absolute
+                    left-[13px]
+                    top-[13px]
+                    z-[100]
+                    rounded-[5px]
+                    border
+                    border-[#D8E4EA]
+                    bg-white
+                    px-[8px]
+                    py-[4px]
+                    text-[8px]
+                    font-bold
+                    uppercase
+                    tracking-wide
+                    text-[#173F8A]
+                    shadow-[0_2px_7px_rgba(0,0,0,0.12)]
+                  "
+                >
                   {product.badge}
                 </span>
+
               )}
 
 
-              {/* IMAGE WRAPPER */}
+              {/* =================================================
+                  DISCOUNT BADGE
+              ================================================== */}
 
-              <div className="absolute inset-0">
+              {discountPercentage > 0 && (
 
-                {/* FIRST IMAGE */}
+                <div
+                  className="
+                    absolute
+                    right-[13px]
+                    top-[13px]
+                    z-[100]
+                    flex
+                    h-[47px]
+                    w-[47px]
+                    flex-col
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-[#D7E4E8]
+                    bg-white
+                    text-center
+                    text-[#173F8A]
+                    shadow-[0_3px_10px_rgba(0,0,0,0.15)]
+                    transition-transform
+                    duration-300
+                    group-hover:scale-105
+                  "
+                >
 
-                <img
-                  src={product.image}
-                  alt={product.name}
+                  <span
+                    className="
+                      text-[10px]
+                      font-bold
+                      leading-none
+                    "
+                  >
+                    {discountPercentage}%
+                  </span>
+
+                  <span
+                    className="
+                      mt-[3px]
+                      text-[7px]
+                      font-bold
+                      uppercase
+                      leading-none
+                    "
+                  >
+                    OFF
+                  </span>
+
+                </div>
+
+              )}
+
+
+              {/* =================================================
+                  PRODUCT IMAGE AREA
+              ================================================== */}
+
+              <div
+                className="
+                  relative
+                  aspect-square
+                  overflow-hidden
+                  rounded-[25%]
+                  bg-[#D8F0F2]
+                "
+              >
+
+                {/* PRODUCT LINK */}
+
+                <Link
+                  href={`/shop/products/${product.slug}`}
                   className="
                     absolute
                     inset-0
-                    h-full
-                    w-full
-                    object-contain
-                    opacity-100
-                    transition-opacity
-                    duration-500
-                    ease-in-out
-                    group-hover:opacity-0
+                    z-10
+                    block
                   "
-                />
+                >
 
+                  {/* FIRST IMAGE */}
 
-                {/* SECOND IMAGE — HOVER */}
-
-                {product.hoverImage && (
                   <img
-                    src={product.hoverImage}
-                    alt=""
-                    aria-hidden="true"
+                    src={product.image}
+                    alt={product.name}
                     className="
                       absolute
                       inset-0
                       h-full
                       w-full
                       object-contain
-                      opacity-0
-                      transition-opacity
+                      p-[9px]
+                      opacity-100
+                      transition-all
                       duration-500
-                      ease-in-out
-                      group-hover:opacity-100
+                      ease-out
+                      group-hover:scale-[1.035]
+                      group-hover:opacity-0
                     "
                   />
-                )}
+
+
+                  {/* HOVER IMAGE */}
+
+                  {product.hoverImage && (
+
+                    <img
+                      src={product.hoverImage}
+                      alt={`${product.name} alternate view`}
+                      className="
+                        absolute
+                        inset-0
+                        h-full
+                        w-full
+                        object-contain
+                        p-[9px]
+                        opacity-0
+                        transition-all
+                        duration-500
+                        ease-out
+                        group-hover:scale-[1.035]
+                        group-hover:opacity-100
+                      "
+                    />
+
+                  )}
+
+                </Link>
+
+
+                {/* =================================================
+                    WISHLIST HEART
+                ================================================== */}
+
+                <button
+                  type="button"
+                  aria-label={`Add ${product.name} to wishlist`}
+                  className="
+                    absolute
+                    bottom-[9px]
+                    right-[9px]
+                    z-[100]
+                    flex
+                    h-[29px]
+                    w-[29px]
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-[#D4E1E8]
+                    bg-white
+                    text-[#173F8A]
+                    shadow-[0_3px_9px_rgba(0,0,0,0.16)]
+                    transition-all
+                    duration-300
+                    hover:scale-110
+                    hover:bg-[#173F8A]
+                    hover:text-white
+                  "
+                >
+
+                  <Heart
+                    size={14}
+                    strokeWidth={1.8}
+                  />
+
+                </button>
 
               </div>
 
-            </div>
+
+              {/* =================================================
+                  PRODUCT CONTENT
+              ================================================== */}
+
+              <div
+                className="
+                  px-[7px]
+                  pb-[8px]
+                  pt-[8px]
+                  text-center
+                "
+              >
+
+                {/* PRODUCT NAME */}
+
+                <Link
+                  href={`/shop/products/${product.slug}`}
+                  className="
+                    flex
+                    min-h-[34px]
+                    items-center
+                    justify-center
+                    text-center
+                    text-[10px]
+                    font-semibold
+                    leading-[1.35]
+                    text-[#173F8A]
+                    transition-colors
+                    duration-300
+                    hover:text-[#0C2F70]
+                    sm:text-[11px]
+                  "
+                >
+                  {product.name}
+                </Link>
 
 
-            {/* =================================================
-                PRODUCT NAME
-            ================================================= */}
+                {/* SMALL DIVIDER */}
 
-            <h3 className="mt-4 text-[16px] leading-6 text-[#222]">
-              {product.name}
-            </h3>
+                <span
+                  className="
+                    mx-auto
+                    my-[5px]
+                    block
+                    h-[1px]
+                    w-[20px]
+                    bg-[#173F8A]
+                  "
+                />
 
 
-            {/* =================================================
-                PRICE
-            ================================================= */}
+                {/* =================================================
+                    PRICE
+                ================================================== */}
 
-            <div className="mt-2 flex items-center gap-1 text-[15px]">
+                <div
+                  className="
+                    flex
+                    items-center
+                    justify-center
+                    gap-[7px]
+                    whitespace-nowrap
+                  "
+                >
 
-              {/* ORIGINAL PRICE */}
+                  {/* SALE PRICE */}
 
-              {product.originalPrice !== null &&
-                product.originalPrice !== undefined && (
-                  <span className="text-[#444] line-through">
-                    ₹{Number(product.originalPrice).toFixed(2)}
+                  <span
+                    className="
+                      text-[14px]
+                      font-bold
+                      text-[#173F8A]
+                      sm:text-[15px]
+                    "
+                  >
+                    ₹{salePrice.toFixed(2)}
                   </span>
-                )}
 
-              {/* SALE PRICE */}
 
-              <span className="text-[#222]">
-                ₹{Number(product.salePrice).toFixed(2)}
-              </span>
+                  {/* ORIGINAL PRICE */}
 
-            </div>
+                  {originalPrice > 0 && (
 
-          </Link>
-        ))}
+                    <span
+                      className="
+                        text-[8px]
+                        text-[#49648F]
+                        line-through
+                        sm:text-[9px]
+                      "
+                    >
+                      ₹{originalPrice.toFixed(2)}
+                    </span>
+
+                  )}
+
+                </div>
+
+              </div>
+
+            </article>
+
+          );
+
+        })}
 
       </div>
 

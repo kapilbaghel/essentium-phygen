@@ -66,7 +66,7 @@ const craftItems = [
 
 export default function DiscoverCraft() {
   return (
-    <section className="w-full bg-[#FAFCF9] px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
+   <section className="w-full bg-transparent px-5 py-14 md:px-8 md:py-16 lg:px-14 lg:py-20">
 
       <div className="mx-auto max-w-[1200px]">
 
@@ -112,7 +112,7 @@ export default function DiscoverCraft() {
             rounded-[16px]
             border
             border-[#E2E9E4]
-            bg-white
+            bg-transparent
             shadow-[0_5px_25px_rgba(7,91,58,0.06)]
             sm:grid-cols-2
             lg:grid-cols-4
