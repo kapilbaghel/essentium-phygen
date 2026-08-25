@@ -9,8 +9,21 @@ export default function AllProductsPage() {
       {/* =========================================
           PAGE HEADER
       ========================================= */}
-      <section className="border-b border-[#DDEBE1] bg-white">
-        <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-8 lg:px-10">
+<section
+  className="
+    relative
+    overflow-hidden
+    border-b
+    border-[#DDEBE1]
+    bg-cover
+    bg-center
+    bg-no-repeat
+  "
+  style={{
+    backgroundImage: "url('/images/website-background.png')",
+  }}
+>
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-8 md:px-8 lg:px-10">
 
           {/* Breadcrumb */}
           <div className="mb-5 flex items-center text-sm text-[#66736B]">

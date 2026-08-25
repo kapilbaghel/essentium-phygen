@@ -34,18 +34,27 @@ export default function Hero() {
   };
 
   return (
-   <section className="relative m-0 w-full overflow-hidden p-0">
+    <section className="relative m-0 w-full overflow-hidden p-0">
+
       {/* HERO */}
-<div
-  className="
-    relative
-    m-0
-    w-full
-    overflow-hidden
-    h-[calc(100vh-88px)]
-    min-h-[500px]
-  "
->
+      <div
+        className="
+          relative
+          m-0
+          w-full
+          overflow-hidden
+
+          h-[55vh]
+          min-h-[320px]
+
+          sm:h-[60vh]
+          sm:min-h-[400px]
+
+          md:h-[calc(100vh-88px)]
+          md:min-h-[500px]
+        "
+      >
+
         {/* SLIDES */}
         {heroImages.map((image, index) => {
           const position = index - currentSlide;
@@ -73,91 +82,16 @@ export default function Hero() {
                   block
                   h-full
                   w-full
-                  object-co
+                  object-cover
                   object-center
+
+                  sm:object-center
+                  md:object-center
                 "
               />
             </div>
           );
         })}
-
-        {/* LEFT ARROW */}
-        {/* <button
-          type="button"
-          onClick={previousSlide}
-          aria-label="Previous slide"
-          className="
-            absolute
-            left-4
-            top-1/2
-            z-20
-            flex
-            h-10
-            w-10
-            -translate-y-1/2
-            items-center
-            justify-center
-            rounded-full
-            border
-            border-[#DCE9DE]
-            bg-white/95
-            text-lg
-            text-[#1F6B3A]
-            shadow-md
-            backdrop-blur-sm
-            transition-all
-            duration-300
-            hover:scale-110
-            hover:bg-white
-
-            sm:left-6
-            sm:h-11
-            sm:w-11
-
-            lg:left-8
-          "
-        >
-          ←
-        </button> */}
-
-        {/* RIGHT ARROW */}
-        {/* <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="
-            absolute
-            right-4
-            top-1/2
-            z-20
-            flex
-            h-10
-            w-10
-            -translate-y-1/2
-            items-center
-            justify-center
-            rounded-full
-            border
-            border-[#DCE9DE]
-            bg-white/95
-            text-lg
-            text-[#1F6B3A]
-            shadow-md
-            backdrop-blur-sm
-            transition-all
-            duration-300
-            hover:scale-110
-            hover:bg-white
-
-            sm:right-6
-            sm:h-11
-            sm:w-11
-
-            lg:right-8
-          "
-        >
-          →
-        </button> */}
 
         {/* DOTS */}
         <div

@@ -43,302 +43,346 @@ export default function ContactForm() {
             HERO SECTION
         ====================================================== */}
 
-        <section className="relative overflow-hidden bg-transparent">
+       {/* =====================================================
+    HERO SECTION
+====================================================== */}
 
-          {/* Decorative Shapes */}
+<section className="relative overflow-hidden bg-transparent">
 
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -left-32
-              -top-24
-              h-80
-              w-80
-              rounded-full
-              bg-[#DDEED7]/45
-              blur-3xl
-            "
-          />
+  {/* =========================
+      DECORATIVE BACKGROUND
+  ========================== */}
 
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -right-40
-              top-20
-              h-[420px]
-              w-[420px]
-              rounded-full
-              bg-[#E4F0DF]/45
-              blur-3xl
-            "
-          />
+  {/* Top Left Glow */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -left-32
+      -top-32
+      h-[420px]
+      w-[420px]
+      rounded-full
+      bg-[#DDEED7]/50
+      blur-3xl
+    "
+  />
 
-          <div
-            className="
-              pointer-events-none
-              absolute
-              bottom-0
-              left-[35%]
-              h-32
-              w-32
-              rounded-full
-              border
-              border-[#D6E7D1]/60
-            "
-          />
+  {/* Top Right Glow */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -right-40
+      -top-20
+      h-[500px]
+      w-[500px]
+      rounded-full
+      bg-[#E8F2DF]/60
+      blur-3xl
+    "
+  />
+
+  {/* Bottom Left Shape */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -bottom-40
+      -left-20
+      h-[430px]
+      w-[650px]
+      rounded-[50%]
+      bg-[#DCECD5]/45
+      blur-2xl
+    "
+  />
+
+  {/* Bottom Right Shape */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -bottom-44
+      -right-32
+      h-[420px]
+      w-[620px]
+      rounded-[50%]
+      bg-[#E6F0DD]/55
+      blur-2xl
+    "
+  />
+
+  {/* =========================
+      HERO CONTENT
+  ========================== */}
+
+  <div
+    className="
+      relative
+      z-10
+      mx-auto
+      grid
+      min-h-[520px]
+      max-w-[1400px]
+      items-center
+      gap-8
+      px-6
+      py-12
+      sm:py-16
+      md:px-10
+    lg:grid-cols-[0.95fr_1.05fr]
+      lg:gap-4
+      lg:px-14
+      lg:py-14
+      xl:px-16
+    "
+  >
+
+    {/* =========================
+        LEFT CONTENT
+    ========================== */}
+
+    <div
+      className="
+        relative
+        z-20
+        max-w-[560px]
+      "
+    >
+
+      {/* CONTACT US LABEL */}
+
+      <div className="flex items-center gap-3">
+
+        <span className="h-[2px] w-10 bg-[#087A4B]" />
+
+        <span
+          className="
+            text-[11px]
+            font-semibold
+            uppercase
+            tracking-[0.28em]
+            text-[#087A4B]
+          "
+        >
+          Contact Us
+        </span>
+
+      </div>
 
 
-          {/* HERO CONTENT */}
+      {/* HEADING */}
 
-          <div
-            className="
-              relative
-              z-10
-              mx-auto
-              grid
-              min-h-[520px]
-              max-w-[1350px]
-              items-center
-              gap-14
-              px-6
-              py-16
-              md:px-10
-              lg:grid-cols-[1.05fr_0.95fr]
-              lg:px-16
-              lg:py-20
-            "
+      <h1
+        className="
+          mt-6
+          text-[48px]
+          font-semibold
+          leading-[0.98]
+          tracking-[-0.045em]
+          text-[#075B3A]
+          sm:text-[58px]
+          md:text-[64px]
+          lg:text-[68px]
+          xl:text-[74px]
+        "
+      >
+        We&apos;re Here
+
+        <span className="block text-[#159B67]">
+          to Help
+        </span>
+      </h1>
+
+
+      {/* GOLD ACCENT */}
+
+      <div className="mt-7 flex items-center gap-2">
+
+        <span className="h-[2px] w-10 bg-[#C9A24D]" />
+
+        <span className="h-1.5 w-1.5 rounded-full bg-[#C9A24D]" />
+
+      </div>
+
+
+      {/* DESCRIPTION */}
+
+      <p
+        className="
+          mt-7
+          max-w-[500px]
+          text-sm
+          leading-6
+          text-[#5B685F]
+          sm:text-base
+          sm:leading-7
+        "
+      >
+        Have a question or need assistance? We&apos;re here to help.
+        Reach out to us and we&apos;ll get back to you as soon as possible.
+      </p>
+
+
+      {/* CTA */}
+
+      <a
+        href="#contact-form"
+        className="
+          group
+          mt-8
+          inline-flex
+          items-center
+          gap-3
+          rounded-full
+          bg-[#087A4B]
+          px-7
+          py-3.5
+          text-sm
+          font-semibold
+          text-white
+          shadow-[0_12px_28px_rgba(7,91,58,0.16)]
+          transition-all
+          duration-300
+          hover:-translate-y-1
+          hover:bg-[#05663E]
+          hover:shadow-[0_18px_35px_rgba(7,91,58,0.22)]
+        "
+      >
+        Get In Touch
+
+        <span
+          className="
+            flex
+            h-6
+            w-6
+            items-center
+            justify-center
+            rounded-full
+            bg-white/10
+            transition-transform
+            duration-300
+            group-hover:translate-x-1
+          "
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
           >
+            <path
+              d="M5 12h14"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
 
-            {/* =================================================
-                LEFT CONTENT
-            ================================================= */}
+            <path
+              d="m13 6 6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
 
-            <div>
+      </a>
 
-              {/* Label */}
-
-              <div className="flex items-center gap-3">
-
-                <span className="h-[2px] w-10 bg-[#1F863D]" />
-
-                <span
-                  className="
-                    text-xs
-                    font-semibold
-                    uppercase
-                    tracking-[0.25em]
-                    text-[#1F863D]
-                  "
-                >
-                  Contact Us
-                </span>
-
-              </div>
+    </div>
 
 
-              {/* Heading */}
+    {/* =========================
+        RIGHT IMAGE
+    ========================== */}
 
-              <h1
-                className="
-                  mt-6
-                  max-w-2xl
-                  text-[48px]
-                  font-semibold
-                  leading-[1.02]
-                  tracking-[-0.04em]
-                  text-[#075B3A]
-                  sm:text-[58px]
-                  lg:text-[72px]
-                "
-              >
-                We&apos;re Here
+    <div
+      className="
+        relative
+        flex
+        min-h-[350px]
+        items-center
+        justify-center
+        sm:min-h-[400px]
+        lg:min-h-[500px]
+      "
+    >
 
-                <span className="block text-[#4D9A61]">
-                  to Help
-                </span>
-              </h1>
+      {/* IMAGE */}
 
-
-              {/* Gold Accent */}
-
-              <div className="mt-7 flex items-center gap-2">
-
-                <span className="h-[2px] w-14 bg-[#C9A24D]" />
-
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C9A24D]" />
-
-              </div>
-
-
-              {/* Description */}
-
-              <p
-                className="
-                  mt-7
-                  max-w-xl
-                  text-base
-                  leading-7
-                  text-[#5B685F]
-                  md:text-lg
-                "
-              >
-                Have a question or need assistance? We&apos;re here to help.
-                Reach out to us and we&apos;ll get back to you as soon as possible.
-              </p>
+      <img
+        src="/images/contact-img.png"
+        alt="Online customer support"
+        className="
+          relative
+          z-10
+          block
+          h-auto
+          w-full
+          max-w-[760px]
+          object-contain
+          object-center
+          lg:scale-[1.08]
+          xl:scale-[1.12]
+        "
+      />
 
 
-              {/* CTA */}
+      {/* SMALL GREEN DOT */}
 
-              <a
-                href="#contact-form"
-                className="
-                  group
-                  mt-9
-                  inline-flex
-                  items-center
-                  gap-3
-                  rounded-full
-                  bg-[#075B3A]
-                  px-7
-                  py-3.5
-                  text-sm
-                  font-semibold
-                  text-white
-                  shadow-[0_12px_28px_rgba(7,91,58,0.15)]
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:bg-[#06482F]
-                  hover:shadow-[0_18px_35px_rgba(7,91,58,0.22)]
-                "
-              >
-                Get In Touch
-
-                <span
-                  className="
-                    flex
-                    h-6
-                    w-6
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-white/10
-                    transition-transform
-                    duration-300
-                    group-hover:translate-x-1
-                  "
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <path
-                      d="M5 12h14"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-
-                    <path
-                      d="m13 6 6 6-6 6"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-
-              </a>
-
-            </div>
+      <span
+        className="
+          absolute
+          bottom-[13%]
+          left-[12%]
+          z-20
+          h-3
+          w-3
+          rounded-full
+          bg-[#0A8A52]
+        "
+      />
 
 
-            {/* =================================================
-                RIGHT HERO VISUAL
-            ================================================= */}
+      {/* DECORATIVE LEAF LINE */}
 
-            <div className="relative min-h-[400px]">
+      <div
+        className="
+          absolute
+          bottom-[7%]
+          left-[24%]
+          z-20
+          h-20
+          w-10
+          rotate-[28deg]
+          rounded-[100%_0_100%_0]
+          border
+          border-[#A9C8A0]
+          opacity-80
+        "
+      />
 
-              {/* CONTACT IMAGE */}
+      <div
+        className="
+          absolute
+          bottom-[10%]
+          left-[28%]
+          z-20
+          h-20
+          w-px
+          rotate-[28deg]
+          bg-[#A9C8A0]
+          opacity-80
+        "
+      />
 
-              <div
-                className="
-                  absolute
-                  inset-0
-                  z-0
-                  flex
-                  items-center
-                  justify-center
-                "
-              >
-                <img
-                  src="/images/contact-img.png"
-                  alt="Online customer support"
-                  className="
-                    h-full
-                    w-full
-                    object-contain
-                    rounded-[24px]
-                    opacity-90
-                  "
-                />
-              </div>
+    </div>
 
+  </div>
 
-              {/* Small Green Dot */}
-
-              <div
-                className="
-                  absolute
-                  bottom-[20%]
-                  left-[12%]
-                  h-3
-                  w-3
-                  rounded-full
-                  bg-[#1F863D]
-                "
-              />
-
-
-              {/* Botanical Leaf */}
-
-              <div
-                className="
-                  absolute
-                  bottom-[8%]
-                  left-[25%]
-                  h-20
-                  w-10
-                  rotate-[28deg]
-                  rounded-[100%_0_100%_0]
-                  border
-                  border-[#A9C8A0]
-                "
-              />
-
-              <div
-                className="
-                  absolute
-                  bottom-[11%]
-                  left-[29%]
-                  h-20
-                  w-px
-                  rotate-[28deg]
-                  bg-[#A9C8A0]
-                "
-              />
-
-            </div>
-
-          </div>
-
-        </section>
-
+</section>
 
         {/* =====================================================
             QUICK CONTACT CARDS
@@ -1374,18 +1418,27 @@ export default function ContactForm() {
                     group-hover:bg-[#F3F8EF]
                   "
                 >
-                  <img
-                    src="/images/amazon-logo.png"
-                    alt="Amazon"
-                    className="
-                      max-h-[82px]
-                      max-w-[235px]
-                      object-contain
-                      transition-transform
-                      duration-300
-                      group-hover:scale-105
-                    "
-                  />
+         <img
+  src="/images/contact-img.png"
+  alt="Online customer support"
+  className="
+    relative
+    z-10
+    block
+    h-auto
+    w-full
+    max-w-[700px]
+    object-contain
+    object-center
+    opacity-60
+    transition-opacity
+    duration-300
+    lg:translate-x-8
+    lg:scale-100
+    xl:translate-x-10
+    xl:scale-[1.02]
+  "
+/>
                 </div>
 
               </a>

@@ -905,7 +905,7 @@ export default function Navbar() {
                     className="ml-4 border-l border-[#dce8dc] pl-4"
                   >
                     <Link
-                      href="/shop"
+                      href="/shop/products"
                       onClick={() => setMobileOpen(false)}
                       className="
                         block
@@ -961,7 +961,7 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/shop/wellness"
+                      href="/shop/sleep-stress-management"
                       onClick={() => setMobileOpen(false)}
                       className="
                         block
@@ -971,7 +971,7 @@ export default function Navbar() {
                         hover:text-[#075b3a]
                       "
                     >
-                      Wellness
+                      Sleep & Stress Management
                     </Link>
                   </motion.div>
                 )}
