@@ -276,7 +276,7 @@ export default function Navbar() {
                   "
                 >
                   <Link
-                    href="/shop"
+                    href="/shop/products"
                     onClick={() => setShopOpen(false)}
                     className="
                       block
