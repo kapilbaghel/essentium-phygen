@@ -1,14 +1,31 @@
+"use client";
+
+import { useRef } from "react";
+import { useInView } from "framer-motion";
+import Link from "next/link";
 import { enrichedBestSellerProducts } from "./data/products";
 import ProductCarousel from "./ProductCarousel";
 
 export default function BestSeller() {
+  // =========================================
+  // BEST SELLER SECTION SCROLL DETECTION
+  // =========================================
+
+  const sectionRef = useRef(null);
+
+  const isSectionVisible = useInView(sectionRef, {
+    once: true,
+    amount: 0.25,
+  });
+
   return (
     <section
+      ref={sectionRef}
       className="
         relative
         w-full
         overflow-hidden
-      bg-transparent
+        bg-transparent
         px-4
         py-10
         sm:px-6
@@ -17,7 +34,6 @@ export default function BestSeller() {
         xl:px-16
       "
     >
-      
 
       <div className="relative mx-auto max-w-[1250px]">
 
@@ -83,14 +99,50 @@ export default function BestSeller() {
 
         </div>
 
-
         {/* =========================
             PRODUCT CAROUSEL
         ========================== */}
 
         <ProductCarousel
           products={enrichedBestSellerProducts}
+          isSectionVisible={isSectionVisible}
         />
+
+        {/* =========================
+    VIEW ALL PRODUCTS
+========================== */}
+
+<div className="mt-6 flex justify-center">
+  <Link
+    href="/shop/products"
+    className="
+      group
+      inline-flex
+      items-center
+      gap-2
+      text-[13px]
+      font-semibold
+      tracking-wide
+      text-[#087B58]
+      transition-all
+      duration-300
+      hover:text-[#075B3A]
+    "
+  >
+    <span>View All</span>
+
+    <span
+      className="
+        text-[16px]
+        transition-transform
+        duration-300
+        group-hover:translate-x-1
+      "
+    >
+      →
+    </span>
+  </Link>
+</div>
 
       </div>
     </section>

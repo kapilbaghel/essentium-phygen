@@ -27,7 +27,7 @@ export default function AllProductsPage() {
 
           {/* Breadcrumb */}
           <div className="mb-5 flex items-center text-sm text-[#66736B]">
-
+{/* 
             <Link
               href="/"
               className="transition-colors hover:text-[#075B3A]"
@@ -41,7 +41,7 @@ export default function AllProductsPage() {
 
             <span className="font-medium text-[#17251D]">
               All Products
-            </span>
+            </span> */}
 
           </div>
 

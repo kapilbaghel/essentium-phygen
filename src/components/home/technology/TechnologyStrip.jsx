@@ -84,15 +84,15 @@ export default function TechnologyStrip() {
                   justify-center
                   rounded-full
                   border
-                  border-[#C9A24D]
+                  border-[green]
                   bg-[#FBF8EF]
                   text-[10px]
                   font-semibold
                   tracking-[0.08em]
-                  text-[#075B3A]
+                  text-[green]
                   transition-all
                   duration-300
-                  group-hover:bg-[#C9A24D]
+                  group-hover:bg-[green]
                   group-hover:text-white
                 "
               >
@@ -111,7 +111,7 @@ export default function TechnologyStrip() {
                     text-[12px]
                     font-semibold
                     tracking-[0.03em]
-                    text-[#075B3A]
+                    text-[black]
                     md:text-[13px]
                   "
                 >
@@ -144,7 +144,7 @@ export default function TechnologyStrip() {
                   left-0
                   h-[2px]
                   w-0
-                  bg-[#C9A24D]
+                  bg-[green]
                   transition-all
                   duration-500
                   group-hover:w-full

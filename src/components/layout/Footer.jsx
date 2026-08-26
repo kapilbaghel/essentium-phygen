@@ -6,13 +6,13 @@ import { motion } from "motion/react";
 
 export default function Footer() {
   return (
- <footer
+<footer
   className="
-    mt-[5px]
-    mr-[5px]
-    mb-[10px]
-    ml-[5px]
-    rounded-[15px]
+    mt-[20px]
+    mb-[80px]
+    mx-auto
+    w-[84vw]
+    rounded-[25px]
     overflow-hidden
     bg-[#004d2b]
     text-white

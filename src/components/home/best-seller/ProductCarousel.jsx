@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import ProductCard from "./ProductCard";
 
-export default function ProductCarousel({ products = [] }) {
+export default function ProductCarousel({
+  products = [],
+  isSectionVisible = false,
+}) {
   const sliderRef = useRef(null);
 
   const [cardsPerView, setCardsPerView] = useState(4);
@@ -157,14 +160,18 @@ export default function ProductCarousel({ products = [] }) {
                 lg:gap-[20px]
                 "
               >
-                {slideProducts.map((product) => (
-                  <div
-                    key={product.id}
-                    className="min-w-0 flex-1"
-                  >
-                    <ProductCard product={product} />
-                  </div>
-                ))}
+            {slideProducts.map((product, productIndex) => (
+  <div
+    key={product.id}
+    className="min-w-0 flex-1"
+  >
+    <ProductCard
+      product={product}
+      index={start + productIndex}
+      isSectionVisible={isSectionVisible}
+    />
+  </div>
+))}
               </div>
             );
           }
