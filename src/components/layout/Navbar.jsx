@@ -36,6 +36,7 @@ export default function Navbar() {
   ========================================================= */
 
   const [shopOpen, setShopOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
 
   const [activeCategory, setActiveCategory] =
     useState("All Products");
@@ -181,16 +182,13 @@ const featuredProducts =
         fixed
         left-0
         top-0
-        z-[100]
+        z-[400]
         w-full
         transition-all
         duration-500
 
-        ${
-          isScrolled
-            ? "bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl"
-            : "bg-transparent"
-        }
+bg-transparent
+
       `}
     >
 
@@ -198,23 +196,42 @@ const featuredProducts =
           DESKTOP NAVBAR
       ====================================================== */}
 
-      <nav
-        className="
-          relative
-          mx-auto
-          flex
-          w-full
-          items-center
-          justify-between
-          gap-5
-          px-5
-          py-4
-          transition-all
-          duration-500
-          lg:px-8
-          xl:px-10
-        "
-      >
+<nav
+  className={`
+    relative
+    mx-auto
+    mt-5
+    flex
+    w-full
+    items-center
+    justify-between
+    gap-4
+    px-5
+    py-3
+    transition-all
+    duration-500
+
+    lg:w-[94vw]
+    lg:max-w-[1500px]
+    lg:rounded-full
+   lg:border
+lg:border-[#b8ef83]
+lg:px-6
+lg:py-2
+
+${
+  isScrolled
+    ? "lg:bg-white lg:shadow-[0_8px_30px_rgba(0,0,0,0.08)] lg:backdrop-blur-xl"
+    : "lg:bg-transparent lg:shadow-none lg:backdrop-blur-none"
+}
+
+xl:px-8
+    lg:shadow-none
+    lg:backdrop-blur-none
+
+    xl:px-8
+  `}
+>
 
         {/* =================================================
             LOGO
@@ -256,94 +273,72 @@ const featuredProducts =
             DESKTOP NAVIGATION CAPSULE
         ================================================== */}
 
-        <div
-          className="
-            hidden
-            w-[70vw]
-            max-w-[1100px]
-            min-w-[700px]
-            shrink-0
-            items-center
-            justify-center
-            lg:flex
-          "
-        >
+       <div
+  className="
+    hidden
+    min-w-0
+    flex-1
+    items-center
+    justify-center
+    lg:flex
+  "
+>
 
           <div
-            className={`
-              flex
-              h-[74px]
-              w-full
-              items-center
-              rounded-full
-              border
-              px-6
-              shadow-[0_0_20px_rgba(184,239,131,0.08)]
-              backdrop-blur-xl
-              transition-all
-              duration-500
+  className="
+    flex
+    h-[60px]
+    w-full
+    items-center
+    justify-center
+    px-2
+  "
+>
 
-              ${
-                isScrolled
-                  ? `
-                    border-[#b8ef83]
-                    bg-white/95
-                    shadow-[0_8px_30px_rgba(7,91,58,0.10)]
-                  `
-                  : `
-                    border-[#b8ef83]
-                    bg-black/20
-                  `
-              }
-            `}
-          >
-
-            <div
-              className="
-                flex
-                w-full
-                items-center
-                justify-between
-                gap-2
-              "
-            >
+<div
+  className="
+    flex
+    w-full
+    items-center
+    justify-start
+    gap-14
+    pl-24
+  "
+>
 
               {/* =================================================
                   HOME
               ================================================== */}
 
-              <motion.div
-                whileHover={{ y: -1 }}
-                transition={{
-                  duration: 0.2,
-                  ease: "easeOut",
-                }}
-              >
-
+          <motion.div
+  className="ml-8"
+  onMouseEnter={() => setShopOpen(false)}
+  whileHover={{ y: -1 }}
+  transition={{
+    duration: 0.2,
+    ease: "easeOut",
+  }}
+>
                 <Link
                   href="/"
-                  className={`
-                    flex
-                    items-center
-                    justify-center
-                    rounded-full
-                    px-6
-                    py-3
-                    text-[15px]
-                    font-medium
-                    transition-all
-                    duration-300
+                className={`
+  flex
+  items-center
+  justify-center
+  rounded-full
+  px-4
+  py-3
+  text-[15px]
+  font-medium
+  transition-all
+  duration-300
 
-                    ${
-                      isActive("/")
-                        ? isScrolled
-                          ? "bg-[#f5faf3] text-[#075b3a] shadow-[inset_0_0_0_2px_rgba(184,239,131,0.65)]"
-                          : "bg-white/90 text-[#075b3a] shadow-[inset_0_0_0_2px_rgba(184,239,131,0.65)]"
-                        : isScrolled
-                        ? "text-[#17251D] hover:bg-[#f3f8f3] hover:text-[#075b3a]"
-                        : "text-white/90 hover:bg-white/10 hover:text-white"
-                    }
-                  `}
+  ${
+    isActive("/")
+      ? "bg-white text-[#075B3A] shadow-[0_2px_10px_rgba(7,91,58,0.08)]"
+      : "text-black hover:bg-white/80 hover:text-[#075B3A]"
+  }
+`}
                 >
                   <span>Home</span>
                 </Link>
@@ -355,16 +350,15 @@ const featuredProducts =
                   SHOP
               ================================================== */}
 
-              <div className="relative">
+              <div className="relative group">
 
                 <motion.button
-                  type="button"
-                  onClick={() =>
-                    setShopOpen((prev) => !prev)
-                  }
-                  whileHover={{
-                    y: -1,
-                  }}
+  type="button"
+  onMouseEnter={() => setShopOpen(true)}
+  onClick={() => setShopOpen((prev) => !prev)}
+  whileHover={{
+    y: -1,
+  }}
                   transition={{
                     duration: 0.2,
                     ease: "easeOut",
@@ -374,22 +368,18 @@ const featuredProducts =
                     items-center
                     gap-1.5
                     rounded-full
-                    px-6
+                    px-4
                     py-3
                     text-[15px]
                     font-medium
                     transition-all
                     duration-300
 
-                    ${
-                      shopOpen
-                        ? isScrolled
-                          ? "bg-[#f3f8f3] text-[#075b3a]"
-                          : "bg-white/10 text-white"
-                        : isScrolled
-                        ? "text-[#17251D] hover:bg-[#f3f8f3] hover:text-[#075b3a]"
-                        : "text-white/90 hover:bg-white/10 hover:text-white"
-                    }
+                  ${
+  isActive("/shop")
+    ? "bg-white text-[#075B3A] shadow-[0_2px_10px_rgba(7,91,58,0.08)]"
+    : "text-black hover:bg-white/80 hover:text-[#075B3A]"
+}
                   `}
                 >
 
@@ -452,15 +442,17 @@ const featuredProducts =
                         duration: 0.25,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="
-                        absolute
-                        left-1/2
-                        top-[62px]
-                        z-[300]
-                        w-[900px]
-                        max-w-[calc(100vw-40px)]
-                        -translate-x-1/2
-                        overflow-hidden
+                        onMouseEnter={() => setShopOpen(true)}
+                       
+                     className="
+  absolute
+  left-80
+  top-[70px]
+  z-[300]
+  w-[900px]
+  max-w-[calc(100vw-40px)]
+  -translate-x-1/2
+  overflow-hidden
                         rounded-[22px]
                         border
                         border-[#DCE9DF]
@@ -526,14 +518,13 @@ const featuredProducts =
                             {shopCategories.map(
                               (category) => (
 
-                                <button
-                                  key={category}
-                                  type="button"
-                                  onMouseEnter={() =>
-                                    setActiveCategory(
-                                      category
-                                    )
-                                  }
+                               <Link
+  key={category}
+  href={categoryLinks[category]}
+  onMouseEnter={() =>
+    setActiveCategory(category)
+  }
+  onClick={closeShop}
                                   onClick={() =>
                                     setActiveCategory(
                                       category
@@ -591,7 +582,7 @@ const featuredProducts =
                                     →
                                   </span>
 
-                                </button>
+                              </Link>
 
                               )
                             )}
@@ -646,7 +637,7 @@ const featuredProducts =
 
                             </div>
 
-
+{/* 
                             <Link
                              href={categoryLinks[activeCategory] || "/shop/products"}
                               onClick={closeShop}
@@ -663,7 +654,7 @@ const featuredProducts =
                               "
                             >
                               View All →
-                            </Link>
+                            </Link> */}
 
                           </div>
 
@@ -807,13 +798,14 @@ const featuredProducts =
                   ABOUT US
               ================================================== */}
 
-              <NavLink
-                href="/about-us"
-                active={isActive("/about-us")}
-                isScrolled={isScrolled}
-              >
-                About Us
-              </NavLink>
+           <NavLink
+  href="/about-us"
+  active={isActive("/about-us")}
+  isScrolled={isScrolled}
+  onMouseEnter={() => setShopOpen(false)}
+>
+  About Us
+</NavLink>
 
 
               {/* =================================================
@@ -824,6 +816,7 @@ const featuredProducts =
                 href="/blog"
                 active={isActive("/blog")}
                 isScrolled={isScrolled}
+                onMouseEnter={() => setShopOpen(false)}
               >
                 Blog
               </NavLink>
@@ -837,6 +830,7 @@ const featuredProducts =
                 href="/contact-us"
                 active={isActive("/contact-us")}
                 isScrolled={isScrolled}
+                onMouseEnter={() => setShopOpen(false)}
               >
                 Contact Us
               </NavLink>
@@ -859,11 +853,7 @@ const featuredProducts =
                   transition-all
                   duration-300
 
-                  ${
-                    isScrolled
-                      ? "border-[#cbd8ce] bg-white"
-                      : "border-white/40 bg-white/10"
-                  }
+                border-[#cbd8ce] bg-transparent
                 `}
               >
 
@@ -876,11 +866,7 @@ const featuredProducts =
                     mr-3
                     shrink-0
 
-                    ${
-                      isScrolled
-                        ? "text-[#17251D]"
-                        : "text-white"
-                    }
+                 text-black
                   `}
                 >
 
@@ -911,11 +897,7 @@ const featuredProducts =
                     text-sm
                     outline-none
 
-                    ${
-                      isScrolled
-                        ? "text-[#17251D] placeholder:text-[#777]"
-                        : "text-white placeholder:text-white/70"
-                    }
+                    text-black placeholder:text-[#777]
                   `}
                 />
 
@@ -933,20 +915,15 @@ const featuredProducts =
         ================================================== */}
 
         <div
-          className={`
-            hidden
-            items-center
-            gap-1
-            lg:flex
-            xl:gap-2
-
-            ${
-              isScrolled
-                ? "text-[#17251D]"
-                : "text-white"
-            }
-          `}
-        >
+  className="
+    hidden
+    items-center
+    gap-1
+    lg:flex
+    xl:gap-2
+    text-black
+  "
+>
 
           {/* ACCOUNT */}
 
@@ -1023,6 +1000,7 @@ const featuredProducts =
               w-10
               items-center
               justify-center
+              text-black
               transition
               duration-300
               hover:scale-105
@@ -1665,22 +1643,34 @@ function NavLink({
   active,
   children,
   isScrolled,
+  onMouseEnter,
+  hoveredNav,
+  setHoveredNav,
 }) {
-
   return (
-
-    <motion.div
-      whileHover={{
-        y: -1,
-      }}
+   <motion.div
+  onMouseEnter={() => {
+    if (onMouseEnter) {
+      onMouseEnter();
+    }
+  }}
+  whileHover={{
+    y: -1,
+  }}
       transition={{
         duration: 0.2,
         ease: "easeOut",
       }}
     >
-
       <Link
         href={href}
+     onMouseEnter={() => {
+  setHoveredNav(href);
+
+  if (onMouseEnter) {
+    onMouseEnter();
+  }
+}}
         className={`
           flex
           items-center
@@ -1695,22 +1685,15 @@ function NavLink({
 
           ${
             active
-              ? isScrolled
-                ? "bg-[#f5faf3] text-[#075b3a]"
-                : "bg-white/90 text-[#075b3a]"
-              : isScrolled
-              ? "text-[#17251D] hover:bg-[#f3f8f3] hover:text-[#075b3a]"
-              : "text-white/90 hover:bg-white/10 hover:text-white"
+              ? "bg-white text-[#075B3A] shadow-[0_2px_10px_rgba(7,91,58,0.08)]"
+              : "text-black hover:bg-white/80 hover:text-[#075B3A]"
           }
         `}
       >
         {children}
       </Link>
-
     </motion.div>
-
   );
-
 }
 
 
@@ -1741,11 +1724,7 @@ function IconButton({
         duration-300
         hover:scale-105
 
-        ${
-          isScrolled
-            ? "text-[#17251D] hover:text-[#075b3a]"
-            : "text-white hover:text-[#b8ef83]"
-        }
+    text-black hover:text-[#075b3a]
       `}
     >
       {children}
@@ -1788,13 +1767,7 @@ function MobileLink({
             : "border-white/10"
         }
 
-        ${
-          active
-            ? "text-[#075b3a]"
-            : isScrolled
-            ? "text-[#17251D] hover:text-[#075b3a]"
-            : "text-white hover:text-[#b8ef83]"
-        }
+       text-black hover:text-[#075b3a]
       `}
     >
       {children}

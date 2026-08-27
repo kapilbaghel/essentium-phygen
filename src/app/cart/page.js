@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import Link from "next/link";
 
 export default function CartPage() {
@@ -13,11 +13,25 @@ export default function CartPage() {
     // =========================================
 
     useEffect(() => {
-        const savedCart = JSON.parse(
-            localStorage.getItem("cart") || "[]"
-        );
+        try {
+            const savedCart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
 
-        setCart(savedCart);
+            const normalizedCart = savedCart.map((item) => ({
+                ...item,
+                quantity: Math.max(
+                    1,
+                    Number(item.quantity) || 1
+                ),
+            }));
+
+            setCart(normalizedCart);
+        } catch (error) {
+            console.error("Failed to load cart:", error);
+            setCart([]);
+        }
+
         setLoaded(true);
     }, []);
 
@@ -26,7 +40,9 @@ export default function CartPage() {
     // =========================================
 
     const updateQuantity = (id, newQuantity) => {
-        if (newQuantity <= 0) {
+        const quantity = Number(newQuantity);
+
+        if (quantity <= 0) {
             removeItem(id);
             return;
         }
@@ -34,9 +50,9 @@ export default function CartPage() {
         const updatedCart = cart.map((item) =>
             item.id === id
                 ? {
-                    ...item,
-                    quantity: newQuantity,
-                }
+                      ...item,
+                      quantity: quantity,
+                  }
                 : item
         );
 
@@ -45,6 +61,34 @@ export default function CartPage() {
         localStorage.setItem(
             "cart",
             JSON.stringify(updatedCart)
+        );
+    };
+
+    // =========================================
+    // INCREASE QUANTITY
+    // =========================================
+
+    const increaseQuantity = (product) => {
+        const currentQuantity =
+            Number(product.quantity) || 1;
+
+        updateQuantity(
+            product.id,
+            currentQuantity + 1
+        );
+    };
+
+    // =========================================
+    // DECREASE QUANTITY
+    // =========================================
+
+    const decreaseQuantity = (product) => {
+        const currentQuantity =
+            Number(product.quantity) || 1;
+
+        updateQuantity(
+            product.id,
+            currentQuantity - 1
         );
     };
 
@@ -70,10 +114,15 @@ export default function CartPage() {
     // =========================================
 
     const estimatedTotal = cart.reduce(
-        (total, item) =>
-            total +
-            Number(item.salePrice) *
-            Number(item.quantity),
+        (total, item) => {
+            const price =
+                Number(item.salePrice) || 0;
+
+            const quantity =
+                Number(item.quantity) || 1;
+
+            return total + price * quantity;
+        },
         0
     );
 
@@ -130,8 +179,8 @@ export default function CartPage() {
         <main className="min-h-screen bg-white">
 
             {/* =====================================
-          PAGE HEADER
-      ====================================== */}
+                PAGE HEADER
+            ====================================== */}
 
             <section className="border-b border-[#e5e5e5] px-5 py-12">
 
@@ -152,25 +201,29 @@ export default function CartPage() {
 
 
             {/* =====================================
-          CART CONTENT
-      ====================================== */}
+                CART CONTENT
+            ====================================== */}
 
             <section className="px-5 py-12">
 
                 <div className="mx-auto grid max-w-[1230px] gap-10 lg:grid-cols-[1fr_360px]">
 
                     {/* =================================
-              PRODUCTS
-          ================================== */}
+                        PRODUCTS
+                    ================================== */}
 
                     <div>
 
                         {/* TABLE HEADER */}
 
-                        <div className="hidden border-b border-[#ddd] pb-4 text-sm text-[#666] md:grid md:grid-cols-[1fr_140px_120px] md:gap-5">
+                        <div className="hidden border-b border-[#ddd] pb-4 text-sm text-[#666] md:grid md:grid-cols-[1fr_140px_1fr] md:gap-5">
 
-                            <span>Product</span>
-                            <span>Quantity</span>
+                            <span>
+                                Product
+                            </span>
+
+                            <span></span>
+
                             <span className="text-right">
                                 Total
                             </span>
@@ -178,31 +231,38 @@ export default function CartPage() {
                         </div>
 
 
-                        {/* PRODUCTS */}
+                        {/* PRODUCTS LIST */}
 
                         <div>
 
                             {cart.map((product) => {
 
-                                const productTotal =
-                                    Number(product.salePrice) *
-                                    Number(product.quantity);
+                                const quantity =
+                                    Number(product.quantity) || 1;
+
+                                const salePrice =
+                                    Number(product.salePrice) || 0;
+
+                                const originalPrice =
+                                    Number(product.originalPrice) || 0;
 
                                 return (
                                     <article
                                         key={product.id}
-                                        className="border-b border-[#ddd] py-6"
+                                        className="border-b border-[#ddd] py-4"
                                     >
 
-                                        <div className="grid gap-5 md:grid-cols-[1fr_140px_120px] md:items-center">
+                                        <div className="grid gap-5 md:grid-cols-[1fr_140px_1fr] md:items-center">
 
-                                            {/* =====================
-                          PRODUCT
-                      ====================== */}
+                                            {/* =================================
+                                                PRODUCT
+                                            ================================== */}
 
-                                            <div className="flex gap-5">
+                                            <div className="flex gap-4">
 
-                                                <div className="h-[110px] w-[110px] shrink-0 bg-[#EEF4F2]">
+                                                {/* IMAGE */}
+
+                                                <div className="h-[95px] w-[95px] shrink-0 bg-[#EEF4F2]">
 
                                                     <img
                                                         src={product.image}
@@ -213,108 +273,125 @@ export default function CartPage() {
                                                 </div>
 
 
-                                                <div>
+                                                {/* DETAILS */}
+
+                                                <div className="flex-1">
+
+                                                    {/* PRODUCT NAME */}
 
                                                     <h2 className="text-[17px] leading-6 text-[#222]">
                                                         {product.name}
                                                     </h2>
 
 
-                                                    <div className="mt-3">
+                                                    {/* =================================
+                                                        QUANTITY
+                                                    ================================== */}
 
-                                                        {product.originalPrice && (
-                                                            <span className="mr-2 text-sm text-[#666] line-through">
-                                                                ₹
-                                                                {Number(
-                                                                    product.originalPrice
-                                                                ).toFixed(2)}
+                                                    <div className="cart-quantity mt-4">
+
+                                                        <div className="quantity-box">
+
+                                                            {/* MINUS */}
+
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    decreaseQuantity(
+                                                                        product
+                                                                    )
+                                                                }
+                                                                className="quantity-button"
+                                                                aria-label={`Decrease ${product.name} quantity`}
+                                                            >
+                                                                −
+                                                            </button>
+
+
+                                                            {/* QUANTITY */}
+
+                                                            <span className="quantity-value">
+                                                                {quantity}
                                                             </span>
-                                                        )}
 
-                                                        <span className="text-sm text-[#222]">
-                                                            ₹
-                                                            {Number(
-                                                                product.salePrice
-                                                            ).toFixed(2)}
-                                                        </span>
+
+                                                            {/* PLUS */}
+
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    increaseQuantity(
+                                                                        product
+                                                                    )
+                                                                }
+                                                                className="quantity-button"
+                                                                aria-label={`Increase ${product.name} quantity`}
+                                                            >
+                                                                +
+                                                            </button>
+
+                                                        </div>
 
                                                     </div>
 
-
-                                                    {/* REMOVE */}
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            removeItem(product.id)
-                                                        }
-                                                        className="mt-4 flex items-center gap-2 text-sm text-[#777] transition hover:text-red-600"
-                                                    >
-                                                        <Trash2
-                                                            size={16}
-                                                            strokeWidth={1.5}
-                                                        />
-
-                                                        Remove
-                                                    </button>
-
                                                 </div>
 
                                             </div>
 
 
-                                            {/* =====================
-                          QUANTITY
-                      ====================== */}
+                                            {/* =================================
+                                                EMPTY MIDDLE COLUMN
+                                            ================================== */}
 
-                                            <div>
+                                            <div></div>
 
-                                                <div className="flex h-10 w-[105px] items-center border border-[#999]">
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            updateQuantity(
-                                                                product.id,
-                                                                product.quantity - 1
-                                                            )
-                                                        }
-                                                        className="flex h-full w-8 items-center justify-center hover:bg-[#f5f5f5]"
-                                                    >
-                                                        <Minus size={15} />
-                                                    </button>
+                                            {/* =================================
+                                                PRICE + DELETE
+                                            ================================== */}
 
-                                                    <span className="flex flex-1 justify-center text-sm">
-                                                        {product.quantity}
+                                            <div className="flex flex-col items-end gap-1 text-right">
+
+                                                {/* DELETE */}
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        removeItem(
+                                                            product.id
+                                                        )
+                                                    }
+                                                    className="mb-1 cursor-pointer border-0 bg-transparent p-0 text-[#222] transition hover:text-red-600"
+                                                    aria-label={`Remove ${product.name}`}
+                                                >
+
+                                                    <Trash2
+                                                        size={17}
+                                                        strokeWidth={1.5}
+                                                    />
+
+                                                </button>
+
+
+                                                {/* ORIGINAL PRICE */}
+
+                                                {product.originalPrice && (
+                                                    <span className="text-[13px] text-[#777] line-through">
+                                                        ₹
+                                                        {originalPrice.toFixed(
+                                                            2
+                                                        )}
                                                     </span>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            updateQuantity(
-                                                                product.id,
-                                                                product.quantity + 1
-                                                            )
-                                                        }
-                                                        className="flex h-full w-8 items-center justify-center hover:bg-[#f5f5f5]"
-                                                    >
-                                                        <Plus size={15} />
-                                                    </button>
-
-                                                </div>
-
-                                            </div>
+                                                )}
 
 
-                                            {/* =====================
-                          TOTAL
-                      ====================== */}
+                                                {/* SALE PRICE */}
 
-                                            <div className="text-left md:text-right">
-
-                                                <span className="text-base font-medium text-[#222]">
+                                                <span className="text-[15px] font-medium text-[#222]">
                                                     ₹
-                                                    {productTotal.toFixed(2)}
+                                                    {salePrice.toFixed(
+                                                        2
+                                                    )}
                                                 </span>
 
                                             </div>
@@ -331,8 +408,8 @@ export default function CartPage() {
 
 
                     {/* =================================
-              ORDER SUMMARY
-          ================================== */}
+                        ORDER SUMMARY
+                    ================================== */}
 
                     <aside className="h-fit border border-[#ddd] p-6">
 
@@ -350,7 +427,10 @@ export default function CartPage() {
                             </span>
 
                             <span className="font-medium text-[#222]">
-                                ₹{estimatedTotal.toFixed(2)}
+                                ₹
+                                {estimatedTotal.toFixed(
+                                    2
+                                )}
                             </span>
 
                         </div>
@@ -380,7 +460,10 @@ export default function CartPage() {
                             </span>
 
                             <span className="text-lg font-semibold text-[#222]">
-                                ₹{estimatedTotal.toFixed(2)}
+                                ₹
+                                {estimatedTotal.toFixed(
+                                    2
+                                )}
                             </span>
 
                         </div>
@@ -410,6 +493,89 @@ export default function CartPage() {
                 </div>
 
             </section>
+
+
+            {/* =====================================
+                QUANTITY FORCE CSS
+            ====================================== */}
+
+            <style jsx>{`
+
+                .cart-quantity .quantity-box {
+                    display: flex !important;
+                    align-items: center !important;
+                    width: 80px !important;
+                    height: 36px !important;
+                    border: 1px solid #999 !important;
+                    background: #ffffff !important;
+                    color: #000000 !important;
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                }
+
+                .cart-quantity .quantity-button {
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+
+                    width: 25px !important;
+                    height: 100% !important;
+
+                    padding: 0 !important;
+                    margin: 0 !important;
+
+                    border: 0 !important;
+                    outline: none !important;
+
+                    background: transparent !important;
+
+                    color: #000000 !important;
+
+                    font-size: 17px !important;
+                    font-family: Arial, sans-serif !important;
+                    font-weight: 400 !important;
+                    line-height: 1 !important;
+
+                    opacity: 1 !important;
+                    visibility: visible !important;
+
+                    cursor: pointer !important;
+                }
+
+                .cart-quantity .quantity-value {
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+
+                    flex: 1 !important;
+                    height: 100% !important;
+
+                    color: #000000 !important;
+
+                    font-size: 14px !important;
+                    font-family: Arial, sans-serif !important;
+                    font-weight: 400 !important;
+                    line-height: 1 !important;
+
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                }
+
+                .cart-quantity .quantity-button:hover {
+                    background: #f5f5f5 !important;
+                    color: #000000 !important;
+                }
+
+                .cart-quantity .quantity-button:focus {
+                    outline: none !important;
+                    color: #000000 !important;
+                }
+
+                .cart-quantity .quantity-button:active {
+                    color: #000000 !important;
+                }
+
+            `}</style>
 
         </main>
     );

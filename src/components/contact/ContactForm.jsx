@@ -1419,7 +1419,7 @@ export default function ContactForm() {
                   "
                 >
          <img
-  src="/images/contact-img.png"
+  src="/images/amazon-logo.png"
   alt="Online customer support"
   className="
     relative
