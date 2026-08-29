@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
-  Leaf,
+  Layers3,
   Atom,
   FlaskConical,
   Sprout,
@@ -32,7 +32,7 @@ const craftItems = [
       "Long Lasting Comfort",
     ],
 
-icon: Leaf,
+icon: Layers3,
   },
 
   {
