@@ -290,57 +290,50 @@ export default function Footer() {
 
               {/* Benefits */}
 
-              <div
-                className="
-                  mt-8
-                  grid
-                  grid-cols-1
-                  gap-6
-                  sm:grid-cols-2
-                "
-              >
-                <Benefit
-                  icon={<TruckIcon />}
-                  title="Free Shipping"
-                  description={
-                    <>
-                      on orders above
-                      <br />
-                      ₹499
-                    </>
-                  }
-                />
 
-                <Benefit
-                  icon={<OfferIcon />}
-                  title="Up to 20% Off"
-                  description={
-                    <>
-                      on selected
-                      <br />
-                      products
-                    </>
-                  }
-                />
+<div
+  className="
+    mt-8
+    flex
+    w-full
+    items-center
+    justify-between
+    gap-4
+    border-t
+    border-white/40
+    pt-6
+  "
+>
+  <Benefit
+    icon={<TruckIcon />}
+    title="Free Shipping"
+    description={
+      <>
+        on orders above ₹499
+      </>
+    }
+  />
 
-                <Benefit
-                  icon={<LockIcon />}
-                  title={
-                    <>
-                      Secure
-                      <br />
-                      Payments
-                    </>
-                  }
-                  description={
-                    <>
-                      100% safe &
-                      <br />
-                      secure
-                    </>
-                  }
-                />
-              </div>
+  <Benefit
+    icon={<OfferIcon />}
+    title="Up to 20% Off"
+    description={
+      <>
+        on selected products
+      </>
+    }
+  />
+
+  <Benefit
+    icon={<LockIcon />}
+    title="Secure Payments"
+    description={
+      <>
+        100% safe & secure
+      </>
+    }
+  />
+</div>
             </div>
           </div>
         </div>
@@ -568,7 +561,7 @@ function Feature({ icon, title, subtitle }) {
 
 function Benefit({ icon, title, description }) {
   return (
-    <div className="group flex items-center gap-3">
+    <div className="group flex min-w-0 flex-1 items-center gap-3">
       <div
         className="
           flex
@@ -588,19 +581,18 @@ function Benefit({ icon, title, description }) {
         {icon}
       </div>
 
-      <div>
-        <p className="text-[13px] font-bold text-white sm:text-[14px]">
+      <div className="min-w-0">
+        <p className="whitespace-nowrap text-[13px] font-bold text-white sm:text-[14px]">
           {title}
         </p>
 
-        <p className="mt-0.5 text-[12px] leading-5 text-white sm:text-[13px]">
+        <p className="mt-0.5 whitespace-nowrap text-[12px] leading-5 text-white sm:text-[13px]">
           {description}
         </p>
       </div>
     </div>
   );
 }
-
 /* ============================================================
    SOCIAL ICON
 ============================================================ */

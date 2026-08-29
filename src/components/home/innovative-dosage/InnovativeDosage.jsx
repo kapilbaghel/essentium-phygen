@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Layers3, Pill , Droplets } from "lucide-react";
 
 const dosageForms = [
   {
@@ -18,7 +19,7 @@ const dosageForms = [
       "https://static.wixstatic.com/media/2a37a4_2ab23f3769734b3a97d19ede9c4899d5~mv2.jpg/v1/fill/w_252,h_284,fp_0.49_0.41,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/1%20hover.jpg",
     ],
 
-    icon: "▣",
+   icon: Layers3,
     href: "/shop/products/viopatch-feminine-pain-relief-patch-10ct"
   },
 
@@ -37,7 +38,7 @@ const dosageForms = [
       "https://static.wixstatic.com/media/2a37a4_8b631ae2aa764271a168a609bb4a8ac0~mv2.jpg/v1/fill/w_252,h_284,fp_0.61_0.41,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2%20hover.jpg",
     ],
 
-    icon: "✧",
+    icon: Pill,
     href: "/shop/products/Vittum-Omega-3-Salmon-Fish-Oil",
   },
 
@@ -56,7 +57,7 @@ const dosageForms = [
       "https://static.wixstatic.com/media/2a37a4_8d4f7ed47abe48e4a370c02cfbf68c5f~mv2.jpg/v1/fill/w_252,h_284,fp_0.48_0.37,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/3%20hover.jpg",
     ],
 
-    icon: "◉",
+    icon: Droplets,
     href: "/shop/products/rhuval-oil-joint-pain-relief-oil",
   },
 ];
@@ -140,44 +141,48 @@ export default function InnovativeDosage() {
               className="
                 group
                 relative
-                h-[480px]
-                overflow-hidden
-                rounded-[24px]
-                border
-                border-white/60
-                bg-[#EEF3F0]
-                shadow-[0_12px_35px_rgba(7,91,58,0.10)]
-                transition-all
-                duration-500
-                hover:-translate-y-2
-                hover:shadow-[0_20px_45px_rgba(7,91,58,0.18)]
-                md:h-[500px]
-                lg:h-[520px]
+              h-[540px]
+overflow-hidden
+rounded-[24px]
+border
+border-white/60
+bg-[#10251E]
+shadow-[0_12px_35px_rgba(7,91,58,0.10)]
+transition-all
+duration-500
+hover:-translate-y-2
+hover:shadow-[0_20px_45px_rgba(7,91,58,0.18)]
+md:h-[520px]
+lg:h-[540px]
               "
             >
 
               {/* =================================================
                   DEFAULT IMAGE
               ================================================== */}
+<div className="relative h-[58%] shrink-0 overflow-hidden bg-[#EEF3F0]">
 
               <img
                 src={item.image[0]}
                 alt={item.title}
-                className="
-                  absolute
-                  inset-0
-                  h-full
-                  w-full
-                  object-cover
-                  object-center
-                  opacity-100
-                  transition-all
-                  duration-700
-                  ease-out
-                  group-hover:scale-105
-                  group-hover:opacity-0
-                "
+               className="
+  absolute
+  inset-0
+  h-full
+  w-full
+  object-cover
+object-center
+scale-[1.22]
+  opacity-100
+  transition-all
+  duration-700
+  ease-out
+group-hover:scale-[1.26]
+  group-hover:opacity-0
+"
               />
+
+             
 
 
               {/* =================================================
@@ -187,22 +192,24 @@ export default function InnovativeDosage() {
               <img
                 src={item.image[1]}
                 alt={`${item.title} colorful`}
-                className="
-                  absolute
-                  inset-0
-                  h-full
-                  w-full
-                  object-cover
-                  object-center
-                  opacity-0
-                  scale-100
-                  transition-all
-                  duration-700
-                  ease-out
-                  group-hover:scale-105
-                  group-hover:opacity-100
-                "
+               className="
+  absolute
+  inset-0
+  h-full
+  w-full
+  object-cover
+  object-center
+  opacity-0
+scale-[1.22]
+  transition-all
+  duration-700
+  ease-out
+  group-hover:scale-[1.26]
+  group-hover:opacity-100
+"
               />
+
+               </div>
 
 
               {/* =================================================
@@ -234,7 +241,7 @@ export default function InnovativeDosage() {
                   h-[65%]
                   bg-gradient-to-t
                   from-[#10251E]
-                  via-[#10251E]/85
+                  via-[#10251E]/90
                   to-transparent
                   opacity-95
                 "
@@ -270,7 +277,12 @@ export default function InnovativeDosage() {
                   group-hover:bg-[#075B3A]
                 "
               >
-                {item.icon}
+
+               <item.icon
+                    size={20}
+                  strokeWidth={1.8}
+                /> 
+
               </div>
 
 
@@ -291,19 +303,24 @@ export default function InnovativeDosage() {
               >
 
                 {/* TITLE */}
+<div className="flex items-center gap-3">
+  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9A24D]/70 text-[#C9A24D]">
+    <item.icon size={18} strokeWidth={1.8} />
+  </div>
 
-                <h3
-                  className="
-                    text-[22px]
-                    font-medium
-                    leading-tight
-                    tracking-[-0.02em]
-                    text-white
-                    sm:text-[25px]
-                  "
-                >
-                  {item.title}
-                </h3>
+  <h3
+    className="
+      text-[22px]
+      font-medium
+      leading-tight
+      tracking-[-0.02em]
+      text-white
+      sm:text-[25px]
+    "
+  >
+    {item.title}
+  </h3>
+</div>
 
 
                 {/* DESCRIPTION */}

@@ -34,26 +34,26 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative m-0 w-full overflow-hidden p-0">
+    <section className="relative m-0 h-screen w-full overflow-hidden p-0">
 
       {/* HERO */}
-      <div
-        className="
-          relative
-          m-0
-          w-full
-          overflow-hidden
+ <div
+  className="
+    relative
+    m-0
+    w-full
+    overflow-hidden
 
-          h-[55vh]
-          min-h-[320px]
+    h-screen
+    min-h-[320px]
 
-          sm:h-[60vh]
-          sm:min-h-[400px]
+    sm:h-screen
+    sm:min-h-[400px]
 
-          md:h-[calc(100vh-88px)]
-          md:min-h-[500px]
-        "
-      >
+    md:h-screen
+    md:min-h-[500px]
+  "
+>
 
         {/* SLIDES */}
         {heroImages.map((image, index) => {
@@ -78,16 +78,12 @@ export default function Hero() {
               <img
                 src={image}
                 alt={`Essentium Phygen Hero ${index + 1}`}
-                className="
-                  block
-                  h-full
-                  w-full
-                  object-cover
-                  object-center
-
-                  sm:object-center
-                  md:object-center
-                "
+               className="
+  block
+  h-full
+  w-full
+  object-fill
+"
               />
             </div>
           );

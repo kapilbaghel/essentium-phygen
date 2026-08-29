@@ -300,9 +300,8 @@ xl:px-8
     flex
     w-full
     items-center
-    justify-start
-    gap-14
-    pl-24
+    justify-center
+    gap-8
   "
 >
 
@@ -310,8 +309,8 @@ xl:px-8
                   HOME
               ================================================== */}
 
-          <motion.div
-  className="ml-8"
+         
+  <motion.div className="shrink-0"
   onMouseEnter={() => setShopOpen(false)}
   whileHover={{ y: -1 }}
   transition={{
@@ -323,10 +322,12 @@ xl:px-8
                   href="/"
                 className={`
   flex
+  shrink-0
   items-center
   justify-center
+  whitespace-nowrap
   rounded-full
-  px-4
+  px-5
   py-3
   text-[15px]
   font-medium
@@ -1672,16 +1673,18 @@ function NavLink({
   }
 }}
         className={`
-          flex
-          items-center
-          justify-center
-          rounded-full
-          px-6
-          py-3
-          text-[15px]
-          font-medium
-          transition-all
-          duration-300
+  flex
+  shrink-0
+  items-center
+  justify-center
+  whitespace-nowrap
+  rounded-full
+  px-5
+  py-3
+  text-[15px]
+  font-medium
+  transition-all
+  duration-300
 
           ${
             active

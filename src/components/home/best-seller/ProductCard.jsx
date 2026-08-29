@@ -58,20 +58,20 @@ export default function ProductCard({ product, index = 0 }) {
         y: -5,
       }}
       className="
-        group
-        relative
-        w-full
-        overflow-hidden
-        rounded-[18px]
-        border
-        border-white/70
-        bg-[#087F5B]
-        p-[8px]
-        shadow-[0_5px_18px_rgba(0,80,50,0.12)]
-        transition-shadow
-        duration-300
-        hover:shadow-[0_12px_28px_rgba(0,80,50,0.18)]
-      "
+  group
+  relative
+  w-full
+  overflow-hidden
+  rounded-[20px]
+  border
+  border-[#DDE8DF]
+  bg-white
+  shadow-[0_8px_25px_rgba(8,127,91,0.10)]
+  transition-all
+  duration-300
+  hover:-translate-y-1
+  hover:shadow-[0_15px_30px_rgba(8,127,91,0.16)]
+"
     >
 
       {/* =========================================
@@ -166,25 +166,28 @@ export default function ProductCard({ product, index = 0 }) {
       ========================================== */}
 
       <div
-        className="
-          relative
-          aspect-square
-          rounded-[8%]
-          bg-[#D5EBE3]
-        "
-      >
+ className="
+  relative
+  aspect-square
+  overflow-hidden
+  rounded-t-[20px]
+  bg-gradient-to-b
+ from-[#62B995]
+  via-[#DDF2E8]
+  to-white
+"
+>
 
         {/* =====================================
             IMAGE WRAPPER
         ====================================== */}
 
         <div
-          className="
-            absolute
-            inset-0
-            overflow-hidden
-            rounded-[30%]
-          "
+         className="
+  absolute
+  inset-0
+  overflow-hidden
+"
         >
 
           {/* PRODUCT LINK */}
@@ -229,10 +232,11 @@ export default function ProductCard({ product, index = 0 }) {
                 w-full
                 object-contain
                 p-[10px]
+                group-hover:scale-[1.01]
                 transition-all
                 duration-500
                 ease-out
-                group-hover:scale-[1.04]
+                // group-hover:scale-[1.04]
                 group-hover:opacity-0
               "
             />
@@ -255,7 +259,7 @@ export default function ProductCard({ product, index = 0 }) {
                 transition-all
                 duration-500
                 ease-out
-                group-hover:scale-[1.04]
+               group-hover:scale-[1.01]
                 group-hover:opacity-100
               "
             />
@@ -328,131 +332,106 @@ export default function ProductCard({ product, index = 0 }) {
           PRODUCT CONTENT
       ========================================== */}
 
-      <div
-        className="
-          px-[8px]
-          pb-[7px]
-          pt-[8px]
-          text-center
-        "
-      >
+ 
 
-        {/* PRODUCT NAME */}
+<div
+  className="
+    bg-white
+    px-[14px]
+    pb-[12px]
+    pt-[12px]
+    text-left
+  "
+>
 
-        <motion.h3
-          initial={{
-            opacity: 0,
-            y: 12,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.45,
-            delay: staggerDelay + 0.28,
-          }}
-          className="
-            flex
-            min-h-[35px]
-            items-center
-            justify-center
-            text-[11px]
-            font-semibold
-            leading-[1.35]
-            text-white
-            sm:text-[12px]
-          "
-        >
-          {product.name}
-        </motion.h3>
+  {/* PRODUCT NAME */}
 
-
-        {/* DIVIDER */}
-
-        <motion.span
-          initial={{
-            opacity: 0,
-            scaleX: 0,
-          }}
-          whileInView={{
-            opacity: 1,
-            scaleX: 1,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.4,
-            delay: staggerDelay + 0.34,
-          }}
-          className="
-            mx-auto
-            my-[6px]
-            block
-            h-[1px]
-            w-[21px]
-            origin-center
-            bg-white/80
-          "
-        />
+  <motion.h3
+    initial={{
+      opacity: 0,
+      y: 12,
+    }}
+    whileInView={{
+      opacity: 1,
+      y: 0,
+    }}
+    viewport={{
+      once: true,
+    }}
+    transition={{
+      duration: 0.45,
+      delay: staggerDelay + 0.28,
+    }}
+    title={product.name}
+   className="
+  block
+  w-full
+  truncate
+  whitespace-nowrap
+  overflow-hidden
+  text-left
+  text-[11px]
+  font-semibold
+  leading-[1.35]
+  text-[#075B3A]
+  sm:text-[12px]
+"
+  >
+    {product.name}
+  </motion.h3>
 
 
-        {/* =====================================
-            PRICE
-        ====================================== */}
+  {/* PRICE */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 10,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.45,
-            delay: staggerDelay + 0.38,
-          }}
-          className="
-            flex
-            items-center
-            justify-center
-            gap-[8px]
-            whitespace-nowrap
-          "
-        >
+  <motion.div
+    initial={{
+      opacity: 0,
+      y: 10,
+    }}
+    whileInView={{
+      opacity: 1,
+      y: 0,
+    }}
+    viewport={{
+      once: true,
+    }}
+    transition={{
+      duration: 0.45,
+      delay: staggerDelay + 0.38,
+    }}
+    className="
+      mt-[8px]
+      flex
+      items-center
+      justify-start
+      gap-[8px]
+      whitespace-nowrap
+    "
+  >
 
-          <span
-            className="
-              text-[15px]
-              font-bold
-              text-white
-              sm:text-[16px]
-            "
-          >
-            {product.price}
-          </span>
+    <span
+      className="
+        text-[15px]
+        font-bold
+       text-[#075B3A]
+        sm:text-[16px]
+      "
+    >
+      {product.price}
+    </span>
 
-          <span
-            className="
-              text-[8px]
-              text-white/75
-              line-through
-              sm:text-[9px]
-            "
-          >
-            {product.oldPrice}
-          </span>
+    <span
+      className="
+        text-[8px]
+      text-[#6B7F76]
+        line-through
+        sm:text-[9px]
+      "
+    >
+      {product.oldPrice}
+    </span>
 
-        </motion.div>
+  </motion.div>
 
 
         {/* =====================================
