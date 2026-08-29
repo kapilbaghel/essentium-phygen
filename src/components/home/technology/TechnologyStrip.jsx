@@ -1,9 +1,12 @@
+import { Leaf, Microscope, ShieldCheck } from "lucide-react";
+
 const technologies = [
   {
     id: 1,
     number: "01",
     title: "Made with Scientifically Calibrated Botanicals",
     description: "Botanicals formulated with precision",
+    icon: Leaf,
   },
 
   {
@@ -11,6 +14,7 @@ const technologies = [
     number: "02",
     title: "Clinically Tested",
     description: "Developed with a focus on efficacy",
+    icon: Microscope,
   },
 
   {
@@ -18,6 +22,7 @@ const technologies = [
     number: "03",
     title: "Patented Technology",
     description: "Innovative delivery for better results",
+    icon: ShieldCheck,
   },
 ];
 
@@ -33,19 +38,16 @@ export default function TechnologyStrip() {
 
         <div
           className="
-            grid
-            grid-cols-1
-            divide-y
-            divide-[#D7E3DC]
-            overflow-hidden
-            rounded-[18px]
-            border
-            border-[#DCE8E1]
-            bg-white/70
-            backdrop-blur-sm
-            sm:grid-cols-3
-            sm:divide-x
-            sm:divide-y-0
+           relative
+grid
+grid-cols-1
+overflow-hidden
+rounded-[24px]
+border
+border-[#0B7658]/30
+bg-[#073F2C]
+shadow-[0_18px_45px_rgba(7,91,58,0.18)]
+sm:grid-cols-3
           "
         >
 
@@ -54,20 +56,20 @@ export default function TechnologyStrip() {
             <div
               key={item.id}
               className="
-                group
-                relative
-                flex
-                items-center
-                gap-4
-                px-5
-                py-5
-                transition-all
-                duration-300
-                hover:bg-[#F8FBF9]
-                md:px-7
-                md:py-6
-                lg:px-9
-              "
+  group
+  relative
+  flex
+  items-center
+  gap-5
+  px-6
+  py-8
+  md:px-7
+  md:py-10
+  lg:px-9
+  md:border-r
+md:border-[#C9A24D]/30
+last:border-r-0
+"
             >
 
               {/* =================================================
@@ -75,69 +77,79 @@ export default function TechnologyStrip() {
               ================================================== */}
 
               <div
-                className="
-                  flex
-                  h-11
-                  w-11
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-[green]
-                  bg-[#FBF8EF]
-                  text-[10px]
-                  font-semibold
-                  tracking-[0.08em]
-                  text-[green]
-                  transition-all
-                  duration-300
-                  group-hover:bg-[green]
-                  group-hover:text-white
-                "
-              >
-                {item.number}
-              </div>
-
+  className="
+    flex
+    h-[76px]
+    w-[76px]
+    shrink-0
+    items-center
+    justify-center
+    rounded-full
+    border
+    border-[#C9A24D]
+    text-[#C9A24D]
+    transition-all
+    duration-300
+    group-hover:scale-105
+  "
+>
+  <item.icon
+    size={34}
+    strokeWidth={1.5}
+  />
+</div>
 
               {/* =================================================
                   CONTENT
               ================================================== */}
 
-              <div>
+             <div className="min-w-0">
 
-                <h3
-                  className="
-                    text-[12px]
-                    font-semibold
-                    tracking-[0.03em]
-                    text-[black]
-                    md:text-[13px]
-                  "
-                >
-                  {item.title}
-                </h3>
+  <p
+    className="
+      mb-2
+      text-[16px]
+      font-semibold
+      tracking-[0.04em]
+      text-[#C9A24D]
+    "
+  >
+    {item.number}
+  </p>
 
-                <p
-                  className="
-                    mt-1
-                    text-[10px]
-                    leading-5
-                    text-[#718078]
-                    md:text-[11px]
-                  "
-                >
-                  {item.description}
-                </p>
+  <h3
+    className="
+      text-[15px]
+      font-semibold
+      leading-[1.35]
+      text-white
+      md:text-[16px]
+      lg:text-[18px]
+    "
+  >
+    {item.title}
+  </h3>
 
-              </div>
+  <p
+    className="
+      mt-2
+      text-[11px]
+      leading-5
+      text-white/65
+      md:text-[12px]
+    "
+  >
+    {item.description}
+  </p>
+
+</div>
 
 
               {/* =================================================
                   GOLD ACCENT
               ================================================== */}
 
-              <span
+              {/* <span
                 className="
                   absolute
                   bottom-0
@@ -149,7 +161,7 @@ export default function TechnologyStrip() {
                   duration-500
                   group-hover:w-full
                 "
-              />
+              /> */}
 
             </div>
 

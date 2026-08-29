@@ -1,6 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  Leaf,
+  Atom,
+  FlaskConical,
+  Sprout,
+  CheckCircle2,
+  ZoomIn,
+} from "lucide-react";
 
 const craftItems = [
   {
@@ -24,7 +32,7 @@ const craftItems = [
       "Long Lasting Comfort",
     ],
 
-    icon: "▣",
+icon: Leaf,
   },
 
   {
@@ -48,7 +56,7 @@ const craftItems = [
       "Works in Just 26 Seconds",
     ],
 
-    icon: "✧",
+ icon: Atom,
   },
 
   {
@@ -64,7 +72,7 @@ const craftItems = [
       "Quality You Can Trust",
     ],
 
-    icon: "✦",
+   icon: FlaskConical,
   },
 
   {
@@ -88,7 +96,7 @@ const craftItems = [
       "Healthy Skin & Hair",
     ],
 
-    icon: "❧",
+  icon: Sprout,
   },
 
   {
@@ -257,136 +265,134 @@ export default function DiscoverCraft() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="
-                group
-                grid
-                grid-cols-1
-                overflow-hidden
-                rounded-[20px]
-                border
-                border-[#E1E9E3]
-                bg-white
-                shadow-[0_8px_28px_rgba(7,91,58,0.07)]
-                transition-all
-                duration-500
-                hover:-translate-y-[2px]
-                hover:shadow-[0_14px_38px_rgba(7,91,58,0.11)]
-                md:grid-cols-2
-              "
+  group
+  grid
+  grid-cols-1
+  overflow-hidden
+  rounded-[24px]
+  border
+  border-[#B7D79F]
+  bg-[#073F2C]
+  shadow-[0_12px_35px_rgba(7,91,58,0.12)]
+  transition-all
+  duration-500
+  hover:-translate-y-[2px]
+  hover:shadow-[0_18px_45px_rgba(7,91,58,0.18)]
+  md:grid-cols-2
+"
             >
 
               {/* =====================================
                   IMAGE
               ====================================== */}
 
-        <div
+       <div
   className={`
     group/image
     relative
-    min-h-[260px]
+    min-h-[280px]
     overflow-hidden
-    bg-[#E7F0EA]
-    md:min-h-[300px]
-    lg:min-h-[325px]
+    bg-[#DDEEDC]
+    md:min-h-[320px]
+    lg:min-h-[345px]
     ${row.imageLeft ? "md:order-1" : "md:order-2"}
   `}
 >
 
-                <img
-                  src={row.image.image}
-                  alt={row.image.alt}
-                  className="
-                    absolute
-                    inset-0
-                    h-full
-                    w-full
-                    object-cover
-                    transition-transform
-                    duration-700
-                    ease-out
-                    group-hover:scale-[1.045]
-                  "
-                />
+  {/* IMAGE */}
+  <div className="absolute inset-[3px] overflow-hidden rounded-[20px]">
+
+    <img
+      src={row.image.image}
+      alt={row.image.alt}
+      className="
+        h-full
+        w-full
+        object-cover
+        object-center
+        transition-transform
+        duration-700
+        ease-out
+        group-hover/image:scale-[1.015]
+      "
+    />
+
+    {/* SOFT GREEN TINT */}
+    <div
+      className="
+        pointer-events-none
+        absolute
+        inset-0
+        bg-gradient-to-br
+        from-[#DDEDE3]/20
+        via-transparent
+        to-[#075B3A]/20
+        mix-blend-multiply
+        opacity-60
+        transition-opacity
+        duration-500
+        group-hover/image:opacity-80
+      "
+    />
+
+    {/* BOTTOM GREEN SHADE */}
+    <div
+      className="
+        pointer-events-none
+        absolute
+        inset-x-0
+        bottom-0
+        h-[35%]
+        bg-gradient-to-t
+        from-[#075B3A]/20
+        to-transparent
+      "
+    />
+
+     <div
+    className="
+      pointer-events-none
+      absolute
+      inset-0
+      bg-gradient-to-tr
+      from-transparent
+      via-white/5
+      to-white/20
+      opacity-70
+    "
+  />
+
+  </div>
 
 
-                {/* IMAGE OVERLAY */}
+  {/* ANGLED IMAGE SHAPE */}
 
-          {/* SOFT GREEN TINT */}
-
-<div
-  className="
+  <div
+  className={`
     pointer-events-none
     absolute
-    inset-0
-    bg-gradient-to-br
-    from-[#DDEDE3]/20
-    via-transparent
-    to-[#075B3A]/20
-    mix-blend-multiply
-    opacity-60
-    transition-opacity
-    duration-500
-    group-hover:opacity-80
-  "
-/>
-
-{/* BOTTOM GREEN SHADE */}
-
-<div
-  className="
-    pointer-events-none
-    absolute
-    inset-x-0
-    bottom-0
-    h-[35%]
-    bg-gradient-to-t
-    from-[#075B3A]/20
-    to-transparent
-  "
-/>
-
-{/* SOFT WHITE HIGHLIGHT */}
-
-<div
-  className="
-    pointer-events-none
-    absolute
-    inset-0
-    bg-gradient-to-tr
-    from-transparent
-    via-white/5
-    to-white/20
-    opacity-70
-  "
-/>
-
-
-                {/* IMAGE NUMBER */}
-
-                <div
-                  className="
-                    absolute
-                    left-4
-                    top-4
-                    flex
-                    h-8
-                    w-8
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-white/70
-                    bg-white/85
-                    text-[10px]
-                    font-semibold
-                    text-[#075B3A]
-                    shadow-sm
-                    backdrop-blur-sm
-                  "
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-
-              </div>
+    top-[-1px]
+    bottom-[-1px]
+    z-10
+    hidden
+    w-[72px]
+    md:block
+    ${
+      row.imageLeft
+        ? `
+          right-[-2px]
+          bg-[#073F2C]
+          [clip-path:polygon(100%_0,100%_100%,0_50%)]
+        `
+        : `
+          left-[-2px]
+          bg-[#073F2C]
+          [clip-path:polygon(0_0,100%_50%,0_100%)]
+        `
+    }
+  `}
+ />
+</div>
 
 
               {/* =====================================
@@ -399,7 +405,7 @@ export default function DiscoverCraft() {
                   min-h-[260px]
                   flex-col
                   justify-center
-                  bg-[#FAFBF9]
+                bg-[#073F2C]
                   px-6
                   py-7
                   sm:px-8
@@ -421,29 +427,31 @@ export default function DiscoverCraft() {
 
                   <div
   className="
-    flex
-    h-11
-    w-11
-    shrink-0
-    items-center
-    justify-center
-    rounded-full
-    border
-    border-[#DCE8DF]
-    bg-white
-    text-[18px]
-    text-[#53a22e]
-    shadow-[0_3px_10px_rgba(7,91,58,0.05)]
-    transition-all
-    duration-500
-
-    group-hover:border-[#B8DCC5]
-    group-hover:bg-[#E8F4EC]
-    group-hover:text-[#08785F]
-    group-hover:shadow-[0_4px_14px_rgba(7,91,58,0.10)]
-  "
+  flex
+  h-14
+  w-14
+  shrink-0
+  items-center
+  justify-center
+  rounded-full
+  border
+  border-[#C9A24D]/70
+  bg-[#073F2C]
+  text-[#C9A24D]
+  shadow-[0_0_20px_rgba(201,162,77,0.08)]
+  transition-all
+  duration-500
+  group-hover:scale-105
+  group-hover:border-[#DCEB9F]
+  group-hover:text-[#DCEB9F]
+"
 >
-  {row.content.icon}
+<row.content.icon
+  size={27}
+  strokeWidth={1.5}
+/>
+
+
 </div>
 
 
@@ -453,11 +461,11 @@ export default function DiscoverCraft() {
   className="
     h-[2px]
     w-8
-    bg-[#70c94da2]
+    bg-[#C9A24D]
     transition-all
     duration-500
     group-hover:w-12
-    group-hover:bg-[#9CCDB0]
+    group-hover:bg-[#C9A24D]
   "
 />
 
@@ -476,7 +484,7 @@ export default function DiscoverCraft() {
                     uppercase
                     leading-[1.35]
                     tracking-[0.08em]
-                    text-[#075B3A]
+                   text-white
                     sm:text-[17px]
                     lg:text-[18px]
                   "
@@ -495,7 +503,7 @@ export default function DiscoverCraft() {
                     max-w-[500px]
                     text-[11px]
                     leading-[1.75]
-                    text-[#657269]
+                   text-white/70
                     sm:text-[12px]
                     lg:text-[12px]
                   "
@@ -509,15 +517,15 @@ export default function DiscoverCraft() {
                 ================================= */}
 
                 <div
-                  className="
-                    mt-5
-                    grid
-                    grid-cols-3
-                    border-t
-                    border-[#E2E8E3]
-                    pt-4
-                  "
-                >
+  className="
+    mt-5
+    grid
+    grid-cols-3
+    border-t
+    border-[#C9A24D]/50
+    pt-4
+  "
+>
 
                   {row.content.benefits.map((benefit, benefitIndex) => (
 
@@ -531,8 +539,8 @@ export default function DiscoverCraft() {
                         first:pl-0
                         ${
                           benefitIndex !== 0
-                            ? "border-l border-[#E2E8E3]"
-                            : ""
+  ? ""
+  : ""
                         }
                       `}
                     >
@@ -554,7 +562,16 @@ export default function DiscoverCraft() {
                           text-[#08785F]
                         "
                       >
-                        ✓
+
+
+
+                      <CheckCircle2
+  size={17}
+  strokeWidth={1.5}
+  className="shrink-0 text-[#C9A24D]"
+/>
+
+
                       </span>
 
 
@@ -565,7 +582,7 @@ export default function DiscoverCraft() {
                           text-[8px]
                           font-semibold
                           leading-[1.35]
-                          text-[#356B5B]
+                         text-white/75
                           sm:text-[9px]
                         "
                       >
