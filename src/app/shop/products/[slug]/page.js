@@ -23,11 +23,7 @@ export default async function ProductPage({ params }) {
   className="
     min-h-screen
     text-[#17251D]
-    bg-[#F7F6EF]
-    bg-[url('/images/website-background.png')]
-    bg-top
-    bg-no-repeat
-    bg-[length:100%_100%]
+    bg-transparent
   "
 >
       {/* =====================================================

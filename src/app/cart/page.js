@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import {
+    Trash2,
+    Minus,
+    Plus,
+    ArrowRight,
+} from "lucide-react";
 import Link from "next/link";
 
 export default function CartPage() {
@@ -50,9 +55,9 @@ export default function CartPage() {
         const updatedCart = cart.map((item) =>
             item.id === id
                 ? {
-                      ...item,
-                      quantity: quantity,
-                  }
+                    ...item,
+                    quantity: quantity,
+                }
                 : item
         );
 
@@ -127,13 +132,31 @@ export default function CartPage() {
     );
 
     // =========================================
+    // TOTAL ITEMS
+    // =========================================
+
+    const totalItems = cart.reduce(
+        (total, item) =>
+            total + (Number(item.quantity) || 1),
+        0
+    );
+
+    // =========================================
     // LOADING
     // =========================================
 
     if (!loaded) {
         return (
-            <main className="flex min-h-[60vh] items-center justify-center">
-                <p className="text-gray-500">
+            <main
+                className="
+                    flex
+                    min-h-[70vh]
+                    items-center
+                    justify-center
+                    bg-[#F2FAF4]
+                "
+            >
+                <p className="text-[#397568]">
                     Loading cart...
                 </p>
             </main>
@@ -146,27 +169,63 @@ export default function CartPage() {
 
     if (cart.length === 0) {
         return (
-            <main className="min-h-[70vh] bg-white px-5 py-20">
-
-                <div className="mx-auto max-w-[900px] text-center">
-
-                    <h1 className="text-3xl font-semibold text-[#222]">
+            <main
+                className="
+                    min-h-[70vh]
+                    bg-[#F2FAF4]
+                    px-5
+                    py-16
+                    md:px-10
+                    md:py-20
+                "
+            >
+                <div
+                    className="
+                        mx-auto
+                        flex
+                        min-h-[420px]
+                        max-w-[1200px]
+                        flex-col
+                        items-center
+                        justify-center
+                        rounded-[28px]
+                        bg-[#003F2D]
+                        px-6
+                        text-center
+                        shadow-[0_20px_50px_rgba(0,63,45,0.18)]
+                    "
+                >
+                    <h1 className="text-3xl font-semibold text-white md:text-4xl">
                         Your Cart
                     </h1>
 
-                    <p className="mt-4 text-[#666]">
+                    <p className="mt-3 text-sm text-white/70">
                         Your cart is currently empty.
                     </p>
 
                     <Link
                         href="/shop"
-                        className="mt-8 inline-block bg-[#397568] px-8 py-3 text-white transition hover:bg-[#2f6258]"
+                        className="
+                            mt-7
+                            flex
+                            items-center
+                            gap-2
+                            rounded-full
+                            bg-[#C9A24D]
+                            px-7
+                            py-3
+                            text-sm
+                            font-semibold
+                            text-[#003F2D]
+                            transition-all
+                            duration-300
+                            hover:bg-white
+                        "
                     >
                         Continue Shopping
+                        <ArrowRight size={16} />
                     </Link>
-
                 </div>
-
             </main>
         );
     }
@@ -176,121 +235,250 @@ export default function CartPage() {
     // =========================================
 
     return (
-        <main className="min-h-screen bg-white">
+        <main
+    className="
+        min-h-screen
+        bg-[#F2FAF4]
+        px-0
+        py-0
+    "
+>
 
             {/* =====================================
-                PAGE HEADER
+                MAIN CART BOX
             ====================================== */}
 
-            <section className="border-b border-[#e5e5e5] px-5 py-12">
+<div
+  className="
+    mx-auto
+    w-[calc(100%-14px)]
+    max-w-[1400px]
+    min-h-[calc(100vh-14px)]
+    overflow-hidden
+    rounded-[28px]
+    bg-[#003F2D]
+    text-white
+    shadow-[0_20px_55px_rgba(0,63,45,0.20)]
+  "
+>
+                {/* =====================================
+                    HEADER
+                ====================================== */}
 
-                <div className="mx-auto max-w-[1230px]">
+                <section
+                    className="
+                        border-b
+                        border-[#C9A24D]
+                        px-6
+                        py-6
+                        md:px-10
+                        md:py-7
+                    "
+                >
 
-                    <h1 className="text-4xl font-semibold text-[#222]">
+                    <h1
+                        className="
+                            text-3xl
+                            font-semibold
+                            tracking-tight
+                            text-white
+                        "
+                    >
                         Cart
                     </h1>
 
-                    <p className="mt-2 text-[#666]">
-                        {cart.length} product
-                        {cart.length === 1 ? "" : "s"} in your cart
+                    <p
+                        className="
+                            mt-1
+                            text-xs
+                            text-white/65
+                            md:text-sm
+                        "
+                    >
+                        {totalItems}{" "}
+                        {totalItems === 1
+                            ? "product"
+                            : "products"}{" "}
+                        in your cart
                     </p>
 
-                </div>
-
-            </section>
+                </section>
 
 
-            {/* =====================================
-                CART CONTENT
-            ====================================== */}
+                {/* =====================================
+                    CART CONTENT
+                ====================================== */}
 
-            <section className="px-5 py-12">
+                <section
+                    className="
+                        px-5
+                        py-6
+                        md:px-10
+                        md:py-8
+                    "
+                >
 
-                <div className="mx-auto grid max-w-[1230px] gap-10 lg:grid-cols-[1fr_360px]">
+                    <div
+                        className="
+                            grid
+                            gap-8
+                            lg:grid-cols-[1fr_360px]
+                        "
+                    >
 
-                    {/* =================================
-                        PRODUCTS
-                    ================================== */}
-
-                    <div>
-
-                        {/* TABLE HEADER */}
-
-                        <div className="hidden border-b border-[#ddd] pb-4 text-sm text-[#666] md:grid md:grid-cols-[1fr_140px_1fr] md:gap-5">
-
-                            <span>
-                                Product
-                            </span>
-
-                            <span></span>
-
-                            <span className="text-right">
-                                Total
-                            </span>
-
-                        </div>
-
-
-                        {/* PRODUCTS LIST */}
+                        {/* =================================
+                            PRODUCTS
+                        ================================== */}
 
                         <div>
 
-                            {cart.map((product) => {
+                            {/* TABLE HEADER */}
 
-                                const quantity =
-                                    Number(product.quantity) || 1;
+                            <div
+                                className="
+                                    hidden
+                                    border-b
+                                    border-[#C9A24D]
+                                    pb-3
+                                    text-[11px]
+                                    font-semibold
+                                    uppercase
+                                    tracking-wide
+                                    text-[#C9A24D]
+                                    md:grid
+                                    md:grid-cols-[1fr_120px]
+                                    md:gap-5
+                                "
+                            >
+                                <span>
+                                    Product
+                                </span>
 
-                                const salePrice =
-                                    Number(product.salePrice) || 0;
-
-                                const originalPrice =
-                                    Number(product.originalPrice) || 0;
-
-                                return (
-                                    <article
-                                        key={product.id}
-                                        className="border-b border-[#ddd] py-4"
-                                    >
-
-                                        <div className="grid gap-5 md:grid-cols-[1fr_140px_1fr] md:items-center">
-
-                                            {/* =================================
-                                                PRODUCT
-                                            ================================== */}
-
-                                            <div className="flex gap-4">
-
-                                                {/* IMAGE */}
-
-                                                <div className="h-[95px] w-[95px] shrink-0 bg-[#EEF4F2]">
-
-                                                    <img
-                                                        src={product.image}
-                                                        alt={product.name}
-                                                        className="h-full w-full object-contain"
-                                                    />
-
-                                                </div>
+                                <span className="text-right">
+                                    Total
+                                </span>
+                            </div>
 
 
-                                                {/* DETAILS */}
+                            {/* PRODUCTS LIST */}
 
-                                                <div className="flex-1">
+                            <div>
 
-                                                    {/* PRODUCT NAME */}
+                                {cart.map((product) => {
 
-                                                    <h2 className="text-[17px] leading-6 text-[#222]">
-                                                        {product.name}
-                                                    </h2>
+                                    const quantity =
+                                        Number(
+                                            product.quantity
+                                        ) || 1;
+
+                                    const salePrice =
+                                        Number(
+                                            product.salePrice
+                                        ) || 0;
+
+                                    const originalPrice =
+                                        Number(
+                                            product.originalPrice
+                                        ) || 0;
+
+                                    const itemTotal =
+                                        salePrice *
+                                        quantity;
+
+                                    return (
+                                        <article
+                                            key={product.id}
+                                            className="
+                                                border-b
+                                                border-[#C9A24D]
+                                                py-5
+                                            "
+                                        >
+
+                                            <div
+                                                className="
+                                                    grid
+                                                    gap-4
+                                                    md:grid-cols-[1fr_120px]
+                                                    md:items-center
+                                                    md:gap-5
+                                                "
+                                            >
+
+                                                {/* PRODUCT */}
+
+                                                <div
+                                                    className="
+                                                        flex
+                                                        min-w-0
+                                                        gap-4
+                                                    "
+                                                >
+
+                                                    {/* IMAGE */}
+
+                                                    <div
+                                                        className="
+                                                            h-[78px]
+                                                            w-[78px]
+                                                            shrink-0
+                                                            overflow-hidden
+                                                            rounded-md
+                                                            bg-white
+                                                            p-2
+                                                            md:h-[88px]
+                                                            md:w-[88px]
+                                                        "
+                                                    >
+                                                        <img
+                                                            src={
+                                                                product.image
+                                                            }
+                                                            alt={
+                                                                product.name
+                                                            }
+                                                            className="
+                                                                h-full
+                                                                w-full
+                                                                object-contain
+                                                            "
+                                                        />
+                                                    </div>
 
 
-                                                    {/* =================================
-                                                        QUANTITY
-                                                    ================================== */}
+                                                    {/* DETAILS */}
 
-                                                    <div className="cart-quantity mt-4">
+                                                    <div className="min-w-0 flex-1">
 
-                                                        <div className="quantity-box">
+                                                        <h2
+                                                            className="
+                                                                text-sm
+                                                                font-medium
+                                                                leading-5
+                                                                text-white
+                                                                md:text-[15px]
+                                                            "
+                                                        >
+                                                            {
+                                                                product.name
+                                                            }
+                                                        </h2>
+
+
+                                                        {/* QUANTITY */}
+
+                                                        <div
+                                                            className="
+                                                                mt-3
+                                                                flex
+                                                                h-[30px]
+                                                                w-[78px]
+                                                                overflow-hidden
+                                                                rounded-sm
+                                                                border
+                                                                border-[#C9A24D]
+                                                            "
+                                                        >
 
                                                             {/* MINUS */}
 
@@ -301,17 +489,44 @@ export default function CartPage() {
                                                                         product
                                                                     )
                                                                 }
-                                                                className="quantity-button"
+                                                                className="
+                                                                    flex
+                                                                    h-full
+                                                                    w-[24px]
+                                                                    items-center
+                                                                    justify-center
+                                                                    text-white
+                                                                    transition
+                                                                    hover:bg-[#C9A24D]
+                                                                    hover:text-[#003F2D]
+                                                                "
                                                                 aria-label={`Decrease ${product.name} quantity`}
                                                             >
-                                                                −
+                                                                <Minus
+                                                                    size={11}
+                                                                    strokeWidth={
+                                                                        1.7
+                                                                    }
+                                                                />
                                                             </button>
 
 
-                                                            {/* QUANTITY */}
+                                                            {/* VALUE */}
 
-                                                            <span className="quantity-value">
-                                                                {quantity}
+                                                            <span
+                                                                className="
+                                                                    flex
+                                                                    flex-1
+                                                                    items-center
+                                                                    justify-center
+                                                                    text-[11px]
+                                                                    font-medium
+                                                                    text-white
+                                                                "
+                                                            >
+                                                                {
+                                                                    quantity
+                                                                }
                                                             </span>
 
 
@@ -324,10 +539,25 @@ export default function CartPage() {
                                                                         product
                                                                     )
                                                                 }
-                                                                className="quantity-button"
+                                                                className="
+                                                                    flex
+                                                                    h-full
+                                                                    w-[24px]
+                                                                    items-center
+                                                                    justify-center
+                                                                    text-white
+                                                                    transition
+                                                                    hover:bg-[#C9A24D]
+                                                                    hover:text-[#003F2D]
+                                                                "
                                                                 aria-label={`Increase ${product.name} quantity`}
                                                             >
-                                                                +
+                                                                <Plus
+                                                                    size={11}
+                                                                    strokeWidth={
+                                                                        1.7
+                                                                    }
+                                                                />
                                                             </button>
 
                                                         </div>
@@ -336,246 +566,276 @@ export default function CartPage() {
 
                                                 </div>
 
-                                            </div>
 
+                                                {/* PRICE */}
 
-                                            {/* =================================
-                                                EMPTY MIDDLE COLUMN
-                                            ================================== */}
-
-                                            <div></div>
-
-
-                                            {/* =================================
-                                                PRICE + DELETE
-                                            ================================== */}
-
-                                            <div className="flex flex-col items-end gap-1 text-right">
-
-                                                {/* DELETE */}
-
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        removeItem(
-                                                            product.id
-                                                        )
-                                                    }
-                                                    className="mb-1 cursor-pointer border-0 bg-transparent p-0 text-[#222] transition hover:text-red-600"
-                                                    aria-label={`Remove ${product.name}`}
+                                                <div
+                                                    className="
+                                                        flex
+                                                        items-end
+                                                        justify-between
+                                                        md:flex-col
+                                                        md:items-end
+                                                        md:justify-center
+                                                    "
                                                 >
 
-                                                    <Trash2
-                                                        size={17}
-                                                        strokeWidth={1.5}
-                                                    />
+                                                    {/* DELETE */}
 
-                                                </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            removeItem(
+                                                                product.id
+                                                            )
+                                                        }
+                                                        className="
+                                                            order-2
+                                                            text-[#C9A24D]
+                                                            transition
+                                                            hover:text-white
+                                                            md:order-1
+                                                        "
+                                                        aria-label={`Remove ${product.name}`}
+                                                    >
+                                                        <Trash2
+                                                            size={15}
+                                                            strokeWidth={
+                                                                1.5
+                                                            }
+                                                        />
+                                                    </button>
 
 
-                                                {/* ORIGINAL PRICE */}
+                                                    {/* PRICE */}
 
-                                                {product.originalPrice && (
-                                                    <span className="text-[13px] text-[#777] line-through">
-                                                        ₹
-                                                        {originalPrice.toFixed(
-                                                            2
-                                                        )}
-                                                    </span>
-                                                )}
+                                                    <div
+                                                        className="
+                                                            order-1
+                                                            text-right
+                                                            md:order-2
+                                                            md:mt-3
+                                                        "
+                                                    >
 
+                                                        {originalPrice >
+                                                            0 && (
+                                                                <div
+                                                                    className="
+                                                                    text-[10px]
+                                                                    text-white/45
+                                                                    line-through
+                                                                "
+                                                                >
+                                                                    ₹
+                                                                    {originalPrice.toFixed(
+                                                                        2
+                                                                    )}
+                                                                </div>
+                                                            )}
 
-                                                {/* SALE PRICE */}
+                                                        <div
+                                                            className="
+                                                                mt-0.5
+                                                                text-sm
+                                                                font-semibold
+                                                                text-white
+                                                            "
+                                                        >
+                                                            ₹
+                                                            {itemTotal.toFixed(
+                                                                2
+                                                            )}
+                                                        </div>
 
-                                                <span className="text-[15px] font-medium text-[#222]">
-                                                    ₹
-                                                    {salePrice.toFixed(
-                                                        2
-                                                    )}
-                                                </span>
+                                                    </div>
+
+                                                </div>
 
                                             </div>
 
-                                        </div>
+                                        </article>
+                                    );
+                                })}
 
-                                    </article>
-                                );
-                            })}
+                            </div>
 
                         </div>
+
+
+                        {/* =================================
+                            ORDER SUMMARY
+                        ================================== */}
+
+                        <aside
+                            className="
+                                h-fit
+                                rounded-md
+                                border
+                                border-[#C9A24D]
+                                p-5
+                                md:p-6
+                            "
+                        >
+
+                            <h2
+                                className="
+                                    text-lg
+                                    font-semibold
+                                    text-white
+                                "
+                            >
+                                Order Summary
+                            </h2>
+
+
+                            {/* SUBTOTAL */}
+
+                            <div
+                                className="
+                                    mt-5
+                                    flex
+                                    items-center
+                                    justify-between
+                                    border-b
+                                    border-[#C9A24D]
+                                    pb-4
+                                    text-xs
+                                "
+                            >
+
+                                <span className="text-white/75">
+                                    Subtotal
+                                </span>
+
+                                <span className="font-semibold text-white">
+                                    ₹
+                                    {estimatedTotal.toFixed(
+                                        2
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            {/* SHIPPING */}
+
+                            <div
+                                className="
+                                    flex
+                                    items-center
+                                    justify-between
+                                    border-b
+                                    border-[#C9A24D]
+                                    py-4
+                                    text-xs
+                                "
+                            >
+
+                                <span className="text-white/75">
+                                    Shipping
+                                </span>
+
+                                <span className="text-right text-white/70">
+                                    Calculated at checkout
+                                </span>
+
+                            </div>
+
+
+                            {/* ESTIMATED TOTAL */}
+
+                            <div
+                                className="
+                                    flex
+                                    items-center
+                                    justify-between
+                                    py-5
+                                "
+                            >
+
+                                <span
+                                    className="
+                                        text-sm
+                                        font-semibold
+                                        text-white
+                                    "
+                                >
+                                    Estimated Total
+                                </span>
+
+                                <span
+                                    className="
+                                        text-sm
+                                        font-semibold
+                                        text-white
+                                    "
+                                >
+                                    ₹
+                                    {estimatedTotal.toFixed(
+                                        2
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            {/* CHECKOUT */}
+
+                            <Link
+                                href="/checkout"
+                                className="
+                                    flex
+                                    w-full
+                                    items-center
+                                    justify-center
+                                    rounded-full
+                                    border
+                                    border-[#C9A24D]
+                                    bg-[#C9A24D]
+                                    px-5
+                                    py-3
+                                    text-xs
+                                    font-semibold
+                                    text-[#003F2D]
+                                    transition-all
+                                    duration-300
+                                    hover:border-white
+                                    hover:bg-white
+                                    hover:text-black
+                                "
+                            >
+                                Checkout
+                            </Link>
+
+
+                            {/* CONTINUE SHOPPING */}
+
+                            <Link
+                                href="/shop"
+                                className="
+                                    mt-4
+                                    block
+                                    text-center
+                                    text-[11px]
+                                    text-[#C9A24D]
+                                    underline
+                                    underline-offset-4
+                                    transition-colors
+                                    duration-300
+                                    hover:text-white
+                                "
+                            >
+                                Continue Shopping
+                            </Link>
+
+                        </aside>
 
                     </div>
 
+                </section>
 
-                    {/* =================================
-                        ORDER SUMMARY
-                    ================================== */}
-
-                    <aside className="h-fit border border-[#ddd] p-6">
-
-                        <h2 className="text-xl font-semibold text-[#222]">
-                            Order Summary
-                        </h2>
-
-
-                        {/* SUBTOTAL */}
-
-                        <div className="mt-6 flex justify-between border-b border-[#ddd] pb-5">
-
-                            <span className="text-[#555]">
-                                Subtotal
-                            </span>
-
-                            <span className="font-medium text-[#222]">
-                                ₹
-                                {estimatedTotal.toFixed(
-                                    2
-                                )}
-                            </span>
-
-                        </div>
-
-
-                        {/* SHIPPING */}
-
-                        <div className="flex justify-between py-5">
-
-                            <span className="text-[#555]">
-                                Shipping
-                            </span>
-
-                            <span className="text-[#555]">
-                                Calculated at checkout
-                            </span>
-
-                        </div>
-
-
-                        {/* TOTAL */}
-
-                        <div className="flex justify-between border-t border-[#ddd] pt-5">
-
-                            <span className="text-lg font-semibold text-[#222]">
-                                Estimated Total
-                            </span>
-
-                            <span className="text-lg font-semibold text-[#222]">
-                                ₹
-                                {estimatedTotal.toFixed(
-                                    2
-                                )}
-                            </span>
-
-                        </div>
-
-
-                        {/* CHECKOUT */}
-
-                        <Link
-                            href="/checkout"
-                            className="mt-7 block w-full rounded-full bg-[#397568] px-6 py-4 text-center font-semibold text-white transition hover:bg-[#2f6258]"
-                        >
-                            Checkout
-                        </Link>
-
-
-                        {/* CONTINUE SHOPPING */}
-
-                        <Link
-                            href="/shop"
-                            className="mt-4 block text-center text-sm text-[#397568] underline underline-offset-4"
-                        >
-                            Continue Shopping
-                        </Link>
-
-                    </aside>
-
-                </div>
-
-            </section>
-
-
-            {/* =====================================
-                QUANTITY FORCE CSS
-            ====================================== */}
-
-            <style jsx>{`
-
-                .cart-quantity .quantity-box {
-                    display: flex !important;
-                    align-items: center !important;
-                    width: 80px !important;
-                    height: 36px !important;
-                    border: 1px solid #999 !important;
-                    background: #ffffff !important;
-                    color: #000000 !important;
-                    opacity: 1 !important;
-                    visibility: visible !important;
-                }
-
-                .cart-quantity .quantity-button {
-                    display: flex !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-
-                    width: 25px !important;
-                    height: 100% !important;
-
-                    padding: 0 !important;
-                    margin: 0 !important;
-
-                    border: 0 !important;
-                    outline: none !important;
-
-                    background: transparent !important;
-
-                    color: #000000 !important;
-
-                    font-size: 17px !important;
-                    font-family: Arial, sans-serif !important;
-                    font-weight: 400 !important;
-                    line-height: 1 !important;
-
-                    opacity: 1 !important;
-                    visibility: visible !important;
-
-                    cursor: pointer !important;
-                }
-
-                .cart-quantity .quantity-value {
-                    display: flex !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-
-                    flex: 1 !important;
-                    height: 100% !important;
-
-                    color: #000000 !important;
-
-                    font-size: 14px !important;
-                    font-family: Arial, sans-serif !important;
-                    font-weight: 400 !important;
-                    line-height: 1 !important;
-
-                    opacity: 1 !important;
-                    visibility: visible !important;
-                }
-
-                .cart-quantity .quantity-button:hover {
-                    background: #f5f5f5 !important;
-                    color: #000000 !important;
-                }
-
-                .cart-quantity .quantity-button:focus {
-                    outline: none !important;
-                    color: #000000 !important;
-                }
-
-                .cart-quantity .quantity-button:active {
-                    color: #000000 !important;
-                }
-
-            `}</style>
+            </div>
 
         </main>
     );

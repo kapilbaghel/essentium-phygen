@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Minus, Plus, Tag, Trash2, X } from "lucide-react";
+import { Minus, Plus, Tag, Trash2, X, ShoppingBag } from "lucide-react";
 
-export default function AddToCartButton({ product }) {
+export default function ({ product, variant = "detail" }){
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItem, setCartItem] = useState(null);
 
@@ -119,14 +119,65 @@ export default function AddToCartButton({ product }) {
           ADD TO CART BUTTON
       ========================================== */}
 
-      <button
-        type="button"
-        onClick={handleAddToCart}
-        className="w-full bg-[#397568] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#2f6258]"
-      >
-        Add to Cart
-      </button>
+<button
+  type="button"
+  onClick={handleAddToCart}
+  className={
+    variant === "card"
+      ? `
+        flex
+        h-[32px]
+        min-w-[125px]
+        items-center
+        justify-center
+        gap-1.5
+        rounded-[6px]
+        border
+        border-transparent
+        bg-transparent
+        px-3
+        text-[10px]
+        font-medium
+        text-[#15906F]
+        shadow-none
+        transition-all
+        duration-300
+        hover:border-[#D8E8DE]
+        hover:bg-[#EAF6EC]
+        hover:text-[#075B3A]
+        hover:shadow-sm
+      `
+      : `
+        flex
+        min-w-[130px]
+        items-center
+        justify-center
+        gap-2
+        rounded-lg
+        border
+        border-[#B8D4C1]
+        bg-transparent
+        px-6
+        py-4
+        text-sm
+        font-semibold
+        text-white
+        transition-all
+        duration-300
+        hover:bg-white
+        hover:text-[#075B3A]
+      `
+  }
+>
+  <ShoppingBag
+    size={variant === "card" ? 13 : 17}
+    strokeWidth={1.7}
+  />
 
+  <span className="whitespace-nowrap">
+    Add to Cart
+  </span>
+</button>
 
       {/* =========================================
           OVERLAY
@@ -240,37 +291,83 @@ export default function AddToCartButton({ product }) {
 
                   <div className="mt-4 flex items-center justify-between">
 
-                    <div className="flex h-9 w-[80px] items-center border border-[#999]">
+                   <div
+  className="
+    flex
+    h-9
+    w-[80px]
+    shrink-0
+    items-center
+    overflow-hidden
+    border
+    border-[#999]
+    bg-white
+    text-[#222]
+  "
+>
+  <button
+    type="button"
+    onClick={() =>
+      updateQuantity(cartItem.quantity - 1)
+    }
+    className="
+      flex
+      h-full
+      w-7
+      shrink-0
+      items-center
+      justify-center
+      text-[#222]
+      transition
+      hover:bg-[#f5f5f5]
+    "
+  >
+    <Minus
+      size={14}
+      strokeWidth={1.8}
+      className="text-[#222]"
+    />
+  </button>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateQuantity(
-                            cartItem.quantity - 1
-                          )
-                        }
-                        className="flex h-full w-7 items-center justify-center hover:bg-[#f5f5f5]"
-                      >
-                        <Minus size={14} />
-                      </button>
+  <span
+    className="
+      flex
+      h-full
+      flex-1
+      items-center
+      justify-center
+      text-sm
+      font-medium
+      text-[#222]
+    "
+  >
+    {cartItem.quantity}
+  </span>
 
-                      <span className="flex flex-1 items-center justify-center text-sm">
-                        {cartItem.quantity}
-                      </span>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateQuantity(
-                            cartItem.quantity + 1
-                          )
-                        }
-                        className="flex h-full w-7 items-center justify-center hover:bg-[#f5f5f5]"
-                      >
-                        <Plus size={14} />
-                      </button>
-
-                    </div>
+  <button
+    type="button"
+    onClick={() =>
+      updateQuantity(cartItem.quantity + 1)
+    }
+    className="
+      flex
+      h-full
+      w-7
+      shrink-0
+      items-center
+      justify-center
+      text-[#222]
+      transition
+      hover:bg-[#f5f5f5]
+    "
+  >
+    <Plus
+      size={14}
+      strokeWidth={1.8}
+      className="text-[#222]"
+    />
+  </button>
+</div>
 
 
                     {/* PRICE */}

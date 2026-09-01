@@ -22,9 +22,9 @@ export default function RootLayout({ children }) {
         <div className="site-content">
           <Navbar />
 
-          <main className="m-0 p-0">
-            {children}
-          </main>
+       <main className="m-0 pt-[100px]">
+  {children}
+</main>
 
           <Footer />
         </div>
