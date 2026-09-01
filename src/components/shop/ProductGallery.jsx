@@ -30,40 +30,19 @@ export default function ProductGallery({
   ====================================================== */
 
   useEffect(() => {
-    const container = thumbnailContainerRef.current;
-    const selectedThumbnail =
-      thumbnailRefs.current[selectedImage];
+  const selectedThumbnail =
+    thumbnailRefs.current[selectedImage];
 
-    if (!container || !selectedThumbnail) {
-      return;
-    }
+  if (!selectedThumbnail) {
+    return;
+  }
 
-    const containerRect =
-      container.getBoundingClientRect();
-
-    const thumbnailRect =
-      selectedThumbnail.getBoundingClientRect();
-
-    if (thumbnailRect.bottom > containerRect.bottom) {
-      container.scrollBy({
-        top:
-          thumbnailRect.bottom -
-          containerRect.bottom +
-          20,
-        behavior: "smooth",
-      });
-    }
-
-    if (thumbnailRect.top < containerRect.top) {
-      container.scrollBy({
-        top:
-          thumbnailRect.top -
-          containerRect.top -
-          20,
-        behavior: "smooth",
-      });
-    }
-  }, [selectedImage]);
+  selectedThumbnail.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "center",
+  });
+}, [selectedImage]);
 
 
   return (
@@ -74,16 +53,15 @@ export default function ProductGallery({
       ====================================================== */}
 
       <div
-        className="
-          hidden
-          md:grid
-          md:grid-cols-[minmax(0,1fr)_145px]
-          lg:grid-cols-[minmax(0,1fr)_155px]
-          items-start
-          gap-4
-          lg:gap-5
-        "
-      >
+  className="
+    hidden
+    md:grid
+    md:grid-cols-1
+    items-start
+    gap-4
+    lg:gap-5
+  "
+>
 
         {/* =================================================
             MAIN IMAGE
@@ -91,17 +69,18 @@ export default function ProductGallery({
             Height is based on actual image ratio
         ================================================== */}
 
-        <div
-          className="
-            self-start
-            w-full
-            overflow-hidden
-            rounded-[18px]
-            border
-            border-[#DCE8E0]
-            bg-white
-          "
-        >
+       <div
+  className="
+    relative
+    self-start
+    w-full
+    overflow-hidden
+    rounded-[18px]
+    border
+    border-[#DCE8E0]
+    bg-white
+  "
+>
 
           {selectedType === "video" ? (
 
@@ -182,23 +161,21 @@ export default function ProductGallery({
             VERTICAL THUMBNAILS
             Completely separate from main image
         ================================================== */}
+<div
+  ref={thumbnailContainerRef}
+  className="
+    w-full
+    overflow-x-auto
+    scroll-smooth
+    pb-1
 
-        <div
-          ref={thumbnailContainerRef}
-          className="
-            self-start
-            max-h-[600px]
-            overflow-y-auto
-            pr-1
-            scroll-smooth
+    [scrollbar-width:none]
+    [-ms-overflow-style:none]
+    [&::-webkit-scrollbar]:hidden
+  "
+>
 
-            [scrollbar-width:none]
-            [-ms-overflow-style:none]
-            [&::-webkit-scrollbar]:hidden
-          "
-        >
-
-          <div className="flex flex-col gap-3">
+        <div className="flex flex-row gap-3">
 
             {images.map((image, index) => {
 
@@ -219,14 +196,14 @@ export default function ProductGallery({
                       element;
                   }}
                   className={`
-                    group
-                    relative
-                    h-[92px]
-                    w-full
-                    shrink-0
-                    overflow-hidden
-                    rounded-[13px]
-                    bg-[#F6F9F7]
+  group
+  relative
+  h-[92px]
+  w-[110px]
+  shrink-0
+  overflow-hidden
+  rounded-[13px]
+  bg-[#F6F9F7]
                     transition-all
                     duration-300
 
@@ -307,9 +284,9 @@ export default function ProductGallery({
                 className={`
                   group
                   relative
-                  h-[92px]
-                  w-full
-                  shrink-0
+                h-[92px]
+                w-[110px]
+                shrink-0
                   overflow-hidden
                   rounded-[13px]
                   bg-[#F6F9F7]
@@ -381,18 +358,19 @@ export default function ProductGallery({
 
         {/* MAIN IMAGE */}
 
-        <div
-          className="
-            relative
-            w-full
-            overflow-hidden
-            rounded-[16px]
-            border
-            border-[#DCE8E0]
-            bg-white
-          "
-        >
-
+       <div
+  className="
+    relative
+    w-full
+    min-w-0
+    max-w-full
+    overflow-hidden
+    rounded-[16px]
+    border
+    border-[#DCE8E0]
+    bg-white
+  "
+>
           {selectedType === "video" ? (
 
             <video
@@ -421,11 +399,12 @@ export default function ProductGallery({
                 quality={95}
                 sizes="100vw"
                 className="
-                  block
-                  h-auto
-                  w-full
-                  object-contain
-                "
+  block
+  h-auto
+  w-full
+  max-w-full
+  object-contain
+"
               />
 
             )
@@ -459,20 +438,22 @@ export default function ProductGallery({
 
         {/* MOBILE THUMBNAILS */}
 
-        <div
-          className="
-            mt-3
-            flex
-            gap-2
-            overflow-x-auto
-            pb-2
-            scroll-smooth
+ <div
+  className="
+    mt-3
+    flex
+    w-full
+    min-w-0
+    gap-2
+    overflow-x-auto
+    pb-2
+    scroll-smooth
 
-            [scrollbar-width:none]
-            [-ms-overflow-style:none]
-            [&::-webkit-scrollbar]:hidden
-          "
-        >
+    [scrollbar-width:none]
+    [-ms-overflow-style:none]
+    [&::-webkit-scrollbar]:hidden
+  "
+>
 
           {images.map((image, index) => (
 

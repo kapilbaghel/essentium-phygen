@@ -182,48 +182,41 @@ export default function InnovativeDosage() {
 
       {/* DEFAULT IMAGE */}
 
-      <img
-        src={item.image[0]}
-        alt={item.title}
-       className="
-  absolute
-  inset-0
-  h-full
-  w-full
-  object-cover
-object-[center_70%]
- scale-100
-  opacity-100
-  transition-all
-  duration-700
-  ease-out
- group-hover:scale-[1.015]
-  group-hover:opacity-0
-"
-      />
+     <img
+  src={item.image[0]}
+  alt={item.title}
+  className="
+    absolute
+    inset-0
+    h-full
+    w-full
+    object-cover
+    object-[center_70%]
+  "
+/>
 
 
       {/* HOVER IMAGE */}
 
-    <img
+    {/* <img
   src={item.image[1]}
   alt={`${item.title} colorful`}
   className="
-  absolute
-  inset-0
-  h-full
-  w-full
-  object-cover
-  object-[center_70%]
-  scale-[1.035]
-  opacity-0
-  transition-all
-  duration-700
-  ease-out
-  group-hover:scale-[1.02]
-  group-hover:opacity-100
-"
-/>
+    absolute
+    inset-0
+    h-full
+    w-full
+    object-cover
+    object-[center_70%]
+    scale-100
+    opacity-0
+    transition-all
+    duration-700
+    ease-out
+    group-hover:scale-[1.02]
+    group-hover:opacity-100
+  "
+/> */}
 
 
       {/* SOFT IMAGE OVERLAY */}

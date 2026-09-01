@@ -4,7 +4,31 @@ import allProducts from "@/components/shop/data/allProducts";
 
 export default function AllProductsPage() {
   return (
-    <main className="min-h-screen bg-[#F2FAF4] text-[#17251D]">
+<main
+  className="
+    relative
+    min-h-screen
+    overflow-hidden
+    bg-[#F2FAF4]
+    text-[#17251D]
+  "
+>
+
+  {/* <div
+  className="
+    pointer-events-none
+    absolute
+    inset-0
+    z-0
+    bg-no-repeat
+    bg-top
+    bg-[length:100%_auto]
+  "
+  style={{
+    backgroundImage: "url('/images/website-background.png')",
+  }}
+/> */}
+
 
       {/* =========================================
           PAGE HEADER
@@ -14,16 +38,12 @@ export default function AllProductsPage() {
     relative
     overflow-hidden
     border-b
-    border-[#DDEBE1]
-    bg-cover
-    bg-center
-    bg-no-repeat
+     border-[#DDEBE1]
+  
   "
-  style={{
-    backgroundImage: "url('/images/website-background.png')",
-  }}
+
 >
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-8 md:px-8 lg:px-10">
+    <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-28 pb-8 md:px-8 md:pt-32 lg:px-10 lg:pt-36">
 
           {/* Breadcrumb */}
           <div className="mb-5 flex items-center text-sm text-[#66736B]">
@@ -81,7 +101,7 @@ export default function AllProductsPage() {
       {/* =========================================
           PRODUCTS SECTION
       ========================================= */}
-      <section className="mx-auto max-w-[1400px] px-5 py-10 md:px-8 lg:px-10">
+     <section className="relative z-10 mx-auto max-w-[1400px] px-5 py-10 md:px-8 lg:px-10">
 
 
         {/* =========================================

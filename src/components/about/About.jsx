@@ -265,12 +265,7 @@ function PromiseIcon({ type }) {
 
 export default function About() {
   return (
-    <main
-  className="overflow-hidden text-[#173A2A] bg-cover bg-center bg-repeat"
-  style={{
-    backgroundImage: "url('/images/website-background.png')",
-  }}
->
+<main className="overflow-hidden text-[#173A2A]">
 
 
       {/* =====================================================
@@ -349,7 +344,7 @@ export default function About() {
 
           <div className="mx-auto max-w-4xl text-center">
 
-            <div className="flex items-center justify-center gap-4">
+           <div className="mt-15 flex items-center justify-center gap-4">
 
               <span className="h-px w-10 bg-[#C9A24D]" />
 
@@ -399,60 +394,147 @@ export default function About() {
               THREE FEATURE CARDS
           ================================================= */}
 
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
 
-            {focusCards.map((card) => (
+  {focusCards.map((card, index) => (
 
-              <div
-                key={card.title}
-                className="group relative overflow-hidden rounded-[28px] border border-white bg-white p-2 shadow-[0_16px_45px_rgba(25,72,43,0.08)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_55px_rgba(25,72,43,0.14)]"
-              >
+    <div
+      key={card.title}
+      className="
+        group
+        relative
+        overflow-hidden
+        rounded-[16px]
+        border
+        border-[#4D806B]
+        bg-[#003F2D]
+        p-3
+        shadow-[0_12px_30px_rgba(0,45,30,0.18)]
+        transition-all
+        duration-500
+        hover:-translate-y-2
+        hover:border-[#C9A24D]
+        hover:shadow-[0_20px_40px_rgba(0,45,30,0.28)]
+      "
+    >
+
+      {/* IMAGE */}
+      <div
+        className="
+          relative
+          mx-auto
+          aspect-square
+          w-full
+          max-w-[190px]
+          overflow-hidden
+          rounded-full
+          border
+          border-[#C9A24D]
+          p-[2px]
+        "
+      >
+
+        <div className="relative h-full w-full overflow-hidden rounded-full">
+
+          <Image
+            src={card.image}
+            alt={card.title}
+            fill
+            sizes="(max-width: 768px) 70vw, 190px"
+            priority
+            className="
+              object-cover
+              transition-transform
+              duration-700
+              group-hover:scale-105
+            "
+          />
+
+        </div>
+
+      </div>
 
 
-                {/* Image */}
-
-                <div className="relative h-[310px] overflow-hidden rounded-[22px]">
-
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    priority
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
-
-                </div>
-
-
-                {/* Floating Icon */}
-
-                <div className="relative z-10 mx-auto -mt-8 flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#C9A24D] bg-white text-[#1F863D] shadow-[0_8px_20px_rgba(20,70,40,0.12)]">
-
-                  <FocusIcon type={card.icon} />
-
-                </div>
+      {/* FLOATING ICON */}
+      <div
+        className="
+          relative
+          z-10
+          mx-auto
+          -mt-7
+          flex
+          h-14
+          w-14
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#C9A24D]
+          bg-[#F8F7ED]
+          text-[#075B3A]
+          shadow-[0_5px_15px_rgba(0,0,0,0.25)]
+        "
+      >
+        <FocusIcon type={card.icon} />
+      </div>
 
 
-                <div className="px-4 pb-5 pt-3 text-center">
+      {/* CONTENT */}
+      <div className="px-2 pb-3 pt-2 text-center">
 
-                  <h2 className="text-base font-semibold tracking-wide text-[#075B3A]">
-                    {card.title}
-                  </h2>
+        {/* TITLE */}
+        <h2
+          className="
+            text-sm
+            font-semibold
+            tracking-[0.02em]
+            text-white
+          "
+        >
+          {card.title}
+        </h2>
 
-                  <p className="mt-1 text-xs text-[#68746D]">
-                    {card.subtitle}
-                  </p>
 
-                </div>
+        {/* GOLD DIVIDER */}
+        <div className="my-2 flex items-center justify-center gap-2">
 
-              </div>
+          <span className="h-px w-10 bg-[#C9A24D]" />
 
-            ))}
+          <LeafIcon
+            className="
+              h-3
+              w-3
+              text-[#C9A24D]
+            "
+          />
 
-          </div>
+          <span className="h-px w-10 bg-[#C9A24D]" />
+
+        </div>
+
+
+        {/* SUBTITLE */}
+        <p
+          className="
+            mx-auto
+            max-w-[180px]
+            text-[10px]
+            leading-4
+            text-[#D9E5DD]
+          "
+        >
+          {card.subtitle}
+        </p>
+
+
+       
+      </div>
+
+    </div>
+
+  ))}
+
+</div>
 
         </div>
 
@@ -463,115 +545,374 @@ export default function About() {
           BOTANICAL SCIENCE
       ===================================================== */}
 
-      <section className="relative px-5 py-14 md:px-8 lg:px-10 lg:py-20">
+      {/* =====================================================
+    BOTANICAL SCIENCE
+===================================================== */}
 
-        <div className="mx-auto max-w-[1150px]">
+<section className="relative px-5 py-14 md:px-8 lg:px-10 lg:py-20">
 
-          <div className="relative overflow-hidden rounded-[32px] border border-[#E3ECE2] bg-white px-6 py-10 shadow-[0_15px_45px_rgba(25,72,43,0.05)] md:px-12 lg:px-16 lg:py-14">
+  <div className="mx-auto max-w-[1250px]">
+
+    {/* MAIN PREMIUM CARD */}
+  <div className="relative overflow-hidden rounded-[24px] border border-[#D8B45A] bg-[#FCFCF7] px-6 py-10 shadow-[0_20px_50px_rgba(25,72,43,0.12)] md:px-12 lg:px-16 lg:py-14">
+
+      {/* TOP RIGHT DECORATIVE LEAF */}
+      <div className="pointer-events-none absolute -right-5 -top-5 opacity-[0.18]">
+        <LeafIcon
+          className="
+            h-32
+            w-32
+            rotate-[-20deg]
+            text-[#C9A24D]
+          "
+        />
+      </div>
+
+      {/* BOTTOM LEFT DECORATIVE LEAF */}
+      <div className="pointer-events-none absolute -bottom-10 -left-8 opacity-[0.12]">
+        <LeafIcon
+          className="
+            h-40
+            w-40
+            rotate-[25deg]
+            text-[#4D8D52]
+          "
+        />
+      </div>
+
+      {/* SOFT BACKGROUND GLOW */}
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -right-24
+          top-20
+          h-64
+          w-64
+          rounded-full
+          bg-[#EAF2E5]
+          blur-3xl
+        "
+      />
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -bottom-24
+          -left-24
+          h-64
+          w-64
+          rounded-full
+          bg-[#F1E8CC]
+          opacity-40
+          blur-3xl
+        "
+      />
+
+      <div className="relative z-10">
+
+        {/* =========================================
+            HEADING
+        ========================================= */}
+
+        <div className="mx-auto max-w-4xl text-center">
+
+    <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#064C38] md:text-3xl lg:text-[34px]">
+  INNOVATIVE DOSAGE FORMS
+</h2>
+
+<h3 className="mt-1 text-xl font-medium tracking-[0.03em] text-[#C49A45] md:text-2xl">
+  FOR YOUR HEALTH &amp; WELLNESS
+</h3>
+
+          {/* GOLD DIVIDER */}
+         <div className="mx-auto mt-5 flex items-center justify-center gap-3">
+
+  <span className="h-px w-20 bg-[#C9A24D]" />
+
+  <LeafIcon className="h-5 w-5 text-[#C9A24D]" />
+
+  <span className="h-px w-20 bg-[#C9A24D]" />
+
+</div>
+
+    <p className="mt-5 text-sm font-medium text-[#53645B] md:text-base">
+  ESSENTIUM is focused on a ‘Healthy Life for all’.
+</p>
+
+        </div>
 
 
-            {/* Background Glow */}
+        {/* =========================================
+            CONTENT
+        ========================================= */}
 
-            <div className="pointer-events-none absolute -right-24 -top-24 h-60 w-60 rounded-full bg-[#EAF4E6] blur-2xl" />
+     <div className="mx-auto mt-10 max-w-[1080px] space-y-7">
 
-            <div className="pointer-events-none absolute -bottom-28 -left-20 h-60 w-60 rounded-full bg-[#F0F6EC] blur-2xl" />
+  {/* ITEM 1 */}
+  <div className="flex items-start gap-4">
+
+    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#064C38]" />
+
+    <p className="text-sm leading-7 text-[#111111] md:text-[15px]">
+      Every day we face health challenges like air and water pollution,
+      unhealthy food which may be either high or deficit in calories,
+      sedentary lifestyle, poor posture, and stress in our personal and
+      professional lives. As life expectancy rises, more and more people
+      face issues such as joint pain, neck and back pain, skin ailments,
+      weight gain, stress and sleep disorders, gastric trouble and low
+      energy levels.
+    </p>
+
+  </div>
 
 
-            <div className="relative z-10">
+  {/* ITEM 2 */}
+  <div className="flex items-start gap-4">
+
+    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#064C38]" />
+
+    <p className="text-sm leading-7 text-[#111111] md:text-[15px]">
+      As our name suggests, ‘ESSENTIUM PHYGEN’ is focusing on alleviating
+      ‘Essential’ health concerns using ‘Phytology’, the science of plants.
+      Our Team of scientists and technologists is innovating to transform
+      technology into meaningful therapies to meet the modern health needs
+      of your contemporary lifestyle.
+    </p>
+
+  </div>
 
 
-              {/* Heading */}
+  {/* ITEM 3 */}
+  <div className="flex items-start gap-4">
 
-              <div className="text-center">
+    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#064C38]" />
 
-                <h2 className="text-2xl font-medium tracking-[-0.02em] text-[#173A2A] md:text-3xl">
+    <p className="text-sm leading-7 text-[#111111] md:text-[15px]">
+      ESSENTIUM uses cutting edge Manufacturing and Analytical
+      Methodologies to provide unique solutions to your daily health
+      concerns. ESSENTIUM brings you a wide range of high-quality premium
+      health products in easy-to-use innovative dosage forms covering a
+      wide range of health conditions.
+    </p>
 
-                  PIONEERING BOTANICAL SCIENCE
+  </div>
 
-                  <span className="block">
-                    FOR YOUR HEALTH &amp; WELLNESS
+
+  {/* ITEM 4 */}
+  <div className="flex items-start gap-4">
+
+    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#064C38]" />
+
+    <p className="text-sm leading-7 text-[#111111] md:text-[15px]">
+      At ESSENTIUM we believe in promoting healthy living through natural
+      therapies, balanced nutrition, and an active lifestyle. Join us in
+      embracing a healthier, more vibrant future!
+    </p>
+
+  </div>
+
+</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{/* =========================================
+    OUR FOUNDERS
+========================================= */}
+
+
+<section className="relative px-5 py-10 md:px-8 lg:px-10 lg:py-14">
+
+  <div className="mx-auto max-w-[1150px]">
+
+    {/* MAIN FOUNDER CARD */}
+    <div
+      className="
+        relative
+        overflow-hidden
+        rounded-[28px]
+        border
+        border-[#C9A24D]
+        bg-[#003F2D]
+        px-6
+        py-10
+        shadow-[0_20px_50px_rgba(0,45,30,0.25)]
+        md:px-12
+        md:py-12
+        lg:px-16
+        lg:py-14
+      "
+    >
+
+      {/* INNER GOLD BORDER */}
+      <div
+        className="
+          pointer-events-none
+          absolute
+          inset-[8px]
+          rounded-[22px]
+          border
+          border-[#C9A24D]/50
+        "
+      />
+
+      {/* TOP RIGHT BOTANICAL */}
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -right-8
+          -top-8
+          opacity-30
+        "
+      >
+        <LeafIcon
+          className="
+            h-44
+            w-44
+            rotate-[-20deg]
+            text-[#C9A24D]
+          "
+        />
+      </div>
+
+      {/* BOTTOM LEFT BOTANICAL */}
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -bottom-10
+          -left-8
+          opacity-25
+        "
+      >
+        <LeafIcon
+          className="
+            h-44
+            w-44
+            rotate-[25deg]
+            text-[#C9A24D]
+          "
+        />
+      </div>
+
+
+      {/* CONTENT */}
+      <div className="relative z-10">
+
+        {/* HEADING */}
+        <div className="text-center">
+
+          <h2
+            className="
+              text-3xl
+              font-semibold
+              tracking-[0.02em]
+              text-[#F8F7ED]
+              md:text-4xl
+            "
+          >
+            OUR FOUNDERS
+          </h2>
+
+          {/* GOLD DIVIDER */}
+          <div className="mx-auto mt-4 flex items-center justify-center gap-3">
+
+            <span className="h-px w-12 bg-[#C9A24D]" />
+
+            <LeafIcon
+              className="h-5 w-5 text-[#C9A24D]"
+            />
+
+            <span className="h-px w-12 bg-[#C9A24D]" />
+
+          </div>
+
+        </div>
+
+
+        {/* MESSAGE AREA */}
+        <div className="mx-auto mt-8 max-w-[950px]">
+
+          <div className="relative">
+
+            {/* LARGE QUOTE */}
+            <div
+              className="
+                absolute
+                -left-2
+                -top-7
+                font-serif
+                text-6xl
+                leading-none
+                text-[#C9A24D]
+                md:-left-8
+                md:-top-8
+                md:text-8xl
+              "
+            >
+              “
+            </div>
+
+
+            {/* MESSAGE */}
+            <p
+              className="
+                relative
+                pl-10
+                text-left
+                text-sm
+                leading-7
+                text-[#F8F7ED]/90
+                md:pl-14
+                md:text-[15px]
+                md:leading-8
+              "
+            >
+              With over 100 years of combined senior leadership experience in
+              multinational corporations, our Founders bring a unique blend of
+              local insights and global best practices to ESSENTIUM PHYGEN,
+              positioning us as one of India&apos;s most exciting consumer health
+              brands. Their diverse expertise in Pharmaceuticals, Biotechnology,
+              and Engineering fuels their ability to drive innovation, delivering
+              cutting-edge dosage forms that prioritize the well-being of our
+              consumers.
+            </p>
+
+
+            {/* SIGNATURE */}
+            <div className="mt-7 flex justify-end">
+
+              <div className="text-right">
+
+                <div className="flex items-center justify-end gap-3">
+
+                  <span className="h-px w-8 bg-[#C9A24D]" />
+
+                  <span
+                    className="
+                      font-serif
+                      text-lg
+                      italic
+                      text-[#D9B65D]
+                      md:text-xl
+                    "
+                  >
+                    The Founders
                   </span>
-
-                </h2>
-
-
-                <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-[#1F863D]">
-
-                  AT ESSENTIUM PHYGEN,
-
-                  <span className="normal-case tracking-normal text-[#657269]">
-                    {" "}
-                    Powered by Nature, Backed by Science
-                  </span>
-
-                </p>
-
-
-                <div className="mx-auto mt-5 flex items-center justify-center gap-3">
-
-                  <span className="h-px w-12 bg-[#C9A24D]" />
-
-                  <LeafIcon className="h-5 w-5 text-[#C9A24D]" />
-
-                  <span className="h-px w-12 bg-[#C9A24D]" />
 
                 </div>
 
-              </div>
-
-
-              {/* Description */}
-
-              <div className="mx-auto mt-8 max-w-4xl space-y-5 text-center text-sm leading-7 text-[#5F6D64]">
-
-                <p>
-                  We bring the best of nature and the advances of modern
-                  science to create high-quality, innovative products that
-                  promote overall health and well-being.
-                </p>
-
-                <p>
-                  With a deep commitment to purity, efficacy, and
-                  sustainability, our products are carefully formulated using
-                  natural ingredients backed by scientific research. From
-                  herbal extracts to nutraceuticals, every product we offer is
-                  designed to support a healthier, more vibrant life.
-                </p>
-
-                <p>
-                  At Essentium Phygen, we believe in the power of nature,
-                  enhanced by science, to deliver real results. Whether you&apos;re
-                  looking to boost immunity, improve energy, or support overall
-                  wellness, our solutions are here to help you live better,
-                  naturally.
-                </p>
-
-              </div>
-
-
-              {/* Purpose */}
-
-              <div className="mx-auto mt-10 max-w-3xl text-center">
-
-                <div className="flex items-center justify-center gap-3">
-
-                  <span className="h-px w-10 bg-[#C9A24D]" />
-
-                  <h3 className="text-lg font-medium text-[#173A2A]">
-                    OUR PURPOSE
-                  </h3>
-
-                  <span className="h-px w-10 bg-[#C9A24D]" />
-
+                <div className="mt-2 flex justify-end">
+                  <span className="h-px w-24 bg-[#C9A24D]/70" />
                 </div>
-
-
-                <p className="mt-4 text-sm leading-7 text-[#5F6D64]">
-                  We aim to bridge the gap between traditional herbal knowledge
-                  and modern innovation, creating solutions that are not only
-                  effective but also safe and sustainable. Our mission is to
-                  help you make informed choices for a healthier tomorrow.
-                </p>
 
               </div>
 
@@ -581,8 +922,13 @@ export default function About() {
 
         </div>
 
-      </section>
+      </div>
 
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           BRAND PROMISE
@@ -590,36 +936,36 @@ export default function About() {
 
      <section className="bg-transparent px-5 py-14 md:px-8 lg:px-10 lg:py-20">
 
-        <div className="mx-auto grid max-w-[1250px] overflow-hidden rounded-[32px] bg-white shadow-[0_15px_45px_rgba(25,72,43,0.06)] lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[1250px] overflow-hidden rounded-[28px] border border-[#E3ECE2] bg-[#FCFCF7] shadow-[0_20px_50px_rgba(25,72,43,0.08)] lg:grid-cols-[1.05fr_0.95fr]">
 
 
           {/* TEXT */}
 
-          <div className="flex flex-col justify-center p-8 md:p-12 lg:p-14">
+          <div className="flex flex-col justify-center bg-[#064C38] p-7 md:p-10 lg:p-12 xl:p-14">
 
             <div className="flex items-center gap-3">
 
               <span className="h-px w-10 bg-[#C9A24D]" />
 
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#075B3A]">
+             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
                 Our Brand Promise
               </span>
 
             </div>
 
 
-            <h2 className="mt-5 text-3xl font-medium leading-tight text-[#075B3A] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-white md:text-4xl lg:text-[42px]">
 
               Quality You Can
 
-              <span className="italic text-[#4D8D52]">
-                {" "}Trust
-              </span>
+         <span className="italic text-[#D9B65D]">
+  {" "}Trust
+</span>
 
             </h2>
 
 
-            <p className="mt-6 text-sm leading-7 text-[#5F6D64]">
+        <p className="mt-6 max-w-[620px] text-sm leading-7 text-white/80 md:text-[14px]">
               We are committed to the safety and effectiveness of our products
               through usage of only unadulterated and safe natural ingredients
               in our formulations. Our commitment extends to every step of
@@ -629,54 +975,28 @@ export default function About() {
             </p>
 
 
-            <p className="mt-4 text-sm leading-7 text-[#5F6D64]">
+      <p className="mt-4 max-w-[620px] text-sm leading-7 text-white/80 md:text-[14px]">
               We believe in the significance, effectiveness, safety and usage
               of right ingredients as we continuously strive to promote healthy
               living through healthy-active diet and active lifestyle.
             </p>
 
 
-            {/* Promise Items */}
-
-            <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
-
-              {promiseItems.map((item) => (
-
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-[#E4ECE2] bg-[#FAFCF9] px-3 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_10px_25px_rgba(25,72,43,0.08)]"
-                >
-
-                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF4E6] text-[#1F863D]">
-
-                    <PromiseIcon type={item.icon} />
-
-                  </div>
-
-
-                  <p className="mt-3 text-[11px] font-medium leading-4 text-[#294337]">
-                    {item.title}
-                  </p>
-
-                </div>
-
-              ))}
-
-            </div>
+     
 
           </div>
 
 
           {/* IMAGE 4 */}
 
-          <div className="relative min-h-[360px] lg:min-h-[520px]">
+        <div className="relative min-h-[360px] lg:min-h-[500px]">
 
             <Image
               src={aboutImages.lifestyle}
               alt="Healthy active lifestyle"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+             className="object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-[#075B3A]/10 to-transparent" />
@@ -716,14 +1036,14 @@ export default function About() {
 
           {/* CONTENT */}
 
-          <div className="relative flex flex-col justify-center overflow-hidden bg-[#F8FBF6] p-8 md:p-12 lg:p-14">
+          <div className="relative flex flex-col justify-center overflow-hidden bg-[#064C38] p-8 md:p-12 lg:p-14">
 
 
             {/* Decorative Leaf */}
 
             <div className="pointer-events-none absolute -bottom-10 -right-8 opacity-20">
 
-              <LeafIcon className="h-48 w-48 rotate-[-25deg] text-[#1F863D]" />
+              <LeafIcon className="h-48 w-48 rotate-[-25deg] text-[#C9A24D]" />
 
             </div>
 
@@ -734,14 +1054,14 @@ export default function About() {
 
                 <span className="h-px w-10 bg-[#C9A24D]" />
 
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#075B3A]">
+               <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white">
                   Innovation
                 </span>
 
               </div>
 
 
-              <h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight text-[#075B3A] md:text-4xl">
+             <h2 className="mt-5 max-w-lg text-3xl font-medium leading-tight text-white md:text-4xl">
 
                 Innovative Technologies
 
@@ -749,7 +1069,7 @@ export default function About() {
 
                   for Maximum
 
-                  <span className="italic text-[#4D8D52]">
+                 <span className="italic text-[#D9B65D]">
                     {" "}Health Benefits
                   </span>
 
@@ -760,19 +1080,18 @@ export default function About() {
 
               {/* Technology List */}
 
-              <div className="mt-8 space-y-4">
+           <div className="mt-8 space-y-0">
 
                 {technologies.map((technology, index) => (
 
-                  <div
-                    key={technology}
-                    className="flex items-start gap-4"
-                  >
+               <div
+  key={technology}
+  className="flex h-14 items-center gap-4"
+>
 
                     <div className="relative flex shrink-0 flex-col items-center">
 
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F2E4] text-[#1F863D]">
-
+                     <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C9A24D]/60 bg-white/10 text-[#C9A24D]">
                         <span className="text-xs font-semibold">
                           {index + 1}
                         </span>
@@ -782,16 +1101,19 @@ export default function About() {
 
                       {index !== technologies.length - 1 && (
 
-                        <span className="absolute top-8 h-7 w-px bg-[#C9DCC5]" />
+                  <span className="absolute left-1/2 top-8 h-6 w-px -translate-x-1/2 bg-[#C9A24D]/40" />
 
                       )}
 
                     </div>
 
 
-                    <p className="pt-1 text-sm leading-6 text-[#53635A]">
-                      {technology}
-                    </p>
+                   <p className="text-sm leading-6 text-white/80">
+  <strong className="font-semibold text-white">
+    {technology.match(/^“[^”]+”/)?.[0]}
+  </strong>
+  {technology.replace(/^“[^”]+”\s*/, " ")}
+</p>
 
                   </div>
 
@@ -816,7 +1138,7 @@ export default function About() {
 
         <div className="mx-auto max-w-3xl">
 
-          <LeafIcon className="mx-auto h-8 w-8 text-[#1F863D]" />
+          {/* <LeafIcon className="mx-auto h-8 w-8 text-[#1F863D]" /> */}
 
 
           <h2 className="mt-4 text-2xl font-medium text-[#075B3A] md:text-3xl">

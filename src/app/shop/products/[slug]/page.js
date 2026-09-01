@@ -19,8 +19,17 @@ export default async function ProductPage({ params }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F6EF] text-[#17251D]">
-
+  <main
+  className="
+    min-h-screen
+    text-[#17251D]
+    bg-[#F7F6EF]
+    bg-[url('/images/website-background.png')]
+    bg-top
+    bg-no-repeat
+    bg-[length:100%_100%]
+  "
+>
       {/* =====================================================
           BREADCRUMB
       ====================================================== */}
@@ -72,13 +81,17 @@ export default async function ProductPage({ params }) {
           PRODUCT AREA
       ====================================================== */}
 
-    <section
+   <section
   className="
     mx-auto
+    w-full
     max-w-[1380px]
-    px-5
-    pt-28
-    pb-7
+    px-4
+    pt-24
+    pb-6
+    sm:px-5
+    sm:pt-28
+    sm:pb-7
     md:px-8
     md:pt-32
     md:pb-10
@@ -89,28 +102,34 @@ export default async function ProductPage({ params }) {
 >
 
         <div
-          className="
-            grid
-            items-start
-            gap-6
-            lg:grid-cols-[minmax(0,1.08fr)_minmax(400px,0.92fr)]
-            xl:gap-8
-          "
-        >
-
+  className="
+    grid
+    w-full
+       min-w-0
+    items-start
+    gap-5
+    md:gap-6
+    lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]
+    xl:gap-8
+  "
+>
           {/* =================================================
               LEFT PRODUCT GALLERY
           ================================================== */}
 
           <div
-            className="
-              rounded-[24px]
-              bg-[#063D28]
-              p-3
-              shadow-[0_15px_45px_rgba(6,61,40,0.18)]
-              sm:p-4
-              lg:p-5
-            "
+           className="
+  w-full
+   min-w-0
+  rounded-[20px]
+  bg-[#063D28]
+  p-2.5
+  shadow-[0_15px_45px_rgba(6,61,40,0.18)]
+  sm:rounded-[22px]
+  sm:p-4
+  lg:rounded-[24px]
+  lg:p-5
+"
           >
 
             <ProductGallery
@@ -127,15 +146,20 @@ export default async function ProductPage({ params }) {
           ================================================== */}
 
           <div
-            className="
-              rounded-[24px]
-              bg-[#063D28]
-              p-6
-              text-white
-              shadow-[0_15px_45px_rgba(6,61,40,0.18)]
-              sm:p-7
-              lg:p-8
-            "
+           className="
+  w-full
+  min-w-0
+  rounded-[20px]
+  bg-[#063D28]
+  p-4
+  text-white
+  shadow-[0_15px_45px_rgba(6,61,40,0.18)]
+  sm:rounded-[22px]
+  sm:p-6
+  md:p-7
+  lg:rounded-[24px]
+  lg:p-8
+"
           >
 
             {/* =================================================
@@ -169,16 +193,18 @@ export default async function ProductPage({ params }) {
             ================================================== */}
 
             <h1
-              className="
-                mt-5
-                text-3xl
-                font-semibold
-                leading-[1.08]
-                tracking-tight
-                text-white
-                sm:text-4xl
-                lg:text-[42px]
-              "
+             className="
+  mt-4
+  text-2xl
+  font-semibold
+  leading-[1.08]
+  tracking-tight
+  text-white
+  sm:mt-5
+  sm:text-3xl
+  md:text-4xl
+  lg:text-[42px]
+"
             >
               {product.name}
             </h1>
@@ -190,7 +216,8 @@ export default async function ProductPage({ params }) {
 
             <p
               className="
-                mt-4
+               mt-3
+              sm:mt-4
                 text-xs
                 uppercase
                 tracking-wide
@@ -205,7 +232,7 @@ export default async function ProductPage({ params }) {
                 RATING
             ================================================== */}
 
-            <div className="mt-5 flex items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mt-5">
 
               <div className="flex items-center gap-0.5 text-[#E9AD31]">
 
@@ -235,7 +262,7 @@ export default async function ProductPage({ params }) {
                 PRICE
             ================================================== */}
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
 
               {product.originalPrice !== null &&
                 product.originalPrice !== undefined && (
@@ -257,7 +284,8 @@ export default async function ProductPage({ params }) {
 
               <span
                 className="
-                  text-3xl
+                text-2xl
+                sm:text-3xl
                   font-bold
                   text-[#D4ECA9]
                 "
@@ -294,13 +322,15 @@ export default async function ProductPage({ params }) {
             ================================================== */}
 
             <div
-              className="
-                mt-6
-                space-y-2
-                text-sm
-                leading-6
-                text-[#D5E2D9]
-              "
+             className="
+  mt-5
+  space-y-2
+  text-[13px]
+  leading-6
+  text-[#D5E2D9]
+  sm:mt-6
+  sm:text-sm
+"
             >
 
               <p>
@@ -324,7 +354,7 @@ export default async function ProductPage({ params }) {
                 QUANTITY
             ================================================== */}
 
-            <div className="mt-7">
+            <div className="mt-6 sm:mt-7">
 
               <p className="mb-2 text-sm font-semibold text-white">
                 Quantity
@@ -347,84 +377,106 @@ export default async function ProductPage({ params }) {
             </div>
 
 
-            {/* =================================================
-                ADD TO CART
-            ================================================== */}
+<div className="mt-6 grid grid-cols-3 items-stretch gap-2 sm:mt-7 sm:gap-3">
 
-            <div
-              className="
-                mt-7
-                overflow-hidden
-                rounded-lg
-              "
-            >
+  {/* =================================================
+      ADD TO CART
+  ================================================== */}
 
-              <AddToCartButton
-                product={product}
-              />
-
-            </div>
-
-
-            {/* =================================================
-                BUY NOW
-            ================================================== */}
-
-            <button
-              type="button"
-              className="
-                mt-3
-                flex
-                w-full
-                items-center
-                justify-center
-                rounded-lg
-                border
-                border-[#B8D4C1]
-                bg-transparent
-                px-6
-                py-4
-                text-sm
-                font-semibold
-                text-white
-                transition-all
-                duration-300
-                hover:bg-white
-                hover:text-[#075B3A]
-              "
-            >
-              Buy Now
-            </button>
+  <div
+    className="
+      min-w-0
+      w-full
+      overflow-hidden
+      rounded-lg
+      [&>button]:w-full
+      [&>button]:h-full
+    "
+  >
+    <AddToCartButton
+      product={product}
+    />
+  </div>
 
 
-            {/* =================================================
-                WISHLIST
-            ================================================== */}
+  {/* =================================================
+      BUY NOW
+  ================================================== */}
 
-            <button
-              type="button"
-              className="
-                mt-5
-                flex
-                w-full
-                items-center
-                justify-center
-                gap-2
-                text-sm
-                font-medium
-                text-[#D5E2D9]
-                transition-colors
-                hover:text-white
-              "
-            >
+  <button
+    type="button"
+    className="
+      flex
+      w-full
+      min-w-0
+      items-center
+      justify-center
+      gap-2
+      rounded-lg
+      border
+      border-[#B8D4C1]
+      bg-transparent
+      px-2
+      sm:px-3
+      py-4
+      text-sm
+      font-semibold
+      text-white
+      transition-all
+      duration-300
+      hover:bg-white
+      hover:text-[#075B3A]
+    "
+  >
+<span className="text-sm">⚡</span>
 
-              <span className="text-xl">
-                ♡
-              </span>
+<span className="whitespace-nowrap">
+  Buy Now
+</span>
+  </button>
 
-              Add to Wishlist
 
-            </button>
+  {/* =================================================
+      WISHLIST
+  ================================================== */}
+
+  <button
+    type="button"
+    className="
+      flex
+      w-full
+      min-w-0
+      items-center
+      justify-center
+      gap-2
+      rounded-lg
+      border
+      border-[#B8D4C1]
+      bg-transparent
+  px-1
+sm:px-3
+py-3
+sm:py-4
+      text-[11px]
+sm:text-sm
+      font-medium
+      text-[#D5E2D9]
+      transition-all
+      duration-300
+      hover:bg-white
+      hover:text-[#075B3A]
+    "
+  >
+    <span className="text-lg">
+      ♡
+    </span>
+
+  <span className="whitespace-nowrap">
+  Wishlist
+</span>
+  </button>
+
+</div>
 
           </div>
 
@@ -436,16 +488,18 @@ export default async function ProductPage({ params }) {
         ====================================================== */}
 
         <div
-          className="
-            mt-7
-            overflow-hidden
-            rounded-[24px]
-            bg-[#063D28]
-            text-white
-            shadow-[0_15px_45px_rgba(6,61,40,0.15)]
-          "
-        >
-
+  className="
+    mt-6
+    w-full
+    overflow-hidden
+    rounded-[20px]
+    bg-[#063D28]
+    text-white
+    shadow-[0_15px_45px_rgba(6,61,40,0.15)]
+    sm:mt-7
+    sm:rounded-[24px]
+  "
+>
           {/* INGREDIENTS */}
 
           <details
@@ -455,18 +509,21 @@ export default async function ProductPage({ params }) {
 
             <summary
               className="
-                flex
-                cursor-pointer
-                list-none
-                items-center
-                justify-between
-                px-5
-                py-5
-                text-sm
-                font-semibold
-                tracking-wide
-                sm:px-7
-              "
+  flex
+  cursor-pointer
+  list-none
+  items-center
+  justify-between
+  gap-4
+  px-4
+  py-4
+  text-sm
+  font-semibold
+  tracking-wide
+  sm:px-5
+  sm:py-5
+  lg:px-7
+"
             >
 
               <span>
@@ -489,13 +546,17 @@ export default async function ProductPage({ params }) {
 
             <div
               className="
-                px-5
-                pb-6
-                text-sm
-                leading-7
-                text-[#C9D9D0]
-                sm:px-7
-              "
+  px-4
+  pb-5
+  text-[13px]
+  leading-6
+  text-[#C9D9D0]
+  sm:px-5
+  sm:pb-6
+  sm:text-sm
+  sm:leading-7
+  lg:px-7
+"
             >
               <p>
                 Viopatch Knee Pain Relief Patch contains
@@ -514,21 +575,24 @@ export default async function ProductPage({ params }) {
             className="group border-b border-[#37664F]"
           >
 
-            <summary
-              className="
-                flex
-                cursor-pointer
-                list-none
-                items-center
-                justify-between
-                px-5
-                py-5
-                text-sm
-                font-semibold
-                tracking-wide
-                sm:px-7
-              "
-            >
+           <summary
+  className="
+    flex
+    cursor-pointer
+    list-none
+    items-center
+    justify-between
+    gap-4
+    px-4
+    py-4
+    text-sm
+    font-semibold
+    tracking-wide
+    sm:px-5
+    sm:py-5
+    lg:px-7
+  "
+>
 
               <span>
                 HOW TO USE
@@ -549,15 +613,19 @@ export default async function ProductPage({ params }) {
             </summary>
 
             <div
-              className="
-                px-5
-                pb-6
-                text-sm
-                leading-7
-                text-[#C9D9D0]
-                sm:px-7
-              "
-            >
+  className="
+    px-4
+    pb-5
+    text-[13px]
+    leading-6
+    text-[#C9D9D0]
+    sm:px-5
+    sm:pb-6
+    sm:text-sm
+    sm:leading-7
+    lg:px-7
+  "
+>
               <p>
                 Follow the usage instructions provided
                 with the product.
