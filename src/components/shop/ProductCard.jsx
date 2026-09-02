@@ -260,37 +260,55 @@ export default function ProductCard({
         ================================== */}
 
         <button
-          type="button"
-          aria-label={`Add ${product.name} to wishlist`}
-          className="
-            absolute
-            bottom-3
-            right-3
-            z-30
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-            rounded-full
-            border
-            border-[#D8E8DE]
-            bg-white
-            text-[#075B3A]
-            shadow-[0_4px_14px_rgba(0,0,0,0.12)]
-            transition-all
-            duration-300
-            hover:scale-110
-            hover:bg-[#075B3A]
-            hover:text-white
-          "
-        >
-          <Heart
-            size={16}
-            strokeWidth={1.8}
-          />
-        </button>
+  type="button"
+ onClick={() => {
+  const savedWishlist = JSON.parse(
+    localStorage.getItem("wishlist") || "[]"
+  );
 
+  const alreadyAdded = savedWishlist.some(
+    (item) => item.id === product.id
+  );
+
+  if (!alreadyAdded) {
+    const updatedWishlist = [...savedWishlist, product];
+
+    localStorage.setItem(
+      "wishlist",
+      JSON.stringify(updatedWishlist)
+    );
+    window.dispatchEvent(new Event("wishlist-updated"));
+  }
+}}
+  aria-label={`Add ${product.name} to wishlist`}
+  className="
+    absolute
+    bottom-3
+    right-3
+    z-30
+    flex
+    h-9
+    w-9
+    items-center
+    justify-center
+    rounded-full
+    border
+    border-[#D8E8DE]
+    bg-white
+    text-[#075B3A]
+    shadow-[0_4px_14px_rgba(0,0,0,0.12)]
+    transition-all
+    duration-300
+    hover:scale-110
+    hover:bg-[#075B3A]
+    hover:text-white
+  "
+>
+  <Heart
+    size={16}
+    strokeWidth={1.8}
+  />
+</button>
       </div>
 
 

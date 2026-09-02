@@ -437,41 +437,60 @@ export default async function ProductPage({ params }) {
   ================================================== */}
 
   <button
-    type="button"
-    className="
-      flex
-      w-full
-      min-w-0
-      items-center
-      justify-center
-      gap-2
-      rounded-lg
-      border
-      border-[#B8D4C1]
-      bg-transparent
-  px-1
-sm:px-3
-py-3
-sm:py-4
-      text-[11px]
-sm:text-sm
-      font-medium
-      text-[#D5E2D9]
-      transition-all
-      duration-300
-      hover:bg-white
-      hover:text-[#075B3A]
-    "
-  >
-    <span className="text-lg">
-      ♡
-    </span>
+  type="button"
+  onClick={() => {
+    const savedWishlist = JSON.parse(
+      localStorage.getItem("wishlist") || "[]"
+    );
+
+    const alreadyAdded = savedWishlist.some(
+      (item) => item.id === product.id
+    );
+
+    if (!alreadyAdded) {
+      const updatedWishlist = [...savedWishlist, product];
+
+      localStorage.setItem(
+        "wishlist",
+        JSON.stringify(updatedWishlist)
+      );
+
+      window.dispatchEvent(new Event("wishlist-updated"));
+    }
+  }}
+  className="
+    flex
+    w-full
+    min-w-0
+    items-center
+    justify-center
+    gap-2
+    rounded-lg
+    border
+    border-[#B8D4C1]
+    bg-transparent
+    px-1
+    sm:px-3
+    py-3
+    sm:py-4
+    text-[11px]
+    sm:text-sm
+    font-medium
+    text-[#D5E2D9]
+    transition-all
+    duration-300
+    hover:bg-white
+    hover:text-[#075B3A]
+  "
+>
+  <span className="text-lg">
+    ♡
+  </span>
 
   <span className="whitespace-nowrap">
-  Wishlist
-</span>
-  </button>
-
+    Wishlist
+  </span>
+</button>
 </div>
 
           </div>

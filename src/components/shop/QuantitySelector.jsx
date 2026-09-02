@@ -13,7 +13,7 @@ export default function QuantitySelector() {
         onClick={() =>
           setQuantity((current) => Math.max(1, current - 1))
         }
-        className="flex h-full w-10 items-center justify-center text-lg hover:bg-[#f5f5f5]"
+     className="flex h-full w-10 items-center justify-center text-lg hover:bg-[#0A4A32]"
       >
         −
       </button>
@@ -27,7 +27,7 @@ export default function QuantitySelector() {
         onClick={() =>
           setQuantity((current) => current + 1)
         }
-        className="flex h-full w-10 items-center justify-center text-lg hover:bg-[#f5f5f5]"
+        className="flex h-full w-10 items-center justify-center text-lg hover:bg-[#0A4A32]"
       >
         +
       </button>

@@ -1,51 +1,36 @@
 "use client";
 
-
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const wishlistProducts = [
-  {
-    id: 1,
-    name: "VIOPATCH Feminine Pain Relief Patch",
-    slug: "viopatch-feminine-pain-relief-patch-10ct",
-    image:
-      "https://static.wixstatic.com/media/5b5a16_976904ea122a4c0cbdd60a3f59a150dc~mv2.jpg/v1/fit/w_378,h_378,q_90,enc_avif,quality_auto/5b5a16_976904ea122a4c0cbdd60a3f59a150dc~mv2.jpg",
-    originalPrice: 599,
-    salePrice: 399,
-  },
 
-  {
-    id: 1,
-    name: "Ever UV Guard SPF50",
-    slug: "Ever-UV-Guard-SPF50",
-    image:
-      "https://static.wixstatic.com/media/2a37a4_588ad9fff2a44b03a3d638828d9d1f26~mv2.jpg/v1/fit/w_471,h_471,q_90,enc_avif,quality_auto/2a37a4_588ad9fff2a44b03a3d638828d9d1f26~mv2.jpg",
-    originalPrice: 600,
-    salePrice: 499,
-  },
-
-  {
-    id: 1,
-    name: "Vittum Ashwagandha Capsules",
-    slug: "Vittum-Ashwagandha-Capsules",
-    image:
-       "https://static.wixstatic.com/media/2a37a4_0d4ebaba6746445d91d1bea6e4c9fc09~mv2.jpg/v1/fit/w_471,h_471,q_90,enc_avif,quality_auto/2a37a4_0d4ebaba6746445d91d1bea6e4c9fc09~mv2.jpg",
-    originalPrice: 699,
-    salePrice: 599,
-  },
-
-  {
-    id: 4,
-    name: "Vittum Melatonin Sleep 'n' Stress Support Tablets",
-    slug: "Vittum-Melatonin-Sleep-'n'-Stress-Support-Tablets",
-    image:
-     "https://static.wixstatic.com/media/2a37a4_34e6c27f036f45feb1122428bfaa76f9~mv2.jpg/v1/fit/w_471,h_471,q_90,enc_avif,quality_auto/2a37a4_34e6c27f036f45feb1122428bfaa76f9~mv2.jpg",
-    originalPrice: 533,
-    salePrice: 499,
-  },
-];
 
 export default function WishlistPage() {
+
+  const [wishlistProducts, setWishlistProducts] = useState([]);
+
+useEffect(() => {
+  const loadWishlist = () => {
+    const savedWishlist = localStorage.getItem("wishlist");
+
+    if (savedWishlist) {
+      setWishlistProducts(JSON.parse(savedWishlist));
+    } else {
+      setWishlistProducts([]);
+    }
+  };
+
+  // Page load hote hi wishlist load karo
+  loadWishlist();
+
+  // Wishlist update hone par dobara load karo
+  window.addEventListener("wishlist-updated", loadWishlist);
+
+  return () => {
+    window.removeEventListener("wishlist-updated", loadWishlist);
+  };
+}, []);
+
   return (
     <main className="min-h-screen bg-transparent px-5 py-20 md:px-8 md:py-24 lg:px-14">
 
@@ -221,14 +206,14 @@ export default function WishlistPage() {
   {/* SALE PRICE */}
 
   <span className="text-sm font-semibold text-[#075B3A]">
-    ₹{product.salePrice.toFixed(2)}
+  ₹{Number(product.salePrice || 0).toFixed(2)}
   </span>
 
 
   {/* ORIGINAL PRICE */}
 
   <span className="text-xs text-[#8A948E] line-through">
-    ₹{product.originalPrice.toFixed(2)}
+  ₹{Number(product.originalPrice || 0).toFixed(2)}
   </span>
 
 
@@ -245,12 +230,14 @@ export default function WishlistPage() {
       text-[#08785F]
     "
   >
-    {Math.round(
+{product.originalPrice && product.salePrice
+  ? Math.round(
       ((product.originalPrice - product.salePrice) /
         product.originalPrice) *
         100
-    )}
-    % OFF
+    )
+  : 0}
+% OFF
   </span>
 
 </div>
