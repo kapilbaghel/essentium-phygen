@@ -14,20 +14,7 @@ export default function AllProductsPage() {
   "
 >
 
-  {/* <div
-  className="
-    pointer-events-none
-    absolute
-    inset-0
-    z-0
-    bg-no-repeat
-    bg-top
-    bg-[length:100%_auto]
-  "
-  style={{
-    backgroundImage: "url('/images/website-background.png')",
-  }}
-/> */}
+
 
 
       {/* =========================================
@@ -43,25 +30,11 @@ export default function AllProductsPage() {
   "
 
 >
-    <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-28 pb-8 md:px-8 md:pt-32 lg:px-10 lg:pt-36">
+  <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-10 pb-8 md:px-8 md:pt-12 lg:px-10 lg:pt-12">
 
           {/* Breadcrumb */}
           <div className="mb-5 flex items-center text-sm text-[#66736B]">
-{/* 
-            <Link
-              href="/"
-              className="transition-colors hover:text-[#075B3A]"
-            >
-              Home
-            </Link>
 
-            <span className="mx-2">
-              ›
-            </span>
-
-            <span className="font-medium text-[#17251D]">
-              All Products
-            </span> */}
 
           </div>
 
@@ -122,43 +95,7 @@ export default function AllProductsPage() {
           </div>
 
 
-          {/* Sort */}
-          <select
-            defaultValue="default"
-            className="
-              h-11
-              rounded-lg
-              border
-              border-[#CFE0D5]
-              bg-white
-              px-4
-              text-sm
-              text-[#17251D]
-              outline-none
-              transition
-              focus:border-[#075B3A]
-              focus:ring-2
-              focus:ring-[#075B3A]/10
-            "
-          >
-
-            <option value="default">
-              Sort by
-            </option>
-
-            <option value="low">
-              Price: Low to High
-            </option>
-
-            <option value="high">
-              Price: High to Low
-            </option>
-
-            <option value="name">
-              Name: A-Z
-            </option>
-
-          </select>
+         
 
         </div>
 

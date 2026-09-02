@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import allProducts from "@/components/shop/data/allProducts";
 import painManagementProducts from "@/components/shop/data/painManagementProducts";
@@ -37,6 +37,7 @@ export default function Navbar() {
 
   const [shopOpen, setShopOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState(null);
+  const shopRef = useRef(null);
 
   const [activeCategory, setActiveCategory] =
     useState("All Products");
@@ -138,6 +139,26 @@ const featuredProducts =
 
   }, []);
 
+useEffect(() => {
+  const handleOutsideClick = (event) => {
+    if (
+      shopRef.current &&
+      !shopRef.current.contains(event.target)
+    ) {
+      setShopOpen(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleOutsideClick);
+
+  return () => {
+    document.removeEventListener(
+      "mousedown",
+      handleOutsideClick
+    );
+  };
+}, []);
+
 
   /* =========================================================
      ACTIVE LINK
@@ -161,6 +182,14 @@ const featuredProducts =
   const closeShop = () => {
     setShopOpen(false);
   };
+
+const handleProductSearch = (value) => {
+  window.dispatchEvent(
+    new CustomEvent("product-search", {
+      detail: value,
+    })
+  );
+};
 
 
   return (
@@ -351,7 +380,10 @@ xl:px-8
                   SHOP
               ================================================== */}
 
-              <div className="relative group">
+              <div
+  ref={shopRef}
+  className="relative group"
+>
 
                 <motion.button
   type="button"
@@ -890,17 +922,17 @@ xl:px-8
 
 
                 <input
-                  type="text"
-                  placeholder="Search products..."
-                  className={`
-                    w-full
-                    bg-transparent
-                    text-sm
-                    outline-none
-
-                    text-black placeholder:text-[#777]
-                  `}
-                />
+  type="text"
+  placeholder="Search products..."
+  onChange={(e) => handleProductSearch(e.target.value)}
+  className={`
+    w-full
+    bg-transparent
+    text-sm
+    outline-none
+    text-black placeholder:text-[#777]
+  `}
+/>
 
               </div>
 
@@ -1363,6 +1395,7 @@ xl:px-8
                 autoFocus
                 type="text"
                 placeholder="Search products..."
+                onChange={(e) => handleProductSearch(e.target.value)}
                 className={`
                   w-full
                   bg-transparent
@@ -1645,8 +1678,6 @@ function NavLink({
   children,
   isScrolled,
   onMouseEnter,
-  hoveredNav,
-  setHoveredNav,
 }) {
   return (
    <motion.div
@@ -1665,13 +1696,7 @@ function NavLink({
     >
       <Link
         href={href}
-     onMouseEnter={() => {
-  setHoveredNav(href);
-
-  if (onMouseEnter) {
-    onMouseEnter();
-  }
-}}
+     onMouseEnter={onMouseEnter}
         className={`
   flex
   shrink-0

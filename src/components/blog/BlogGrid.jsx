@@ -41,7 +41,7 @@ export default function BlogGrid({ blogs }) {
         gap-x-6
         gap-y-7
         sm:grid-cols-2
-        lg:grid-cols-3
+        lg:grid-cols-2
       "
     >
       {blogs.map((blog) => (

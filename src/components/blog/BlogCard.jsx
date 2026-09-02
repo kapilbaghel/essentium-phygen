@@ -5,7 +5,6 @@ import {
   Eye,
   MessageCircle,
   Heart,
-  MoreVertical,
 } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -25,7 +24,8 @@ export default function BlogCard({ blog }) {
         rounded-[14px]
         border-[1.5px]
         border-[#E6A52F]
-        bg-[#FFF4CC]
+        bg-[#003D2B]
+        p-3
         shadow-[0_7px_20px_rgba(196,140,35,0.16)]
         transition-all
         duration-500
@@ -36,267 +36,270 @@ export default function BlogCard({ blog }) {
     >
 
       {/* =========================================
-          BLOG IMAGE
+          TOP CONTENT
       ========================================== */}
 
       <div
         className="
-          relative
-          aspect-[4/3]
-          w-full
-          overflow-hidden
-          bg-[#FFF1C2]
+          grid
+          grid-cols-[1fr_45%]
+          gap-3
         "
       >
 
-        <motion.div
-          className="relative h-full w-full"
-          whileHover={{
-            scale: 1.06,
-          }}
-          transition={{
-            duration: 0.7,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        {/* =========================================
+            LEFT CONTENT
+        ========================================== */}
+
+        <div className="flex min-w-0 flex-col">
+
+          {/* DATE / READ TIME */}
+
+          <div
+            className="
+              mb-3
+              flex
+              items-center
+              text-[9px]
+              text-white
+            "
+          >
+            <span>{blog.date}</span>
+
+            <span className="mx-1.5">
+              •
+            </span>
+
+            <span>{blog.readTime}</span>
+          </div>
+
+
+          {/* TITLE */}
+
+          <h2
+            className="
+              font-serif
+              text-[19px]
+              font-semibold
+              leading-[1.2]
+              text-[#E6A52F]
+              transition-colors
+              duration-300
+            "
+          >
+            {blog.title}
+          </h2>
+
+
+          {/* DESCRIPTION */}
+
+          <p
+            className="
+              mt-3
+              line-clamp-4
+              text-[11px]
+              leading-[1.55]
+              text-white
+            "
+          >
+            {blog.excerpt}
+          </p>
+
+
+          {/* READ MORE */}
+
+          <motion.div
+            className="
+              mt-auto
+              pt-4
+              text-[11px]
+              font-medium
+              text-white
+            "
+            whileHover={{
+              x: 4,
+            }}
+            transition={{
+              duration: 0.25,
+            }}
+          >
+            <span>
+              Read more
+            </span>
+
+            <span className="ml-2 text-[#E6A52F]">
+              →
+            </span>
+          </motion.div>
+
+        </div>
+
+
+        {/* =========================================
+            BLOG IMAGE
+        ========================================== */}
+
+        <div
+          className="
+            relative
+            min-h-[220px]
+            overflow-hidden
+            rounded-[10px]
+          "
         >
 
-          <Image
-            src={blog.image}
-            alt={blog.title}
-            fill
-            sizes="
-              (max-width: 768px) 100vw,
-              (max-width: 1200px) 50vw,
-              33vw
-            "
-            className="object-cover"
-          />
+          <motion.div
+            className="relative h-full w-full"
+            whileHover={{
+              scale: 1.05,
+            }}
+            transition={{
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
 
-        </motion.div>
+            <Image
+              src={blog.image}
+              alt={blog.title}
+              fill
+              sizes="
+                (max-width: 768px) 45vw,
+                25vw
+              "
+className="
+  object-contain
+"
+            />
+
+          </motion.div>
+
+        </div>
 
       </div>
 
 
       {/* =========================================
-          CONTENT
+          DIVIDER
+      ========================================== */}
+
+      <motion.div
+        className="
+          my-3
+          h-px
+          w-full
+          bg-[#E6A52F]/45
+        "
+        initial={{
+          scaleX: 0.7,
+          opacity: 0.5,
+        }}
+        whileInView={{
+          scaleX: 1,
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+        }}
+        transition={{
+          duration: 0.6,
+          ease: "easeOut",
+        }}
+        style={{
+          transformOrigin: "left",
+        }}
+      />
+
+
+      {/* =========================================
+          BOTTOM
       ========================================== */}
 
       <div
         className="
-          bg-gradient-to-br
-          from-[#FFF7D9]
-          via-[#FFF2C8]
-          to-[#FFE9B5]
-          px-4
-          py-5
+          flex
+          items-center
+          justify-between
+          px-1
         "
       >
 
-        {/* =========================================
-            DATE / READ TIME
-        ========================================== */}
+        {/* VIEWS / COMMENTS */}
 
         <div
           className="
-            mb-4
             flex
             items-center
-            justify-between
+            gap-4
             text-[10px]
-            text-black
+            text-white
           "
         >
 
-          <div className="flex items-center gap-1">
+          {/* VIEWS */}
 
-            <span>{blog.date}</span>
+          <div className="flex items-center gap-1.5">
 
-            <span>•</span>
+            <Eye
+              size={14}
+              strokeWidth={1.8}
+            />
 
-            <span>{blog.readTime}</span>
+            <span>
+              {blog.views}
+            </span>
 
           </div>
 
 
-          {/* MORE */}
+          {/* COMMENTS */}
 
-          <motion.button
-            type="button"
-            whileHover={{
-              rotate: 90,
-              scale: 1.1,
-            }}
-            transition={{
-              duration: 0.25,
-            }}
-            aria-label="More options"
-            className="text-black"
-          >
+          <div className="flex items-center gap-1.5">
 
-            <MoreVertical
-              size={15}
+            <MessageCircle
+              size={14}
               strokeWidth={1.8}
             />
 
-          </motion.button>
+            <span>
+              {blog.comments}
+            </span>
+
+          </div>
 
         </div>
 
 
-        {/* =========================================
-            TITLE
-        ========================================== */}
+        {/* HEART */}
 
-        <h2
-          className="
-            min-h-[70px]
-            font-serif
-            text-[18px]
-            font-semibold
-            leading-[1.25]
-            text-black
-            transition-colors
-            duration-300
-            group-hover:text-[#A86600]
-          "
-        >
-          {blog.title}
-        </h2>
-
-
-        {/* =========================================
-            DESCRIPTION
-        ========================================== */}
-
-        <p
-          className="
-            mt-3
-            min-h-[72px]
-            text-[12px]
-            leading-[1.6]
-            text-black
-          "
-        >
-          {blog.excerpt}
-        </p>
-
-
-        {/* =========================================
-            DIVIDER
-        ========================================== */}
-
-        <motion.div
-          className="
-            my-5
-            h-px
-            w-full
-            bg-[#D99A2B]/45
-          "
-          initial={{
-            scaleX: 0.7,
-            opacity: 0.5,
+        <motion.button
+          type="button"
+          whileHover={{
+            scale: 1.18,
           }}
-          whileInView={{
-            scaleX: 1,
-            opacity: 1,
-          }}
-          viewport={{
-            once: true,
+          whileTap={{
+            scale: 0.82,
           }}
           transition={{
-            duration: 0.6,
-            ease: "easeOut",
+            type: "spring",
+            stiffness: 400,
+            damping: 15,
           }}
-          style={{
-            transformOrigin: "left",
-          }}
-        />
+          className="
+            text-white
+            transition-colors
+            duration-300
+            hover:text-[#E6A52F]
+          "
+          aria-label="Like this blog"
+        >
 
+          <Heart
+            size={17}
+            strokeWidth={1.8}
+          />
 
-        {/* =========================================
-            BOTTOM
-        ========================================== */}
-
-        <div className="flex items-center justify-between">
-
-          {/* VIEWS / COMMENTS */}
-
-          <div
-            className="
-              flex
-              items-center
-              gap-4
-              text-[10px]
-              text-black
-            "
-          >
-
-            {/* VIEWS */}
-
-            <div className="flex items-center gap-1.5">
-
-              <Eye
-                size={14}
-                strokeWidth={1.8}
-              />
-
-              <span>
-                {blog.views}
-              </span>
-
-            </div>
-
-
-            {/* COMMENTS */}
-
-            <div className="flex items-center gap-1.5">
-
-              <MessageCircle
-                size={14}
-                strokeWidth={1.8}
-              />
-
-              <span>
-                {blog.comments}
-              </span>
-
-            </div>
-
-          </div>
-
-
-          {/* HEART */}
-
-          <motion.button
-            type="button"
-            whileHover={{
-              scale: 1.18,
-            }}
-            whileTap={{
-              scale: 0.82,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 400,
-              damping: 15,
-            }}
-            className="
-              text-black
-              transition-colors
-              duration-300
-              hover:text-[#A86600]
-            "
-            aria-label="Like this blog"
-          >
-
-            <Heart
-              size={17}
-              strokeWidth={1.8}
-            />
-
-          </motion.button>
-
-        </div>
+        </motion.button>
 
       </div>
 

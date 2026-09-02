@@ -10,6 +10,7 @@ export default function ProductCard({
   product,
   isSectionVisible = true,
   index = 0,
+  isSearchMatch = false,
 }) {
   const salePrice = Number(product.salePrice || product.price || 0);
 
@@ -52,21 +53,26 @@ export default function ProductCard({
       whileHover={{
         y: -5,
       }}
-      className="
-        group
-        relative
-        w-full
-        overflow-hidden
-        rounded-[20px]
-        border
-        border-[#DDEBE1]
-        bg-white
-        shadow-[0_6px_20px_rgba(7,91,58,0.08)]
-        transition-all
-        duration-300
-        hover:border-[#6FB89F]
-        hover:shadow-[0_16px_38px_rgba(7,91,58,0.15)]
-      "
+     className={`
+  group
+  relative
+  w-full
+  overflow-hidden
+  rounded-[20px]
+  border
+  border-[#DDEBE1]
+  bg-white
+  shadow-[0_6px_20px_rgba(7,91,58,0.08)]
+  transition-all
+  duration-300
+  hover:border-[#6FB89F]
+  hover:shadow-[0_16px_38px_rgba(7,91,58,0.15)]
+  ${
+    isSearchMatch
+      ? "ring-2 ring-[#173F8A] shadow-[0_0_20px_rgba(23,63,138,0.20)]"
+      : ""
+  }
+`}
     >
 
       {/* =================================

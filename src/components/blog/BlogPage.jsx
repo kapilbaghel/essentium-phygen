@@ -7,20 +7,18 @@ import { blogs } from "./data/blogs";
 
 export default function BlogPage() {
   return (
-    <main
-      className="
-        relative
-        min-h-screen
-        w-full
-        overflow-hidden
-        bg-cover
-        bg-center
-        bg-repeat
-      "
-      style={{
-        backgroundImage: "url('/images/website-background.png')",
-      }}
-    >
+   <main
+  className="
+    relative
+    min-h-screen
+    w-full
+    overflow-hidden
+    // bg-top
+    // bg-no-repeat
+    // bg-[length:100%_auto]
+  "
+
+>
 
       {/* =========================
           TOP DECORATIVE GLOW
