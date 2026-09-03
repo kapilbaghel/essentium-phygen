@@ -88,6 +88,8 @@ export default function ({ product, variant = "detail" }){
       JSON.stringify(updatedCart)
     );
 
+window.dispatchEvent(new Event("cart-updated"));
+
     loadCart();
   };
 
