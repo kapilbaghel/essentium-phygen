@@ -6,10 +6,11 @@ import { Minus, Plus, Tag, Trash2, X, ShoppingBag } from "lucide-react";
 export default function ({ product, variant = "detail" }){
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItem, setCartItem] = useState(null);
+  const [cartItems, setCartItems] = useState([]);
 
   const loadCart = () => {
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-
+    setCartItems(cart);
     if (cart.length > 0) {
       setCartItem(cart[0]);
     } else {
@@ -56,16 +57,16 @@ export default function ({ product, variant = "detail" }){
       "cart",
       JSON.stringify(updatedCart)
     );
-
+    window.dispatchEvent(new Event("cart-updated"));
     loadCart();
     setCartOpen(true);
   };
 
-  const updateQuantity = (newQuantity) => {
-    if (!cartItem) return;
+ const updateQuantity = (itemId, newQuantity) => {
+    // if (!cartItem) return;
 
     if (newQuantity <= 0) {
-      removeItem();
+      removeItem(itemId);
       return;
     }
 
@@ -74,7 +75,7 @@ export default function ({ product, variant = "detail" }){
     );
 
     const updatedCart = cart.map((item) =>
-      item.id === cartItem.id
+      item.id === itemId
         ? {
             ...item,
             quantity: newQuantity,
@@ -90,15 +91,15 @@ export default function ({ product, variant = "detail" }){
     loadCart();
   };
 
-  const removeItem = () => {
-    if (!cartItem) return;
+ const removeItem = (itemId) => {
+    // if (!cartItem) return;
 
     const cart = JSON.parse(
       localStorage.getItem("cart") || "[]"
     );
 
     const updatedCart = cart.filter(
-      (item) => item.id !== cartItem.id
+     (item) => item.id !== itemId
     );
 
     localStorage.setItem(
@@ -106,12 +107,16 @@ export default function ({ product, variant = "detail" }){
       JSON.stringify(updatedCart)
     );
 
+    loadCart();
     setCartItem(null);
   };
 
-  const cartTotal = cartItem
-    ? Number(cartItem.salePrice) * Number(cartItem.quantity)
-    : 0;
+  const cartTotal = cartItems.reduce(
+  (total, item) =>
+    total +
+    Number(item.salePrice) * Number(item.quantity || 0),
+  0
+);
 
   return (
     <>
@@ -218,8 +223,10 @@ export default function ({ product, variant = "detail" }){
           <h2 className="text-[20px] font-normal">
             Cart{" "}
             <span className="text-sm">
-              ({cartItem ? cartItem.quantity : 0} item
-              {cartItem?.quantity === 1 ? "" : "s"})
+             ({cartItems.reduce(
+            (total, item) => total + Number(item.quantity || 0),
+                0
+              )} items)
             </span>
           </h2>
 
@@ -243,10 +250,11 @@ export default function ({ product, variant = "detail" }){
 
         <div className="flex flex-1 flex-col overflow-y-auto">
 
-          {cartItem ? (
+       {cartItems.length > 0 ? (
             <div className="p-5">
 
               {/* PRODUCT */}
+              {cartItems.map((item) => (
 
               <div className="flex gap-4">
 
@@ -255,8 +263,8 @@ export default function ({ product, variant = "detail" }){
                 <div className="h-[76px] w-[76px] shrink-0 border border-[#ddd] bg-white p-1">
 
                   <img
-                    src={cartItem.image}
-                    alt={cartItem.name}
+                   src={item.image}
+                    alt={item.name}
                     className="h-full w-full object-contain"
                   />
 
@@ -270,12 +278,12 @@ export default function ({ product, variant = "detail" }){
                   <div className="flex justify-between gap-3">
 
                     <h3 className="text-[16px] leading-6 text-[#222]">
-                      {cartItem.name}
+                     {item.name}
                     </h3>
 
                     <button
                       type="button"
-                      onClick={removeItem}
+                      onClick={() => removeItem(item.id)}
                       className="shrink-0 text-[#222] hover:text-red-600"
                     >
                       <Trash2
@@ -307,9 +315,9 @@ export default function ({ product, variant = "detail" }){
 >
   <button
     type="button"
-    onClick={() =>
-      updateQuantity(cartItem.quantity - 1)
-    }
+onClick={() =>
+  updateQuantity(item.id, item.quantity - 1)
+}
     className="
       flex
       h-full
@@ -341,14 +349,14 @@ export default function ({ product, variant = "detail" }){
       text-[#222]
     "
   >
-    {cartItem.quantity}
+    {item.quantity}
   </span>
 
   <button
     type="button"
-    onClick={() =>
-      updateQuantity(cartItem.quantity + 1)
-    }
+onClick={() =>
+  updateQuantity(item.id, item.quantity + 1)
+}
     className="
       flex
       h-full
@@ -374,11 +382,11 @@ export default function ({ product, variant = "detail" }){
 
                     <div className="text-right">
 
-                      {cartItem.originalPrice && (
+                     {item.originalPrice && (
                         <div className="text-sm text-[#555] line-through">
                           ₹
                           {Number(
-                            cartItem.originalPrice
+                           item.originalPrice
                           ).toFixed(2)}
                         </div>
                       )}
@@ -386,9 +394,9 @@ export default function ({ product, variant = "detail" }){
                       <div className="text-base text-[#222]">
                         ₹
                         {Number(
-                          cartItem.salePrice *
-                            cartItem.quantity
-                        ).toFixed(2)}
+                          item.salePrice *
+                            item.quantity
+                              ).toFixed(2)}
                       </div>
 
                     </div>
@@ -398,6 +406,7 @@ export default function ({ product, variant = "detail" }){
                 </div>
 
               </div>
+              ))}
 
             </div>
           ) : (
@@ -413,7 +422,7 @@ export default function ({ product, variant = "detail" }){
             BOTTOM
         ====================================== */}
 
-        {cartItem && (
+       {cartItems.length > 0 && (
           <div className="shrink-0 px-5 pb-5">
 
             {/* PROMO */}

@@ -53,6 +53,10 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] =
     useState(false);
 
+   
+
+    const [cartCount, setCartCount] = useState(0);
+
 
   /* =========================================================
      PRODUCTS BY CATEGORY
@@ -138,6 +142,35 @@ const featuredProducts =
     };
 
   }, []);
+
+  useEffect(() => {
+  const updateCartCount = () => {
+    const cart = JSON.parse(
+      localStorage.getItem("cart") || "[]"
+    );
+
+    const totalItems = cart.reduce(
+      (total, item) => total + Number(item.quantity || 0),
+      0
+    );
+
+    setCartCount(totalItems);
+  };
+
+  updateCartCount();
+
+  window.addEventListener(
+    "cart-updated",
+    updateCartCount
+  );
+
+  return () => {
+    window.removeEventListener(
+      "cart-updated",
+      updateCartCount
+    );
+  };
+}, []);
 
 useEffect(() => {
   const handleOutsideClick = (event) => {
@@ -700,7 +733,7 @@ xl:px-8
                               (product) => (
 
                                 <Link
-                                  key={product.id}
+                                 key={`${product.id}-${product.slug}`}
                                   href={`/shop/products/${product.slug}`}
                                   onClick={closeShop}
                                   className="
@@ -1090,7 +1123,7 @@ xl:px-8
                 text-[#17351f]
               "
             >
-              0
+             {cartCount}
             </span>
 
           </Link>

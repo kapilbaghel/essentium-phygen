@@ -7,17 +7,20 @@ import Link from "next/link";
 
 export default function WishlistPage() {
 
-  const [wishlistProducts, setWishlistProducts] = useState([]);
+const [wishlistProducts, setWishlistProducts] = useState([]);
+const [currentPage, setCurrentPage] = useState(1);
 
 useEffect(() => {
   const loadWishlist = () => {
     const savedWishlist = localStorage.getItem("wishlist");
 
-    if (savedWishlist) {
-      setWishlistProducts(JSON.parse(savedWishlist));
-    } else {
-      setWishlistProducts([]);
-    }
+if (savedWishlist) {
+  setWishlistProducts(JSON.parse(savedWishlist));
+  setCurrentPage(1);
+} else {
+  setWishlistProducts([]);
+  setCurrentPage(1);
+}
   };
 
   // Page load hote hi wishlist load karo
@@ -30,6 +33,26 @@ useEffect(() => {
     window.removeEventListener("wishlist-updated", loadWishlist);
   };
 }, []);
+
+const PRODUCTS_PER_PAGE = 10;
+
+const sortedWishlistProducts = [...wishlistProducts].reverse();
+
+const totalPages = Math.ceil(
+  sortedWishlistProducts.length / PRODUCTS_PER_PAGE
+);
+
+console.log("WISHLIST PRODUCTS:", wishlistProducts.length);
+console.log("TOTAL PAGES:", totalPages);
+console.log("WISHLIST DATA:", wishlistProducts);
+
+const startIndex =
+  (currentPage - 1) * PRODUCTS_PER_PAGE;
+
+const currentProducts = sortedWishlistProducts.slice(
+  startIndex,
+  startIndex + PRODUCTS_PER_PAGE
+);
 
   return (
     <main className="min-h-screen bg-transparent px-5 py-20 md:px-8 md:py-24 lg:px-14">
@@ -71,7 +94,7 @@ useEffect(() => {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 
-          {wishlistProducts.map((product) => (
+         {currentProducts.map((product) => (
 
             <article
               key={product.id}
@@ -275,6 +298,44 @@ useEffect(() => {
           ))}
 
         </div>
+
+         {/* ================================
+            PAGINATION
+        ================================= */}
+
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-3">
+
+            <button
+              type="button"
+              onClick={() =>
+                setCurrentPage((page) => Math.max(page - 1, 1))
+              }
+              disabled={currentPage === 1}
+              className="rounded-full border border-[#08785F] px-5 py-2.5 text-xs font-semibold text-[#08785F] hover:bg-[#08785F] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ← Previous
+            </button>
+
+            <span className="rounded-full bg-[#075B3A] px-4 py-2.5 text-xs font-semibold text-white">
+              {currentPage} / {totalPages}
+            </span>
+
+            <button
+              type="button"
+              onClick={() =>
+                setCurrentPage((page) =>
+                  Math.min(page + 1, totalPages)
+                )
+              }
+              disabled={currentPage === totalPages}
+              className="rounded-full border border-[#08785F] px-5 py-2.5 text-xs font-semibold text-[#08785F] hover:bg-[#08785F] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+               Next →
+            </button>
+
+          </div>
+        )}
 
       </div>
 

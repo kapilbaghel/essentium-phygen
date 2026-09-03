@@ -106,8 +106,8 @@ export default function ProductGallery({
                 alt={productName}
                 width={1200}
                 height={1200}
-                priority
-                quality={95}
+                // priority
+                quality={75}
                 sizes="
                   (max-width: 768px) 100vw,
                   (max-width: 1200px) 60vw,
@@ -395,8 +395,8 @@ export default function ProductGallery({
                 alt={productName}
                 width={1200}
                 height={1200}
-                priority
-                quality={95}
+                // priority
+                quality={75}
                 sizes="100vw"
                 className="
   block

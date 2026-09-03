@@ -1,5 +1,6 @@
 "use client";
 
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import ProductGallery from "@/components/shop/ProductGallery";
 import QuantitySelector from "@/components/shop/QuantitySelector";
@@ -7,16 +8,27 @@ import AddToCartButton from "@/components/shop/AddToCartButton";
 import allProducts from "@/components/shop/data/allProducts";
 import { notFound } from "next/navigation";
 
-export default async function ProductPage({ params }) {
-  const { slug } = await params;
+export default function ProductPage({ params }) {
+  const { slug } = use(params);
 
   const product = allProducts.find(
     (item) => item.slug === slug
   );
 
-  if (!product) {
-    notFound();
-  }
+const [isWishlisted, setIsWishlisted] = useState(false);
+
+useEffect(() => {
+  if (!product) return;
+
+  const savedWishlist = JSON.parse(
+    localStorage.getItem("wishlist") || "[]"
+  );
+
+  setIsWishlisted(
+    savedWishlist.some((item) => item.id === product.id)
+  );
+}, [product]);
+
 
   return (
   <main
@@ -438,26 +450,35 @@ export default async function ProductPage({ params }) {
 
   <button
   type="button"
-  onClick={() => {
-    const savedWishlist = JSON.parse(
-      localStorage.getItem("wishlist") || "[]"
+ onClick={() => {
+  const savedWishlist = JSON.parse(
+    localStorage.getItem("wishlist") || "[]"
+  );
+
+  if (isWishlisted) {
+    const updatedWishlist = savedWishlist.filter(
+      (item) => item.id !== product.id
     );
 
-    const alreadyAdded = savedWishlist.some(
-      (item) => item.id === product.id
+    localStorage.setItem(
+      "wishlist",
+      JSON.stringify(updatedWishlist)
     );
 
-    if (!alreadyAdded) {
-      const updatedWishlist = [...savedWishlist, product];
+    setIsWishlisted(false);
+  } else {
+    const updatedWishlist = [...savedWishlist, product];
 
-      localStorage.setItem(
-        "wishlist",
-        JSON.stringify(updatedWishlist)
-      );
+    localStorage.setItem(
+      "wishlist",
+      JSON.stringify(updatedWishlist)
+    );
 
-      window.dispatchEvent(new Event("wishlist-updated"));
-    }
-  }}
+    setIsWishlisted(true);
+  }
+
+  window.dispatchEvent(new Event("wishlist-updated"));
+}}
   className="
     flex
     w-full
@@ -483,13 +504,13 @@ export default async function ProductPage({ params }) {
     hover:text-[#075B3A]
   "
 >
-  <span className="text-lg">
-    ♡
-  </span>
+ <span className="text-lg">
+  {isWishlisted ? "♥" : "♡"}
+</span>
 
-  <span className="whitespace-nowrap">
-    Wishlist
-  </span>
+<span className="whitespace-nowrap">
+  {isWishlisted ? "Wishlisted" : "Wishlist"}
+</span>
 </button>
 </div>
 
@@ -517,84 +538,11 @@ export default async function ProductPage({ params }) {
 >
           {/* INGREDIENTS */}
 
-          <details
-            open
-            className="group border-b border-[#37664F]"
-          >
-
-            <summary
-              className="
-  flex
-  cursor-pointer
-  list-none
-  items-center
-  justify-between
-  gap-4
-  px-4
-  py-4
-  text-sm
-  font-semibold
-  tracking-wide
-  sm:px-5
-  sm:py-5
-  lg:px-7
-"
-            >
-
-              <span>
-                INGREDIENTS
-              </span>
-
-              <span className="text-xl text-[#C9E6A5]">
-
-                <span className="group-open:hidden">
-                  +
-                </span>
-
-                <span className="hidden group-open:inline">
-                  −
-                </span>
-
-              </span>
-
-            </summary>
+         <div className="group border-b border-[#37664F]">
 
             <div
-              className="
-  px-4
-  pb-5
-  text-[13px]
-  leading-6
-  text-[#C9D9D0]
-  sm:px-5
-  sm:pb-6
-  sm:text-sm
-  sm:leading-7
-  lg:px-7
-"
-            >
-              <p>
-                Viopatch Knee Pain Relief Patch contains
-                optimum concentrated plant extracts including
-                Gaultheria, Menthol, Camphor, Eucalyptus Oil
-                and Clove Oil.
-              </p>
-            </div>
-
-          </details>
-
-
-          {/* HOW TO USE */}
-
-          <details
-            className="group border-b border-[#37664F]"
-          >
-
-           <summary
   className="
     flex
-    cursor-pointer
-    list-none
     items-center
     justify-between
     gap-4
@@ -608,32 +556,33 @@ export default async function ProductPage({ params }) {
     lg:px-7
   "
 >
-
               <span>
-                HOW TO USE
+                INGREDIENTS
               </span>
 
               <span className="text-xl text-[#C9E6A5]">
 
-                <span className="group-open:hidden">
-                  +
-                </span>
+                <span className="group-hover:hidden">
+  +
+</span>
 
-                <span className="hidden group-open:inline">
-                  −
-                </span>
+<span className="hidden group-hover:inline">
+  −
+</span>
 
               </span>
 
-            </summary>
+            </div>
 
-            <div
+           <div
   className="
+    hidden
     px-4
     pb-5
     text-[13px]
     leading-6
     text-[#C9D9D0]
+    group-hover:block
     sm:px-5
     sm:pb-6
     sm:text-sm
@@ -642,187 +591,263 @@ export default async function ProductPage({ params }) {
   "
 >
               <p>
-                Follow the usage instructions provided
-                with the product.
+                Viopatch Knee Pain Relief Patch contains
+                optimum concentrated plant extracts including
+                Gaultheria, Menthol, Camphor, Eucalyptus Oil
+                and Clove Oil.
               </p>
             </div>
 
-          </details>
+        </div>
 
 
-          {/* ADDITIONAL INFORMATION */}
+          {/* HOW TO USE */}
 
-          <details
-            className="group border-b border-[#37664F]"
-          >
+         {/* HOW TO USE */}
 
-            <summary
-              className="
-                flex
-                cursor-pointer
-                list-none
-                items-center
-                justify-between
-                px-5
-                py-5
-                text-sm
-                font-semibold
-                tracking-wide
-                sm:px-7
-              "
-            >
+<div className="group border-b border-[#37664F]">
 
-              <span>
-                ADDITIONAL INFORMATION
-              </span>
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      gap-4
+      px-4
+      py-4
+      text-sm
+      font-semibold
+      tracking-wide
+      sm:px-5
+      sm:py-5
+      lg:px-7
+    "
+  >
 
-              <span className="text-xl text-[#C9E6A5]">
+    <span>
+      HOW TO USE
+    </span>
 
-                <span className="group-open:hidden">
-                  +
-                </span>
+    <span className="text-xl text-[#C9E6A5]">
 
-                <span className="hidden group-open:inline">
-                  −
-                </span>
+      <span className="group-hover:hidden">
+        +
+      </span>
 
-              </span>
+      <span className="hidden group-hover:inline">
+        −
+      </span>
 
-            </summary>
+    </span>
 
-            <div
-              className="
-                px-5
-                pb-6
-                text-sm
-                leading-7
-                text-[#C9D9D0]
-                sm:px-7
-              "
-            >
-              <p>
-                Please refer to the product packaging
-                for additional product information.
-              </p>
-            </div>
+  </div>
 
-          </details>
+  <div
+    className="
+      hidden
+      px-4
+      pb-5
+      text-[13px]
+      leading-6
+      text-[#C9D9D0]
+      group-hover:block
+      sm:px-5
+      sm:pb-6
+      sm:text-sm
+      sm:leading-7
+      lg:px-7
+    "
+  >
+
+    <p>
+      Follow the usage instructions provided
+      with the product.
+    </p>
+
+  </div>
+
+</div>
 
 
-          {/* HOW IT WORKS */}
+         {/* ADDITIONAL INFORMATION */}
 
-          <details
-            className="group border-b border-[#37664F]"
-          >
+<div className="group border-b border-[#37664F]">
 
-            <summary
-              className="
-                flex
-                cursor-pointer
-                list-none
-                items-center
-                justify-between
-                px-5
-                py-5
-                text-sm
-                font-semibold
-                tracking-wide
-                sm:px-7
-              "
-            >
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      gap-4
+      px-5
+      py-5
+      text-sm
+      font-semibold
+      tracking-wide
+      sm:px-7
+    "
+  >
 
-              <span>
-                HOW IT WORKS
-              </span>
+    <span>
+      ADDITIONAL INFORMATION
+    </span>
 
-              <span className="text-xl text-[#C9E6A5]">
+    <span className="text-xl text-[#C9E6A5]">
 
-                <span className="group-open:hidden">
-                  +
-                </span>
+      <span className="group-hover:hidden">
+        +
+      </span>
 
-                <span className="hidden group-open:inline">
-                  −
-                </span>
+      <span className="hidden group-hover:inline">
+        −
+      </span>
 
-              </span>
+    </span>
 
-            </summary>
+  </div>
 
-            <div
-              className="
-                px-5
-                pb-6
-                text-sm
-                leading-7
-                text-[#C9D9D0]
-                sm:px-7
-              "
-            >
-              <p>
-                The product is designed for convenient
-                application and targeted everyday wellness.
-              </p>
-            </div>
+  <div
+    className="
+      hidden
+      px-5
+      pb-6
+      text-sm
+      leading-7
+      text-[#C9D9D0]
+      group-hover:block
+      sm:px-7
+    "
+  >
 
-          </details>
+    <p>
+      Please refer to the product packaging
+      for additional product information.
+    </p>
 
+  </div>
+
+</div>
+
+
+         {/* HOW IT WORKS */}
+
+<div className="group border-b border-[#37664F]">
+
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      gap-4
+      px-5
+      py-5
+      text-sm
+      font-semibold
+      tracking-wide
+      sm:px-7
+    "
+  >
+
+    <span>
+      HOW IT WORKS
+    </span>
+
+    <span className="text-xl text-[#C9E6A5]">
+
+      <span className="group-hover:hidden">
+        +
+      </span>
+
+      <span className="hidden group-hover:inline">
+        −
+      </span>
+
+    </span>
+
+  </div>
+
+  <div
+    className="
+      hidden
+      px-5
+      pb-6
+      text-sm
+      leading-7
+      text-[#C9D9D0]
+      group-hover:block
+      sm:px-7
+    "
+  >
+
+    <p>
+      The product is designed for convenient
+      application and targeted everyday wellness.
+    </p>
+
+  </div>
+
+</div>
 
           {/* MANUFACTURER */}
 
-          <details className="group">
+         {/* MANUFACTURER */}
 
-            <summary
-              className="
-                flex
-                cursor-pointer
-                list-none
-                items-center
-                justify-between
-                px-5
-                py-5
-                text-sm
-                font-semibold
-                tracking-wide
-                sm:px-7
-              "
-            >
+<div className="group">
 
-              <span>
-                MANUFACTURER DETAILS &amp; CUSTOMER CARE
-              </span>
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      gap-4
+      px-5
+      py-5
+      text-sm
+      font-semibold
+      tracking-wide
+      sm:px-7
+    "
+  >
 
-              <span className="text-xl text-[#C9E6A5]">
+    <span>
+      MANUFACTURER DETAILS &amp; CUSTOMER CARE
+    </span>
 
-                <span className="group-open:hidden">
-                  +
-                </span>
+    <span className="text-xl text-[#C9E6A5]">
 
-                <span className="hidden group-open:inline">
-                  −
-                </span>
+      <span className="group-hover:hidden">
+        +
+      </span>
 
-              </span>
+      <span className="hidden group-hover:inline">
+        −
+      </span>
 
-            </summary>
+    </span>
 
-            <div
-              className="
-                px-5
-                pb-6
-                text-sm
-                leading-7
-                text-[#C9D9D0]
-                sm:px-7
-              "
-            >
-              <p>
-                Please refer to the product packaging
-                for manufacturer and customer-care details.
-              </p>
-            </div>
+  </div>
 
-          </details>
+  <div
+    className="
+      hidden
+      px-5
+      pb-6
+      text-sm
+      leading-7
+      text-[#C9D9D0]
+      group-hover:block
+      sm:px-7
+    "
+  >
+
+    <p>
+      Please refer to the product packaging
+      for manufacturer and customer-care details.
+    </p>
+
+  </div>
+
+</div>
 
         </div>
 
