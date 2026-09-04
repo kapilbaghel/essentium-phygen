@@ -96,8 +96,8 @@ const currentProducts = sortedWishlistProducts.slice(
 
          {currentProducts.map((product) => (
 
-            <article
-              key={product.id}
+           <article
+          key={product.slug}
               className="
                 group
                 overflow-hidden
@@ -146,28 +146,58 @@ const currentProducts = sortedWishlistProducts.slice(
 
                 {/* HEART */}
 
-                <button
-                  type="button"
-                  aria-label="Wishlist"
-                  className="
-                    absolute
-                    right-3
-                    top-3
-                    flex
-                    h-9
-                    w-9
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-white
-                    text-[#08785F]
-                    shadow-[0_3px_12px_rgba(0,0,0,0.12)]
-                    transition-all
-                    duration-300
-                    hover:bg-[#08785F]
-                    hover:text-white
-                  "
-                >
+              <button
+  type="button"
+  aria-label={`Remove ${product.name} from wishlist`}
+  onClick={() => {
+    const savedWishlist = JSON.parse(
+      localStorage.getItem("wishlist") || "[]"
+    );
+
+    const updatedWishlist = savedWishlist.filter(
+      (item) => item.slug !== product.slug
+    );
+
+    localStorage.setItem(
+      "wishlist",
+      JSON.stringify(updatedWishlist)
+    );
+
+    setWishlistProducts(updatedWishlist);
+
+    window.dispatchEvent(
+      new Event("wishlist-updated")
+    );
+
+    // Agar current page remove hone ke baad empty ho jaye
+    const newTotalPages = Math.max(
+      1,
+      Math.ceil(updatedWishlist.length / PRODUCTS_PER_PAGE)
+    );
+
+    setCurrentPage((page) =>
+      Math.min(page, newTotalPages)
+    );
+  }}
+  className="
+    absolute
+    right-3
+    top-3
+    flex
+    h-9
+    w-9
+    items-center
+    justify-center
+    rounded-full
+    bg-white
+    text-[#08785F]
+    shadow-[0_3px_12px_rgba(0,0,0,0.12)]
+    transition-all
+    duration-300
+    hover:bg-[#08785F]
+    hover:text-white
+  "
+>
 
                   <svg
                     width="17"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Heart, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
 import AddToCartButton from "./AddToCartButton";
 
 export default function ProductCard({
@@ -12,6 +13,21 @@ export default function ProductCard({
   index = 0,
   isSearchMatch = false,
 }) {
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  useEffect(() => {
+  const savedWishlist = JSON.parse(
+    localStorage.getItem("wishlist") || "[]"
+  );
+
+  const exists = savedWishlist.some(
+    (item) => item.slug === product.slug
+  );
+
+  setIsWishlisted(exists);
+}, [product.slug]);
+
+
   const salePrice = Number(product.salePrice || product.price || 0);
 
   const originalPrice = Number(
@@ -266,48 +282,75 @@ export default function ProductCard({
     localStorage.getItem("wishlist") || "[]"
   );
 
-  const alreadyAdded = savedWishlist.some(
-    (item) => item.id === product.id
-  );
-
-  if (!alreadyAdded) {
-    const updatedWishlist = [...savedWishlist, product];
+  if (isWishlisted) {
+    // REMOVE
+    const updatedWishlist = savedWishlist.filter(
+      (item) => item.slug !== product.slug
+    );
 
     localStorage.setItem(
       "wishlist",
       JSON.stringify(updatedWishlist)
     );
-    window.dispatchEvent(new Event("wishlist-updated"));
+
+    setIsWishlisted(false);
+  } else {
+    // ADD
+    const alreadyAdded = savedWishlist.some(
+      (item) => item.slug === product.slug
+    );
+
+    if (!alreadyAdded) {
+      const updatedWishlist = [
+        ...savedWishlist,
+        product,
+      ];
+
+      localStorage.setItem(
+        "wishlist",
+        JSON.stringify(updatedWishlist)
+      );
+    }
+
+    setIsWishlisted(true);
   }
+
+  window.dispatchEvent(
+    new Event("wishlist-updated")
+  );
 }}
+
   aria-label={`Add ${product.name} to wishlist`}
-  className="
-    absolute
-    bottom-3
-    right-3
-    z-30
-    flex
-    h-9
-    w-9
-    items-center
-    justify-center
-    rounded-full
-    border
-    border-[#D8E8DE]
-    bg-white
-    text-[#075B3A]
-    shadow-[0_4px_14px_rgba(0,0,0,0.12)]
-    transition-all
-    duration-300
-    hover:scale-110
-    hover:bg-[#075B3A]
-    hover:text-white
-  "
+  className={`
+  absolute
+  bottom-3
+  right-3
+  z-30
+  flex
+  h-9
+  w-9
+  items-center
+  justify-center
+  rounded-full
+  border
+  shadow-[0_4px_14px_rgba(0,0,0,0.12)]
+  transition-all
+  duration-300
+  hover:scale-110
+  ${
+    isWishlisted
+      ? "border-[#075B3A] bg-[#075B3A] text-white"
+      : "border-[#D8E8DE] bg-white text-[#075B3A] hover:bg-[#075B3A] hover:text-white"
+  }
+`}
 >
-  <Heart
-    size={16}
-    strokeWidth={1.8}
-  />
+
+<Heart
+  size={16}
+  strokeWidth={1.8}
+  fill={isWishlisted ? "currentColor" : "none"}
+/>
+
 </button>
       </div>
 

@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Minus, Plus, Tag, Trash2, X, ShoppingBag } from "lucide-react";
 
 export default function ({ product, variant = "detail" }){
   const [cartOpen, setCartOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+useEffect(() => {
+  setMounted(true);
+}, []);
+
   const [cartItem, setCartItem] = useState(null);
   const [cartItems, setCartItems] = useState([]);
 
@@ -190,17 +197,15 @@ window.dispatchEvent(new Event("cart-updated"));
           OVERLAY
       ========================================== */}
 
+      {mounted &&
+  createPortal(
+    <>
       {cartOpen && (
         <div
           className="fixed inset-0 z-[9998] bg-black/30"
           onClick={() => setCartOpen(false)}
         />
       )}
-
-
-      {/* =========================================
-          CART DRAWER
-      ========================================== */}
 
       <div
         className={`
@@ -258,7 +263,7 @@ window.dispatchEvent(new Event("cart-updated"));
               {/* PRODUCT */}
               {cartItems.map((item) => (
 
-              <div className="flex gap-4">
+              <div key={item.id} className="flex gap-4">
 
                 {/* IMAGE */}
 
@@ -470,11 +475,13 @@ onClick={() =>
             >
               View Cart
             </button>
-
-          </div>
+        </div>
         )}
 
-      </div>
-    </>
+      </div>   {/* ← Cart Drawer close */}
+   </>,
+    document.body
+  )}
+  </>
   );
 }

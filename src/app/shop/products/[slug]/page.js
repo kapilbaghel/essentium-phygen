@@ -18,17 +18,24 @@ export default function ProductPage({ params }) {
 const [isWishlisted, setIsWishlisted] = useState(false);
 
 useEffect(() => {
-  if (!product) return;
+  if (!product) {
+    setIsWishlisted(false);
+    return;
+  }
+
+  // Product change hote hi pehle state reset karo
+  setIsWishlisted(false);
 
   const savedWishlist = JSON.parse(
     localStorage.getItem("wishlist") || "[]"
   );
 
-  setIsWishlisted(
-    savedWishlist.some((item) => item.id === product.id)
+  const exists = savedWishlist.some(
+    (item) => item.slug === product.slug
   );
-}, [product]);
 
+  setIsWishlisted(exists);
+}, [slug, product?.slug]);
 
   return (
   <main
@@ -456,9 +463,9 @@ useEffect(() => {
   );
 
   if (isWishlisted) {
-    const updatedWishlist = savedWishlist.filter(
-      (item) => item.id !== product.id
-    );
+  const updatedWishlist = savedWishlist.filter(
+  (item) => item.slug !== product.slug
+);
 
     localStorage.setItem(
       "wishlist",
