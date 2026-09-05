@@ -18,7 +18,7 @@ export default function RecentPosts({ currentSlug }) {
       <div className="mb-7 flex items-center justify-between">
 
         <h2 className="font-serif text-2xl font-semibold text-[#075B45] md:text-3xl">
-          RECENT POSTS
+          Recent Posts
         </h2>
 
         <Link

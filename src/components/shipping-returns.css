@@ -1,0 +1,335 @@
+/* =========================================
+   SHIPPING & RETURNS PAGE
+========================================= */
+
+.shipping-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #F7EBC8;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   PAGE HERO / TITLE
+========================================= */
+
+.shipping-hero {
+  width: 100%;
+  text-align: center;
+  padding: 48px 20px 38px;
+  box-sizing: border-box;
+}
+
+.shipping-hero h1 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: #285D35;
+  letter-spacing: -0.5px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.shipping-content {
+  width: 900px;
+  max-width: calc(100% - 80px);
+
+  margin: 0 auto;
+  padding: 0 0 80px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   POLICY SECTIONS
+========================================= */
+
+.policy-section {
+  margin: 0 0 35px;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.policy-section h2 {
+  margin: 0 0 16px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.35;
+
+  color: #285D35;
+}
+
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+.policy-section p {
+  margin: 0 0 16px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   LISTS / BULLET POINTS
+========================================= */
+
+.policy-section ul {
+  display: block;
+
+  list-style: none;
+
+  margin: 8px 0 18px;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   LIST ITEMS
+========================================= */
+
+.policy-section li {
+  position: relative;
+
+  margin: 0 0 8px;
+  padding-left: 25px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   BULLET
+========================================= */
+
+.policy-section li::before {
+  content: "•";
+
+  position: absolute;
+  left: 5px;
+  top: 0;
+
+  font-size: 18px;
+  line-height: 1.6;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   SUB HEADINGS
+========================================= */
+
+.policy-section .sub-heading {
+  margin-top: 20px;
+  margin-bottom: 9px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  color: #285D35;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+.policy-section a {
+  color: #285D35;
+
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.policy-section a:hover {
+  text-decoration: none;
+}
+
+
+/* =========================================
+   RETURN NOTE
+========================================= */
+
+.policy-section .return-note {
+  margin-top: 18px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   LONG TEXT CONTROL
+========================================= */
+
+.shipping-content p,
+.shipping-content li {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .shipping-hero {
+    padding-top: 42px;
+    padding-bottom: 34px;
+  }
+
+  .shipping-hero h1 {
+    font-size: 38px;
+  }
+
+  .shipping-content {
+    width: 680px;
+    max-width: calc(100% - 50px);
+  }
+
+  .policy-section h2 {
+    font-size: 23px;
+  }
+
+  .policy-section p,
+  .policy-section li {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .policy-section .sub-heading {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .shipping-hero {
+    padding: 32px 18px 28px;
+  }
+
+  .shipping-hero h1 {
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+
+  .shipping-content {
+    width: 100%;
+    max-width: none;
+    padding: 0 18px 45px;
+  }
+
+  .policy-section {
+    margin-bottom: 28px;
+  }
+
+  .policy-section h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+  }
+
+  .policy-section p,
+  .policy-section li {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .policy-section ul {
+    padding-left: 0;
+  }
+
+  .policy-section li {
+    padding-left: 22px;
+  }
+
+  .policy-section li::before {
+    left: 3px;
+  }
+
+  .policy-section .sub-heading {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .shipping-hero {
+    padding-top: 28px;
+    padding-bottom: 25px;
+  }
+
+  .shipping-hero h1 {
+    font-size: 27px;
+  }
+
+  .shipping-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .policy-section h2 {
+    font-size: 19px;
+  }
+
+  .policy-section p,
+  .policy-section li {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .policy-section .sub-heading {
+    font-size: 12px;
+  }
+
+  .policy-section .return-note {
+    font-size: 11px;
+  }
+}

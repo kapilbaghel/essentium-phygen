@@ -1,0 +1,354 @@
+/* =========================================
+   STORE POLICY PAGE
+========================================= */
+
+.store-policy-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #F7EBC8;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   PAGE HERO / TITLE
+========================================= */
+
+.store-policy-hero {
+  width: 100%;
+  text-align: center;
+  padding: 48px 20px 38px;
+  box-sizing: border-box;
+}
+
+.store-policy-hero h1 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: #285D35;
+  letter-spacing: -0.5px;
+}
+
+.store-policy-hero p {
+  margin: 5px 0 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: #555555;
+}
+
+
+/* =========================================
+   MAIN CONTENT CONTAINER
+========================================= */
+
+.store-policy-content {
+  width: 900px;
+  max-width: calc(100% - 80px);
+
+  margin: 0 auto;
+  padding: 0 0 80px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   MAIN HEADINGS
+========================================= */
+
+.store-policy-content h2 {
+  margin: 0 0 20px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.35;
+
+  color: #285D35;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.store-policy-content h3 {
+  margin: 32px 0 12px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.35;
+
+  color: #285D35;
+}
+
+
+/* =========================================
+   SMALL SUB HEADINGS
+========================================= */
+
+.store-policy-content h4 {
+  margin: 22px 0 9px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  color: #285D35;
+}
+
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+.store-policy-content p {
+  margin: 0 0 16px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   LISTS / BULLET POINTS
+========================================= */
+
+.store-policy-content ul {
+  display: block;
+  list-style: none;
+
+  margin: 8px 0 18px;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+.store-policy-content li {
+  position: relative;
+
+  margin: 0 0 8px;
+  padding-left: 25px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   CUSTOM BULLET
+========================================= */
+
+.store-policy-content li::before {
+  content: "•";
+
+  position: absolute;
+  left: 5px;
+  top: 0;
+
+  font-size: 18px;
+  line-height: 1.6;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+.store-policy-content a {
+  color: #285D35;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.store-policy-content a:hover {
+  text-decoration: none;
+}
+
+
+/* =========================================
+   PRIVACY POLICY SECTION
+========================================= */
+
+.store-policy-content > h2:last-of-type {
+  margin-top: 50px;
+}
+
+
+/* =========================================
+   EXTRA SPACING BETWEEN SECTIONS
+========================================= */
+
+.store-policy-content h3 + p {
+  margin-top: 0;
+}
+
+.store-policy-content p + h3 {
+  margin-top: 25px;
+}
+
+.store-policy-content ul + h3 {
+  margin-top: 25px;
+}
+
+
+/* =========================================
+   LONG TEXT CONTROL
+========================================= */
+
+.store-policy-content p,
+.store-policy-content li {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .store-policy-hero {
+    padding-top: 42px;
+    padding-bottom: 34px;
+  }
+
+  .store-policy-hero h1 {
+    font-size: 36px;
+  }
+
+  .store-policy-content {
+    width: 680px;
+    max-width: calc(100% - 50px);
+  }
+
+  .store-policy-content h2 {
+    font-size: 22px;
+  }
+
+  .store-policy-content h3 {
+    font-size: 18px;
+  }
+
+  .store-policy-content p,
+  .store-policy-content li {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .store-policy-hero {
+    padding: 32px 18px 28px;
+  }
+
+  .store-policy-hero h1 {
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+
+  .store-policy-hero p {
+    font-size: 9px;
+  }
+
+  .store-policy-content {
+    width: 100%;
+    max-width: none;
+
+    padding: 0 18px 45px;
+  }
+
+  .store-policy-content h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+  }
+
+  .store-policy-content h3 {
+    margin-top: 25px;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .store-policy-content h4 {
+    font-size: 12px;
+  }
+
+  .store-policy-content p,
+  .store-policy-content li {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .store-policy-content ul {
+    padding-left: 0;
+  }
+
+  .store-policy-content li {
+    padding-left: 22px;
+  }
+
+  .store-policy-content li::before {
+    left: 3px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .store-policy-hero {
+    padding-top: 28px;
+    padding-bottom: 25px;
+  }
+
+  .store-policy-hero h1 {
+    font-size: 27px;
+  }
+
+  .store-policy-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .store-policy-content h3 {
+    font-size: 15px;
+  }
+
+  .store-policy-content p,
+  .store-policy-content li {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
