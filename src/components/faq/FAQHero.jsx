@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 
 export default function FAQHero() {
   return (
-    <section className="relative overflow-hidden bg-[var(--essentium-background)] px-5 pb-14 pt-16 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24">
+  <section className="relative overflow-hidden bg-[#004D38] px-5 pb-14 pt-16 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24">
 
       {/* =========================
           BACKGROUND GLOW - LEFT
@@ -84,7 +84,7 @@ export default function FAQHero() {
             mb-6
             h-[2px]
             rounded-full
-            bg-[var(--essentium-green)]
+           bg-[#E5C46B]
           "
         />
 
@@ -111,7 +111,7 @@ export default function FAQHero() {
             font-normal
             leading-none
             tracking-tight
-            text-[var(--essentium-green)]
+          text-[#E5C46B]
             sm:text-6xl
             lg:text-7xl
           "
@@ -140,7 +140,7 @@ export default function FAQHero() {
             max-w-xl
             text-base
             leading-7
-            text-[var(--essentium-text)]
+         text-[#F7EBC8]
             sm:text-lg
           "
         >
@@ -169,7 +169,7 @@ export default function FAQHero() {
             h-px
             w-24
             origin-center
-            bg-[#cfe5d4]
+          bg-[#E5C46B]
           "
         />
 

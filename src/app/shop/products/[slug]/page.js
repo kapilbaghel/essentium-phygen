@@ -7,6 +7,7 @@ import QuantitySelector from "@/components/shop/QuantitySelector";
 import AddToCartButton from "@/components/shop/AddToCartButton";
 import allProducts from "@/components/shop/data/allProducts";
 import { notFound } from "next/navigation";
+import { Zap, Heart } from "lucide-react";
 
 export default function ProductPage({ params }) {
   const { slug } = use(params);
@@ -443,7 +444,7 @@ useEffect(() => {
       hover:text-[#075B3A]
     "
   >
-<span className="text-sm">⚡</span>
+<Zap size={16} strokeWidth={2} />
 
 <span className="whitespace-nowrap">
   Buy Now
@@ -511,9 +512,11 @@ useEffect(() => {
     hover:text-[#075B3A]
   "
 >
- <span className="text-lg">
-  {isWishlisted ? "♥" : "♡"}
-</span>
+<Heart
+  size={16}
+  strokeWidth={2}
+  fill={isWishlisted ? "currentColor" : "none"}
+/>
 
 <span className="whitespace-nowrap">
   {isWishlisted ? "Wishlisted" : "Wishlist"}

@@ -150,15 +150,11 @@ export default function Footer() {
                   Vitamins & Supplements
                 </FooterLink>
 
-                <FooterLink href="/shop/sleep-stress">
+                <FooterLink href="/shop/sleep-stress-management">
                   Sleep & Stress Management
                 </FooterLink>
 
-                <FooterLink href="/shop/wellness-combos">
-                  Wellness Combos
-                </FooterLink>
-
-                <FooterLink href="/shop">
+                <FooterLink href="/shop/products">
                   Shop All Products
                 </FooterLink>
               </div>
@@ -174,10 +170,6 @@ export default function Footer() {
               <div className="mt-5 space-y-1">
                 <FooterLink href="/about-us">
                   About Us
-                </FooterLink>
-
-                <FooterLink href="/our-science">
-                  Our Science
                 </FooterLink>
 
                 <FooterLink href="/blog">
@@ -200,9 +192,6 @@ export default function Footer() {
                   Shipping & Returns
                 </FooterLink>
 
-                <FooterLink href="/terms-conditions">
-                  Terms & Conditions
-                </FooterLink>
               </div>
             </div>
 

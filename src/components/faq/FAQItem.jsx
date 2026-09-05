@@ -9,6 +9,8 @@ export default function FAQItem({ question, answer }) {
 
   return (
     <motion.article
+    onMouseEnter={() => setIsOpen(true)}
+onMouseLeave={() => setIsOpen(false)}
       variants={{
         hidden: {
           opacity: 0,
@@ -31,7 +33,7 @@ export default function FAQItem({ question, answer }) {
         overflow-hidden
         rounded-2xl
         border
-        bg-white
+      bg-[#F7EBC8]
         transition-all
         duration-300
         ${
@@ -44,7 +46,6 @@ export default function FAQItem({ question, answer }) {
       {/* QUESTION BUTTON */}
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         className="
           relative
@@ -90,11 +91,11 @@ export default function FAQItem({ question, answer }) {
             transition-colors
             duration-300
             sm:text-base
-            ${
-              isOpen
-                ? "text-[var(--essentium-green)]"
-                : "text-[var(--essentium-text)]"
-            }
+          ${
+  isOpen
+    ? "text-[#285D35]"
+    : "text-[#111111]"
+}
           `}
         >
           {question}
@@ -122,10 +123,10 @@ export default function FAQItem({ question, answer }) {
             transition-colors
             duration-300
             ${
-              isOpen
-                ? "bg-[var(--essentium-green)] text-white"
-                : "bg-[var(--essentium-green-light)] text-[var(--essentium-green)] group-hover:bg-[#dcefdF]"
-            }
+  isOpen
+    ? "bg-[#285D35] text-[#E5C46B]"
+    : "bg-[#285D35] text-[#E5C46B] group-hover:bg-[#347345]"
+}
           `}
         >
           <Plus size={17} strokeWidth={1.8} />
@@ -159,7 +160,7 @@ export default function FAQItem({ question, answer }) {
               },
             }}
           >
-            <div className="border-t border-[#e5eee7] bg-[var(--essentium-green-light)]/45 px-5 pb-6 pt-4 sm:px-6">
+           <div className="border-t border-[#285D35]/15 bg-[#F2E4B8] px-5 pb-6 pt-4 sm:px-6">
               <motion.p
                 initial={{
                   opacity: 0,
@@ -177,7 +178,7 @@ export default function FAQItem({ question, answer }) {
                   max-w-3xl
                   text-sm
                   leading-7
-                  text-gray-600
+                text-[#222222]
                 "
               >
                 {answer}

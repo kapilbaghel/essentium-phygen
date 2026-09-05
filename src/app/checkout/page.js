@@ -84,8 +84,8 @@ window.location.href = "/order-success";
 
   if (!loaded) {
     return (
-      <main className="flex min-h-[60vh] items-center justify-center bg-white">
-        <p className="text-[#666]">
+    <main className="flex min-h-[60vh] items-center justify-center bg-[#F7EBC8]">
+       <p className="text-[#68736b]">
           Loading checkout...
         </p>
       </main>
@@ -94,7 +94,7 @@ window.location.href = "/order-success";
 
   if (cart.length === 0) {
     return (
-      <main className="min-h-[70vh] bg-white px-5 py-20">
+     <main className="min-h-[70vh] bg-[#F7EBC8] px-5 py-20">
 
         <div className="mx-auto max-w-[700px] text-center">
 
@@ -121,25 +121,29 @@ window.location.href = "/order-success";
   }
 
   return (
-    <main className="min-h-screen bg-[#fafafa]">
+  <main className="min-h-screen bg-[#F7EBC8]">
 
       {/* HEADER */}
 
-      <section className="border-b border-[#e5e5e5] bg-white px-5 py-10">
+      <section className="border-b border-[#d8dfd5] bg-[#F7EBC8] px-5 py-12">
+  <div className="mx-auto max-w-[1200px]">
 
-        <div className="mx-auto max-w-[1200px]">
+    <div className="mb-3 flex items-center gap-2 text-sm text-[#68736b]">
+      <span>Home</span>
+      <span>›</span>
+      <span className="text-[#285D35]">Checkout</span>
+    </div>
 
-          <h1 className="text-4xl font-semibold text-[#222]">
-            Checkout
-          </h1>
+    <h1 className="font-serif text-5xl font-semibold text-[#285D35] sm:text-6xl">
+      Checkout
+    </h1>
 
-          <p className="mt-2 text-[#666]">
-            Complete your details to place your order.
-          </p>
+    <p className="mt-3 text-base text-[#46514a]">
+      Complete your details to place your order.
+    </p>
 
-        </div>
-
-      </section>
+  </div>
+</section>
 
 
       {/* CHECKOUT */}
@@ -152,12 +156,12 @@ window.location.href = "/order-success";
 
           <form
             onSubmit={handlePlaceOrder}
-            className="rounded-xl bg-white p-6 shadow-sm sm:p-8"
+          className="rounded-2xl border border-[#dfe6df] bg-white p-6 shadow-[0_12px_35px_rgba(40,93,53,0.08)] sm:p-8 lg:p-9"
           >
 
-            <h2 className="text-2xl font-semibold text-[#222]">
-              Contact Information
-            </h2>
+         <h2 className="font-serif text-2xl font-semibold text-[#285D35] sm:text-3xl">
+  Contact Information
+</h2>
 
 
             {/* EMAIL */}
@@ -166,7 +170,7 @@ window.location.href = "/order-success";
 
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-medium text-[#333]"
+                className="mb-2 block text-sm font-medium text-[#111111]"
               >
                 Email Address
               </label>
@@ -179,15 +183,15 @@ window.location.href = "/order-success";
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
-                className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+               className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
               />
 
             </div>
 
 
-            <h2 className="mt-10 text-2xl font-semibold text-[#222]">
-              Delivery Address
-            </h2>
+        <h2 className="mt-10 font-serif text-2xl font-semibold text-[#285D35] sm:text-3xl">
+  Delivery Address
+</h2>
 
 
             {/* NAME */}
@@ -198,7 +202,7 @@ window.location.href = "/order-success";
 
                 <label
                   htmlFor="firstName"
-                  className="mb-2 block text-sm font-medium text-[#333]"
+                  className="mb-2 block text-sm font-medium text-[#285D35]"
                 >
                   First Name
                 </label>
@@ -211,7 +215,7 @@ window.location.href = "/order-success";
                   value={form.firstName}
                   onChange={handleChange}
                   placeholder="First name"
-                  className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+             className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
                 />
 
               </div>
@@ -234,7 +238,7 @@ window.location.href = "/order-success";
                   value={form.lastName}
                   onChange={handleChange}
                   placeholder="Last name"
-                  className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+                  className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
                 />
 
               </div>
@@ -261,7 +265,7 @@ window.location.href = "/order-success";
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Enter mobile number"
-                className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+               className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
               />
 
             </div>
@@ -286,7 +290,7 @@ window.location.href = "/order-success";
                 value={form.address}
                 onChange={handleChange}
                 placeholder="House number, street, area"
-                className="w-full resize-none border border-[#ccc] px-4 py-3 outline-none focus:border-[#397568]"
+              className="w-full resize-none rounded-lg border border-[#d5ddd7] bg-white px-4 py-3 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
               />
 
             </div>
@@ -313,7 +317,7 @@ window.location.href = "/order-success";
                   value={form.city}
                   onChange={handleChange}
                   placeholder="City"
-                  className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+                className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
                 />
 
               </div>
@@ -323,7 +327,7 @@ window.location.href = "/order-success";
 
                 <label
                   htmlFor="state"
-                  className="mb-2 block text-sm font-medium text-[#333]"
+                 className="mb-2 block text-sm font-medium text-[#111111]"
                 >
                   State
                 </label>
@@ -336,7 +340,7 @@ window.location.href = "/order-success";
                   value={form.state}
                   onChange={handleChange}
                   placeholder="State"
-                  className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+                  className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
                 />
 
               </div>
@@ -364,7 +368,7 @@ window.location.href = "/order-success";
                 value={form.pincode}
                 onChange={handleChange}
                 placeholder="6-digit pincode"
-                className="h-12 w-full border border-[#ccc] px-4 outline-none focus:border-[#397568]"
+               className="h-12 w-full rounded-lg border border-[#d5ddd7] bg-white px-4 text-sm text-[#111111] outline-none transition-all duration-300 placeholder:text-[#9aa39e] focus:border-[#285D35] focus:ring-2 focus:ring-[#285D35]/10"
               />
 
             </div>
@@ -374,7 +378,7 @@ window.location.href = "/order-success";
 
             <button
               type="submit"
-              className="mt-8 w-full rounded-full bg-[#397568] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#2f6258]"
+             className="mt-8 w-full rounded-full bg-[#285D35] px-6 py-4 text-base font-semibold text-white shadow-[0_8px_20px_rgba(40,93,53,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e4d2c] hover:shadow-[0_12px_25px_rgba(40,93,53,0.24)] active:scale-[0.98]"
             >
               Place Order
             </button>
@@ -382,80 +386,81 @@ window.location.href = "/order-success";
           </form>
 
 
-          {/* ORDER SUMMARY */}
+         
 
-          <aside className="h-fit rounded-xl bg-white p-6 shadow-sm sm:p-7">
+         {/* ORDER SUMMARY */}
 
-            <h2 className="text-2xl font-semibold text-[#222]">
-              Your Order
-            </h2>
+<aside className="h-fit rounded-2xl border border-[#dfe6df] bg-white p-6 shadow-[0_12px_35px_rgba(40,93,53,0.08)] sm:p-7 lg:sticky lg:top-6">
+
+  <h2 className="font-serif text-2xl font-semibold text-[#285D35] sm:text-3xl">
+    Your Order
+  </h2>
 
 
             {/* PRODUCTS */}
 
-            <div className="mt-6 space-y-5">
 
-              {cart.map((product) => (
+<div className="mt-6 space-y-5">
 
-                <div
-                  key={product.id}
-                  className="flex gap-4"
-                >
+  {cart.map((product) => (
+    <div
+      key={product.id}
+      className="flex gap-4"
+    >
 
-                  {/* IMAGE */}
+      {/* IMAGE */}
 
-                  <div className="relative h-[75px] w-[75px] shrink-0 bg-[#EEF4F2]">
+   <div className="relative h-[75px] w-[75px] shrink-0 overflow-visible">
 
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="h-full w-full object-contain"
-                    />
+  {/* PRODUCT IMAGE */}
+  <div className="h-full w-full overflow-hidden rounded-lg border border-[#dfe6df] bg-[#F7EBC8]">
 
-                    <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#397568] px-1 text-xs font-semibold text-white">
-                      {product.quantity}
-                    </span>
+    <img
+      src={product.image}
+      alt={product.name}
+      className="h-full w-full object-contain"
+    />
 
-                  </div>
+  </div>
 
+  {/* QUANTITY BADGE */}
+  <span className="absolute -right-2 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#285D35] text-xs font-semibold text-white shadow-[0_4px_10px_rgba(40,93,53,0.20)]">
+    {product.quantity}
+  </span>
 
-                  {/* PRODUCT DETAILS */}
+</div>
 
-                  <div className="min-w-0 flex-1">
+      {/* PRODUCT DETAILS */}
 
-                    <h3 className="text-sm leading-5 text-[#222]">
-                      {product.name}
-                    </h3>
+      <div className="min-w-0 flex-1">
 
-                    <p className="mt-1 text-sm text-[#777]">
-                      Qty: {product.quantity}
-                    </p>
+        <h3 className="text-sm font-medium leading-5 text-[#285D35]">
+          {product.name}
+        </h3>
 
-                  </div>
+        <p className="mt-1 text-xs font-medium text-[#68736b]">
+          Qty: {product.quantity}
+        </p>
 
+      </div>
 
-                  {/* PRICE */}
+      {/* PRICE */}
 
-                  <div className="shrink-0 text-sm font-medium text-[#222]">
-                    ₹
-                    {(
-                      Number(product.salePrice) *
-                      Number(product.quantity)
-                    ).toFixed(2)}
-                  </div>
+      <div className="shrink-0 text-sm font-semibold text-[#285D35]">
+        ₹{(Number(product.salePrice) * Number(product.quantity)).toFixed(2)}
+      </div>
 
-                </div>
+    </div>
+  ))}
 
-              ))}
-
-            </div>
+</div>
 
 
             {/* TOTAL */}
 
             <div className="mt-7 border-t border-[#ddd] pt-5">
 
-              <div className="flex justify-between text-sm text-[#555]">
+              <div className="flex justify-between text-sm font-medium text-[#68736b]">
 
                 <span>
                   Items
@@ -468,7 +473,7 @@ window.location.href = "/order-success";
               </div>
 
 
-              <div className="mt-4 flex justify-between text-sm text-[#555]">
+             <div className="mt-3 flex justify-between text-sm font-medium text-[#68736b]">
 
                 <span>
                   Shipping
@@ -481,15 +486,15 @@ window.location.href = "/order-success";
               </div>
 
 
-              <div className="mt-5 flex justify-between border-t border-[#ddd] pt-5">
+            <div className="mt-5 flex justify-between border-t border-[#dfe6df] pt-5">
 
-                <span className="text-lg font-semibold text-[#222]">
-                  Total
-                </span>
+            <span className="text-lg font-semibold text-[#285D35]">
+  Total
+</span>
 
-                <span className="text-lg font-semibold text-[#222]">
-                  ₹{estimatedTotal.toFixed(2)}
-                </span>
+<span className="text-lg font-semibold text-[#285D35]">
+  ₹{estimatedTotal.toFixed(2)}
+</span>
 
               </div>
 
