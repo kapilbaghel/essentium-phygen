@@ -5,7 +5,7 @@ import FAQItem from "./FAQItem";
 
 export default function FAQList({ faqs }) {
   return (
-   <section className="relative bg-[#004D38] px-5 pb-20 sm:px-6 lg:pb-28">
+   <section className="relative bg-[#004D3A] px-5 pb-20 sm:px-6 lg:pb-28">
       
       <div className="mx-auto max-w-4xl">
 

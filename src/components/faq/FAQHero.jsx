@@ -4,61 +4,7 @@ import { motion } from "motion/react";
 
 export default function FAQHero() {
   return (
-  <section className="relative overflow-hidden bg-[#004D38] px-5 pb-14 pt-16 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24">
-
-      {/* =========================
-          BACKGROUND GLOW - LEFT
-      ========================== */}
-      <motion.div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -left-32
-          top-10
-          h-72
-          w-72
-          rounded-full
-          bg-[var(--essentium-green-light)]
-          blur-3xl
-        "
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.25, 0.45, 0.25],
-        }}
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-
-      {/* =========================
-          BACKGROUND GLOW - RIGHT
-      ========================== */}
-      <motion.div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-32
-          top-20
-          h-80
-          w-80
-          rounded-full
-          bg-[var(--essentium-green-light)]
-          blur-3xl
-        "
-        animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{
-          duration: 9,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
+    <section className="relative overflow-hidden bg-[#004D3A] px-5 pb-14 pt-16 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-24">
 
       {/* =========================
           HERO CONTENT
@@ -84,7 +30,7 @@ export default function FAQHero() {
             mb-6
             h-[2px]
             rounded-full
-           bg-[#E5C46B]
+            bg-[#E5C46B]
           "
         />
 
@@ -111,7 +57,7 @@ export default function FAQHero() {
             font-normal
             leading-none
             tracking-tight
-          text-[#E5C46B]
+            text-[#E5C46B]
             sm:text-6xl
             lg:text-7xl
           "
@@ -140,7 +86,7 @@ export default function FAQHero() {
             max-w-xl
             text-base
             leading-7
-         text-[#F7EBC8]
+            text-[#F7EBC8]
             sm:text-lg
           "
         >
@@ -169,7 +115,7 @@ export default function FAQHero() {
             h-px
             w-24
             origin-center
-          bg-[#E5C46B]
+            bg-[#E5C46B]
           "
         />
 
