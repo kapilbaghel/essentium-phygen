@@ -61,11 +61,11 @@ export default function ProductCard({
               scale: 0.97,
             }
       }
-      transition={{
-        duration: 0.65,
-        delay: index * 0.1,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+     transition={{
+  duration: 0.2,
+  delay: 0,
+  ease: "easeOut",
+}}
       whileHover={{
         y: -5,
       }}
@@ -247,9 +247,10 @@ export default function ProductCard({
 
           {product.hoverImage && (
             <Image
-              src={product.hoverImage}
-              alt={`${product.name} alternate view`}
-              fill
+  src={product.hoverImage}
+  alt={`${product.name} alternate view`}
+  fill
+  loading="lazy"
               sizes="
                 (max-width: 640px) 100vw,
                 (max-width: 1024px) 50vw,

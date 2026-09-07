@@ -10,7 +10,7 @@ import allProducts from "@/components/shop/data/allProducts";
 export default function ProductGrid({ products = [] }) {
  
 
-  const PRODUCTS_PER_PAGE = 10;
+  const PRODUCTS_PER_PAGE = 12;
 
 const [currentPage, setCurrentPage] = useState(1);
 const [sortOpen, setSortOpen] = useState(false);
@@ -104,6 +104,13 @@ const filteredProducts = useMemo(() => {
 useEffect(() => {
   setCurrentPage(1);
 }, [products, sortValue, searchTerm]);
+
+useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "instant",
+  });
+}, [currentPage]);
 
 const totalPages = Math.ceil(
   filteredProducts.length / PRODUCTS_PER_PAGE
