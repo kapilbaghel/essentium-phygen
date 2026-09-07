@@ -10,15 +10,14 @@ export default function Footer() {
   className="
     mt-[20px]
     mb-[80px]
-    mx-auto
-    w-[84vw]
+    mx-[55px]
     rounded-[25px]
     overflow-hidden
     bg-[#004d2b]
     text-white
   "
 >
-      <motion.footer
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
@@ -26,303 +25,320 @@ export default function Footer() {
           duration: 0.7,
           ease: [0.22, 1, 0.36, 1],
         }}
-       className="w-full bg-[#004d2b]"
+        className="w-full bg-[#004d2b]"
       >
         {/* =====================================================
             MAIN FOOTER
         ====================================================== */}
 
-        <div className="w-full px-6 py-12 sm:px-10 lg:px-12 xl:px-16">
-          <div
-            className="
-              mx-auto
-              grid
-              w-full
-              max-w-[1500px]
-              grid-cols-1
-              gap-12
-              sm:grid-cols-2
-              lg:grid-cols-[1.15fr_0.95fr_0.95fr_1.35fr]
-              lg:gap-10
-              xl:gap-16
-            "
-          >
-            {/* =================================================
-                BRAND COLUMN
-            ================================================== */}
-
-            <div>
-              <Link
-                href="/"
-                aria-label="Essentium Phygen"
-                className="
-                  inline-flex
-                  transition-transform
-                  duration-300
-                  hover:scale-[1.02]
-                "
-              >
-                <div
-                  className="
-                    [&_svg]:h-auto
-                    [&_svg]:w-[180px]
-                    [&_svg]:brightness-0
-                    [&_svg]:invert
-                    sm:[&_svg]:w-[195px]
-                  "
-                >
-                  <SvgLogo />
-                </div>
-              </Link>
-
-              {/* Description */}
-
-              <p
-                className="
-                  mt-7
-                  max-w-[330px]
-                  text-[14px]
-                  leading-7
-                  text-white
-                  sm:text-[15px]
-                "
-              >
-                Essentium Phygen is dedicated to your everyday wellness
-                with plant-powered formulations, advanced science and
-                uncompromising quality.
-              </p>
-
-              {/* Features */}
-
-              <div
-                className="
-                  mt-8
-                  grid
-                  max-w-[350px]
-                  grid-cols-2
-                  gap-x-7
-                  gap-y-7
-                "
-              >
-                <Feature
-                  icon={<ClinicalIcon />}
-                  title="Clinically"
-                  subtitle="Tested"
-                />
-
-                <Feature
-                  icon={<LeafIcon />}
-                  title="Botanical"
-                  subtitle="Ingredients"
-                />
-
-                <Feature
-                  icon={<IndiaIcon />}
-                  title="Made in"
-                  subtitle="India"
-                />
-
-                <Feature
-                  icon={<ShieldIcon />}
-                  title="Quality"
-                  subtitle="Assured"
-                />
-              </div>
-            </div>
-
-            {/* =================================================
-                SHOP
-            ================================================== */}
-
-            <div>
-              <FooterHeading>SHOP</FooterHeading>
-
-              <div className="mt-5 space-y-1">
-                <FooterLink href="/shop/pain-management">
-                  Pain Management
-                </FooterLink>
-
-                <FooterLink href="/shop/skin-hair-care">
-                  Skin & Hair Care
-                </FooterLink>
-
-                <FooterLink href="/shop/vitamins-supplements">
-                  Vitamins & Supplements
-                </FooterLink>
-
-                <FooterLink href="/shop/sleep-stress-management">
-                  Sleep & Stress Management
-                </FooterLink>
-
-                <FooterLink href="/shop/products">
-                  Shop All Products
-                </FooterLink>
-              </div>
-            </div>
-
-            {/* =================================================
-                QUICK LINKS
-            ================================================== */}
-
-            <div>
-              <FooterHeading>QUICK LINKS</FooterHeading>
-
-              <div className="mt-5 space-y-1">
-                <FooterLink href="/about-us">
-                  About Us
-                </FooterLink>
-
-                <FooterLink href="/blog">
-                  Blog
-                </FooterLink>
-
-                <FooterLink href="/faq">
-                  FAQ
-                </FooterLink>
-
-                <FooterLink href="/contact-us">
-                  Contact Us
-                </FooterLink>
-
-                <FooterLink href="/store-policy">
-                  Store Policy
-                </FooterLink>
-
-                <FooterLink href="/shipping-returns">
-                  Shipping & Returns
-                </FooterLink>
-
-              </div>
-            </div>
-
-            {/* =================================================
-                STAY UPDATED
-            ================================================== */}
-
-            <div>
-              <FooterHeading>STAY UPDATED</FooterHeading>
-
-              <p
-                className="
-                  mt-6
-                  max-w-[400px]
-                  text-[14px]
-                  leading-7
-                  text-white
-                  sm:text-[15px]
-                "
-              >
-                Subscribe to our newsletter for the latest updates,
-                offers and wellness tips.
-              </p>
-
-              {/* Newsletter */}
-
-              <form
-                onSubmit={(e) => e.preventDefault()}
-                className="
-                  mt-7
-                  flex
-                  h-[58px]
-                  w-full
-                  max-w-[450px]
-                  items-center
-                  rounded-full
-                  bg-white
-                  p-1
-                "
-              >
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  aria-label="Email address"
-                  className="
-                    min-w-0
-                    flex-1
-                    bg-transparent
-                    px-5
-                    text-[14px]
-                    text-[#17251d]
-                    outline-none
-                    placeholder:text-[#7c857f]
-                  "
-                />
-
-                <button
-                  type="submit"
-                  className="
-                    group
-                    flex
-                    h-[50px]
-                    shrink-0
-                    items-center
-                    gap-2
-                    rounded-full
-                    bg-[#075b3a]
-                    px-6
-                    text-[14px]
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:bg-[#063f29]
-                    hover:scale-[1.02]
-                    active:scale-95
-                    sm:px-7
-                  "
-                >
-                  <span>Subscribe</span>
-
-                  <SendIcon />
-                </button>
-              </form>
-
-              {/* Benefits */}
-
-
-<div
+        <div
   className="
-    mt-8
-    flex
+    mx-auto
+    grid
     w-full
-    items-center
-    justify-between
-    gap-4
-    border-t
-    border-white/40
-    pt-6
+    max-w-[1500px]
+    grid-cols-1
+    gap-12
+    px-4
+    sm:grid-cols-2
+    sm:px-10
+    lg:grid-cols-[1.15fr_0.95fr_0.95fr_1.35fr]
+    lg:gap-10
+    lg:px-12
+    xl:gap-16
+    xl:px-16
   "
 >
-  <Benefit
-    icon={<TruckIcon />}
-    title="Free Shipping"
-    description={
-      <>
-        on orders above ₹499
-      </>
-    }
+          {/* =================================================
+              BRAND COLUMN
+          ================================================== */}
+
+          <div>
+            <Link
+              href="/"
+              aria-label="Essentium Phygen"
+              className="
+                inline-flex
+                transition-transform
+                duration-300
+                hover:scale-[1.02]
+              "
+            >
+              <div
+                className="
+                  [&_svg]:h-auto
+                  [&_svg]:w-[180px]
+                  [&_svg]:brightness-0
+                  [&_svg]:invert
+                  sm:[&_svg]:w-[195px]
+                "
+              >
+                <SvgLogo />
+              </div>
+            </Link>
+
+            {/* Description */}
+
+            <p
+              className="
+                mt-7
+                max-w-[330px]
+                text-[14px]
+                leading-7
+                text-white
+                sm:text-[15px]
+              "
+            >
+              Essentium Phygen is dedicated to your everyday wellness
+              with plant-powered formulations, advanced science and
+              uncompromising quality.
+            </p>
+
+            {/* Features */}
+
+          <div
+  className="
+    mt-8
+    mr-10
+    grid
+    max-w-[350px]
+    grid-cols-2
+    gap-x-7
+    gap-y-7
+  "
+>
+  <div className="-translate-x-[12px]">
+    <Feature
+      icon={<ClinicalIcon />}
+      title="Clinically"
+      subtitle="Tested"
+    />
+  </div>
+
+  <Feature
+    icon={<LeafIcon />}
+    title="Botanical"
+    subtitle="Ingredients"
   />
 
-  <Benefit
-    icon={<OfferIcon />}
-    title="Up to 20% Off"
-    description={
-      <>
-        on selected products
-      </>
-    }
-  />
+  <div className="-translate-x-[12px]">
+    <Feature
+      icon={<IndiaIcon />}
+      title="Made in"
+      subtitle="India"
+    />
+  </div>
 
-  <Benefit
-    icon={<LockIcon />}
-    title="Secure Payments"
-    description={
-      <>
-        100% safe & secure
-      </>
-    }
+  <Feature
+    icon={<ShieldIcon />}
+    title="Quality"
+    subtitle="Assured"
   />
 </div>
+          </div>
+
+          {/* =================================================
+              SHOP
+          ================================================== */}
+
+          <div>
+            <FooterHeading>SHOP</FooterHeading>
+
+            <div className="mt-5 space-y-1">
+              <FooterLink href="/shop/pain-management">
+                Pain Management
+              </FooterLink>
+
+              <FooterLink href="/shop/skin-hair-care">
+                Skin & Hair Care
+              </FooterLink>
+
+              <FooterLink href="/shop/vitamins-supplements">
+                Vitamins & Supplements
+              </FooterLink>
+
+              <FooterLink href="/shop/sleep-stress-management">
+                Sleep & Stress Management
+              </FooterLink>
+
+              <FooterLink href="/shop/products">
+                Shop All Products
+              </FooterLink>
+            </div>
+          </div>
+
+          {/* =================================================
+              QUICK LINKS
+          ================================================== */}
+
+          <div>
+            <FooterHeading>QUICK LINKS</FooterHeading>
+
+            <div className="mt-5 space-y-1">
+              <FooterLink href="/about-us">
+                About Us
+              </FooterLink>
+
+              <FooterLink href="/blog">
+                Blog
+              </FooterLink>
+
+              <FooterLink href="/faq">
+                FAQ
+              </FooterLink>
+
+              <FooterLink href="/contact-us">
+                Contact Us
+              </FooterLink>
+
+              <FooterLink href="/store-policy">
+                Store Policy
+              </FooterLink>
+
+              <FooterLink href="/shipping-returns">
+                Shipping & Returns
+              </FooterLink>
+            </div>
+          </div>
+
+          {/* =================================================
+              STAY UPDATED
+          ================================================== */}
+
+          <div>
+            <FooterHeading>STAY UPDATED</FooterHeading>
+
+            <p
+              className="
+                mt-6
+                max-w-[400px]
+                text-[14px]
+                leading-7
+                text-white
+                sm:text-[15px]
+              "
+            >
+              Subscribe to our newsletter for the latest updates,
+              offers and wellness tips.
+            </p>
+
+            {/* Newsletter */}
+
+      <form
+  onSubmit={(e) => e.preventDefault()}
+  className="
+    mt-7
+    flex
+    h-[52px]
+    w-full
+    max-w-[450px]
+    min-w-0
+    items-center
+    rounded-full
+    bg-white
+    p-1
+    sm:h-[58px]
+  "
+>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                aria-label="Email address"
+                className="
+                  min-w-0
+                  flex-1
+                  bg-transparent
+                  px-5
+                  text-[14px]
+                  text-[#17251d]
+                  outline-none
+                  placeholder:text-[#7c857f]
+                "
+              />
+
+              <button
+                type="submit"
+                className="
+                  group
+                  flex
+                  h-[50px]
+                  shrink-0
+                  items-center
+                  gap-2
+                  rounded-full
+                  bg-[#075b3a]
+                  px-4
+                  text-[14px]
+                  font-semibold
+                  text-white
+                  transition-all
+                  duration-300
+                  hover:bg-[#063f29]
+                  hover:scale-[1.02]
+                  active:scale-95
+                  sm:px-7
+                "
+              >
+                <span>Subscribe</span>
+
+                <SendIcon />
+              </button>
+            </form>
+
+            {/* Benefits */}
+
+            <div
+              className="
+                mt-8
+                grid
+                w-full
+                grid-cols-3
+                gap-0
+                border-t
+                border-white/40
+                pt-6
+                sm:gap-5
+                lg:flex
+                lg:items-center
+                lg:justify-between
+                lg:gap-4
+              "
+            >
+              <Benefit
+                icon={<TruckIcon />}
+                title="Free Shipping"
+                description={
+                  <>
+                    on orders above
+                    <br />
+                    ₹499
+                  </>
+                }
+              />
+
+              <Benefit
+                icon={<OfferIcon />}
+                title="Up to 50% Off"
+                description={
+                  <>
+                    on selected
+                    <br />
+                    products
+                  </>
+                }
+              />
+
+              <Benefit
+                icon={<LockIcon />}
+                title="Secure Checkout"
+                description={
+                  <>
+                    100% safe &
+                    <br />
+                    secure
+                  </>
+                }
+              />
             </div>
           </div>
         </div>
@@ -393,47 +409,54 @@ export default function Footer() {
             <div
               className="
                 flex
+                w-full
+                flex-col
                 items-center
-                gap-4
-                self-start
-                lg:self-auto
+                justify-center
+                gap-3
+                lg:w-auto
+                lg:flex-row
+                lg:items-center
+                lg:gap-4
               "
             >
               <span className="text-[13px] text-white sm:text-[14px]">
                 Follow us on
               </span>
 
-              <SocialIcon
-                href="#"
-                label="Instagram"
-              >
-                <InstagramIcon />
-              </SocialIcon>
+              <div className="flex items-center justify-center gap-3 sm:gap-4">
+                <SocialIcon
+                  href="#"
+                  label="Instagram"
+                >
+                  <InstagramIcon />
+                </SocialIcon>
 
-              <SocialIcon
-                href="#"
-                label="Facebook"
-              >
-                <FacebookIcon />
-              </SocialIcon>
+                <SocialIcon
+                  href="#"
+                  label="Facebook"
+                >
+                  <FacebookIcon />
+                </SocialIcon>
 
-              <SocialIcon
-                href="#"
-                label="YouTube"
-              >
-                <YoutubeIcon />
-              </SocialIcon>
+                <SocialIcon
+                  href="#"
+                  label="YouTube"
+                >
+                  <YoutubeIcon />
+                </SocialIcon>
 
-              <SocialIcon
-                href="#"
-                label="LinkedIn"
-              >
-                <LinkedinIcon />
-              </SocialIcon>
+                <SocialIcon
+                  href="#"
+                  label="LinkedIn"
+                >
+                  <LinkedinIcon />
+                </SocialIcon>
+              </div>
             </div>
           </div>
         </div>
-      </motion.footer>
+      </motion.div>
     </footer>
   );
 }
@@ -550,38 +573,82 @@ function Feature({ icon, title, subtitle }) {
 
 function Benefit({ icon, title, description }) {
   return (
-    <div className="group flex min-w-0 flex-1 items-center gap-3">
+    <div
+      className="
+        group
+        flex
+        min-w-0
+        w-full
+        flex-col
+        items-center
+        text-center
+        lg:flex-row
+        lg:items-center
+        lg:gap-3
+        lg:text-left
+      "
+    >
+      {/* ICON */}
+
       <div
         className="
           flex
-          h-[48px]
-          w-[48px]
+          h-11
+          w-11
           shrink-0
           items-center
           justify-center
           rounded-full
           bg-white
           text-[#075b3a]
-          transition-all
+          transition-transform
           duration-300
           group-hover:scale-110
+          sm:h-12
+          sm:w-12
         "
       >
         {icon}
       </div>
 
-      <div className="min-w-0">
-        <p className="whitespace-nowrap text-[13px] font-bold text-white sm:text-[14px]">
+      {/* TEXT */}
+
+      <div className="mt-2 min-w-0 w-full lg:mt-0 lg:w-auto">
+        <p
+          className="
+            break-words
+            text-[9px]
+            font-bold
+            leading-4
+            text-white
+            sm:text-[13px]
+            lg:whitespace-nowrap
+            lg:text-[14px]
+          "
+        >
           {title}
         </p>
 
-        <p className="mt-0.5 whitespace-nowrap text-[12px] leading-5 text-white sm:text-[13px]">
+        <p
+          className="
+            mt-0.5
+            break-words
+            text-[8px]
+            leading-3.5
+            text-white/90
+            sm:text-[12px]
+            sm:leading-5
+            lg:whitespace-nowrap
+            lg:text-[13px]
+          "
+        >
           {description}
         </p>
       </div>
     </div>
   );
 }
+
 /* ============================================================
    SOCIAL ICON
 ============================================================ */

@@ -149,7 +149,7 @@ export default function InnovativeDosage() {
       group
       relative
       flex
-    h-[580px]
+  h-[620px]
       flex-col
       overflow-hidden
       rounded-[24px]
@@ -451,7 +451,7 @@ export default function InnovativeDosage() {
           EXPLORE
       ================================================== */}
 
-    <div className="mt-auto flex justify-end pt-4">
+    <div className="mt-auto flex justify-end pt-3">
 
         <Link
           href={item.href}
